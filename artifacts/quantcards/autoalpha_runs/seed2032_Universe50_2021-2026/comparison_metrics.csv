@@ -1,0 +1,11 @@
+metric,alpha_pool_mean,alpha_pool_median,qualified_mean,qualified_median,alpha_pool_portfolio_oos,qualified_portfolio_oos
+alpha_count,27.0,27.0,3.0,3.0,27.0,3.0
+oos_sharpe,2.291,2.131,3.74,3.863,3.59,4.601
+oos_abs_ic,0.0364,0.0387,0.0444,0.0458,,
+oos_total_return,,,,,1.8173,1.0747
+oos_cagr,,,,,7.0706,3.3555
+oos_max_drawdown,0.5715,0.6026,0.1699,0.1807,0.3293,0.1185
+oos_volatility,,,,,1.0206,0.471
+oos_turnover,0.7589,0.8032,0.883,0.9439,0.9649,1.1261
+is_sharpe,0.839,0.745,1.776,1.914,,
+is_abs_ic,0.0363,0.0376,0.0412,0.041,,

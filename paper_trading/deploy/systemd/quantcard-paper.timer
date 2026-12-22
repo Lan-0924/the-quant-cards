@@ -1,0 +1,9 @@
+[Unit]
+Description=Run QuantCard paper trading at minute 01 of every hour (UTC)
+
+[Timer]
+OnCalendar=*:01:00
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

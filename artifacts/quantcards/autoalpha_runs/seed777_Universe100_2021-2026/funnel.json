@@ -1,0 +1,17 @@
+{
+  "proposed": 1542,
+  "evaluated": 1420,
+  "accepted": 59,
+  "rejected": {
+    "unhealthy:constant_cross_section": 40,
+    "unhealthy:all_nan": 76,
+    "redundant": 86,
+    "unhealthy:too_many_nan": 6,
+    "low_fitness": 1
+  },
+  "by_depth": {
+    "1": 13,
+    "2": 33,
+    "3": 13
+  }
+}

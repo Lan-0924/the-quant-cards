@@ -1,0 +1,9 @@
+Universe,Alpha Set,Method,Cost (bps),Alpha Count,Net Sharpe,Net Return,CAGR,Max Drawdown,Annual Vol,Hourly Turnover,Daily Turnover,Cumulative Cost,Margin (bps),Mean N_eff,Max Weight,Active Alphas,Fallback Count,Fallback Rate
+Universe100,Alpha Pool,Equal Weight,0.0,137,2.841,1.0465,3.2367,0.3299,0.7425,0.8034,19.2805,0.0,3.0,137.0,0.0072992700729927005,137.0,0,0.0
+Universe100,Alpha Pool,Equal Weight,6.0,137,-0.002,-0.0007,-0.0014,0.536,0.7425,0.8034,19.2805,1.0472,-0.0,137.0,0.0072992700729927005,137.0,0,0.0
+Universe100,Alpha Pool,MVO,0.0,137,7.42,1.1857,3.8376,0.113,0.3222,1.2192,29.2596,0.0,2.24,16.83,0.25,28.6,0,0.0
+Universe100,Alpha Pool,MVO,6.0,137,-2.525,-0.4035,-0.6472,0.4109,0.3222,1.2192,29.2596,1.5892,-0.76,16.83,0.25,28.6,0,0.0
+Universe100,Qualified Alphas,Equal Weight,0.0,15,8.653,1.0422,3.2188,0.0942,0.2428,1.3706,32.8952,0.0,1.75,15.0,0.06666666666666667,15.0,0,0.0
+Universe100,Qualified Alphas,Equal Weight,6.0,15,-6.18,-0.7444,-0.9361,0.752,0.2429,1.3706,32.8952,1.7866,-1.25,15.0,0.06666666666666667,15.0,0,0.0
+Universe100,Qualified Alphas,MVO,0.0,15,10.378,1.1033,3.477,0.088,0.2143,1.3584,32.6009,0.0,1.87,5.22,0.25,7.0,0,0.0
+Universe100,Qualified Alphas,MVO,6.0,15,-6.274,-0.6674,-0.8913,0.6784,0.2145,1.3584,32.6009,1.7706,-1.13,5.22,0.25,7.0,0,0.0

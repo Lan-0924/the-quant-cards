@@ -1,0 +1,7 @@
+# Binary research artifacts: never diff or convert.
+*.parquet binary
+*.npz binary
+*.pt binary
+*.png binary
+*.pdf binary
+*.docx binary

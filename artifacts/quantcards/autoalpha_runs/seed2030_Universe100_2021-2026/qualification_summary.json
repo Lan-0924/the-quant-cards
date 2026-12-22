@@ -1,0 +1,7 @@
+{
+  "pool_total": 20,
+  "evaluated": 20,
+  "passed_ic_filter": 20,
+  "passed_metric_filter": 3,
+  "qualified": 3
+}

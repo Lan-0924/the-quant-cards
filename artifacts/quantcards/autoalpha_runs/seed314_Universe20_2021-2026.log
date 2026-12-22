@@ -1,0 +1,136 @@
+2026-10-05 11:25:29,968 INFO ============================================================
+2026-10-05 11:25:29,968 INFO FEATURE VOCABULARY (9 features across 4 families):
+2026-10-05 11:25:29,968 INFO   base_trade_size: ['average_trade_size']
+2026-10-05 11:25:29,968 INFO   dollar_trade_size: ['average_trade_quote']
+2026-10-05 11:25:29,968 INFO   flow           : ['buy_sell_ratio', 'sell_quote_ratio', 'buy_quote_ratio']
+2026-10-05 11:25:29,968 INFO   price          : ['open', 'high', 'low', 'close']
+2026-10-05 11:25:29,968 INFO AGGREGATIONS: ['last', 'max', 'min', 'mean', 'std', 'sum']
+2026-10-05 11:25:29,968 INFO ============================================================
+2026-10-05 11:25:29,970 INFO loading features for Universe20_2021-2026
+2026-10-05 11:26:01,648 INFO train (37201, 121), test (4345, 50)
+2026-10-05 11:26:02,294 INFO ============================================================
+2026-10-05 11:26:02,296 INFO SEARCH SPACE:
+2026-10-05 11:26:02,296 INFO   features: 9
+2026-10-05 11:26:02,296 INFO   aggregations: 6 ('last', 'max', 'min', 'mean', 'std', 'sum')
+2026-10-05 11:26:02,296 INFO   operators: 41 (32 unary, 9 binary)
+2026-10-05 11:26:02,296 INFO ============================================================
+2026-10-05 11:26:02,348 INFO depth 1: evaluating 400 enumerated expressions
+2026-10-05 11:30:23,356 INFO   depth 1 progress 200/400, 200 usable
+2026-10-05 11:35:05,048 INFO   depth 1 progress 400/400, 400 usable
+2026-10-05 11:35:05,587 INFO accepted depth=1 ic=0.0244 ir=0.083 rank(average_trade_quote:std)
+2026-10-05 11:35:06,766 INFO accepted depth=1 ic=0.0244 ir=0.083 zscore(average_trade_quote:std)
+2026-10-05 11:35:07,022 INFO accepted depth=1 ic=0.0244 ir=0.083 demean(average_trade_quote:std)
+2026-10-05 11:35:07,307 INFO accepted depth=1 ic=0.0244 ir=0.083 scale_l1(average_trade_quote:std)
+2026-10-05 11:35:07,870 INFO accepted depth=1 ic=0.0244 ir=0.083 scale_maxabs(average_trade_quote:std)
+2026-10-05 11:35:08,293 INFO accepted depth=1 ic=0.0203 ir=0.071 rank(average_trade_quote:max)
+2026-10-05 11:35:09,520 INFO accepted depth=1 ic=0.0203 ir=0.071 zscore(average_trade_quote:max)
+2026-10-05 11:35:10,273 INFO accepted depth=1 ic=0.0203 ir=0.071 scale_l2(average_trade_quote:max)
+2026-10-05 11:35:10,533 INFO accepted depth=1 ic=0.0203 ir=0.071 scale_maxabs(average_trade_quote:max)
+2026-10-05 11:35:10,910 INFO accepted depth=1 ic=0.0199 ir=0.070 rank(low:min)
+2026-10-05 11:35:12,027 INFO accepted depth=1 ic=0.0199 ir=0.070 zscore(low:min)
+2026-10-05 11:35:12,287 INFO accepted depth=1 ic=0.0199 ir=0.070 demean(low:min)
+2026-10-05 11:35:12,578 INFO accepted depth=1 ic=0.0199 ir=0.070 scale_l1(low:min)
+2026-10-05 11:35:12,839 INFO accepted depth=1 ic=0.0199 ir=0.070 scale_l2(low:min)
+2026-10-05 11:35:16,521 INFO depth 1 evaluated feature usage: {'average_trade_quote': 42, 'average_trade_size': 42, 'buy_quote_ratio': 42, 'buy_sell_ratio': 42, 'close': 46, 'high': 48, 'low': 48, 'open': 48, 'sell_quote_ratio': 42}
+2026-10-05 11:35:16,521 INFO depth 1 evaluated family usage: {'base_trade_size': 42, 'dollar_trade_size': 42, 'flow': 126, 'price': 190}
+2026-10-05 11:35:16,529 INFO gene pool composition (30 genes): {'base_trade_size': 7, 'dollar_trade_size': 8, 'flow': 7, 'price': 8}
+2026-10-05 11:35:16,529 INFO depth 1 done: 400 evaluated, 14 accepted, gene pool 30
+2026-10-05 11:35:16,574 INFO depth 2: warm start
+2026-10-05 11:41:45,600 INFO accepted depth=2 ic=-0.0327 ir=-0.115 ts_return(scale_l2(low:min), window=5)
+2026-10-05 11:41:57,099 INFO accepted depth=2 ic=0.0278 ir=0.090 ts_median(scale_l2(average_trade_quote:std), window=8)
+2026-10-05 11:43:39,832 INFO accepted depth=2 ic=0.0264 ir=0.082 ts_decay_linear(signed_rank(average_trade_quote:std), window=120)
+2026-10-05 11:44:29,669 INFO accepted depth=2 ic=0.0272 ir=0.085 ts_decay_linear(zscore(average_trade_quote:std), window=48)
+2026-10-05 11:44:29,982 INFO accepted depth=2 ic=0.0269 ir=0.084 ts_mean(scale_l2(average_trade_quote:std), window=72)
+2026-10-05 11:44:35,127 INFO accepted depth=2 ic=0.0244 ir=0.083 winsorize(zscore(average_trade_quote:std))
+2026-10-05 11:44:35,852 INFO accepted depth=2 ic=0.0244 ir=0.083 signed_sqrt(zscore(average_trade_quote:std))
+2026-10-05 11:44:36,656 INFO accepted depth=2 ic=0.0212 ir=0.079 less(rank(average_trade_size:min), scale_maxabs(average_trade_quote:std))
+2026-10-05 11:44:37,664 INFO accepted depth=2 ic=0.0203 ir=0.071 scale_l1(zscore(average_trade_quote:max))
+2026-10-05 11:44:40,570 INFO accepted depth=2 ic=-0.0200 ir=-0.071 less(rank(average_trade_quote:std), signed_rank(average_trade_size:min))
+2026-10-05 11:44:49,855 INFO accepted depth=2 ic=0.0199 ir=0.070 scale_maxabs(zscore(low:min))
+2026-10-05 11:44:50,838 INFO gene pool composition (24 genes): {'base_trade_size': 1, 'dollar_trade_size': 13, 'price': 10}
+2026-10-05 11:44:50,839 INFO depth 2 done: 25 accepted total, gene pool 24
+2026-10-05 11:44:50,905 INFO depth 3: warm start
+2026-10-05 11:55:27,977 INFO accepted depth=3 ic=0.0217 ir=0.075 ts_median(signed_log1p(zscore(average_trade_quote:max)), window=5)
+2026-10-05 11:56:29,515 INFO accepted depth=3 ic=0.0244 ir=0.083 signed_log1p(scale_maxabs(zscore(average_trade_quote:std)))
+2026-10-05 11:56:35,247 INFO accepted depth=3 ic=0.0264 ir=0.087 ts_max(sub(rank(average_trade_quote:std), ts_decay_linear(buy_quote_ratio:mean, window=24)), window=5)
+2026-10-05 11:58:28,600 INFO accepted depth=3 ic=0.0214 ir=0.074 add(rank(signed_rank(low:min)), scale_maxabs(scale_maxabs(average_trade_quote:std)))
+2026-10-05 11:58:50,420 INFO accepted depth=3 ic=0.0279 ir=0.090 ts_median(add(winsorize(sell_quote_ratio:last), zscore(average_trade_quote:std)), window=12)
+2026-10-05 11:58:53,222 INFO accepted depth=3 ic=0.0278 ir=0.089 zscore(ts_median(scale_l2(average_trade_quote:std), window=12))
+2026-10-05 12:00:15,439 INFO accepted depth=3 ic=0.0277 ir=0.108 ts_decay_linear(add(winsorize(sell_quote_ratio:last), scale_l2(average_trade_quote:std)), window=2)
+2026-10-05 12:00:24,287 INFO accepted depth=3 ic=0.0254 ir=0.085 add(sub(rank(average_trade_quote:std), ts_decay_linear(buy_quote_ratio:mean, window=8)), less(rank(average_trade_size:min), scale_maxabs(average_trade_quote:std)))
+2026-10-05 12:00:53,130 INFO accepted depth=3 ic=0.0199 ir=0.070 sqrt(scale_maxabs(winsorize(low:min)))
+2026-10-05 12:00:56,054 INFO accepted depth=3 ic=0.0172 ir=0.062 ts_std(winsorize(winsorize(low:min)), window=24)
+2026-10-05 12:00:57,190 INFO accepted depth=3 ic=0.0142 ir=0.066 demean(less(rank(average_trade_size:min), zscore(low:min)))
+2026-10-05 12:00:57,191 INFO gene pool composition (25 genes): {'base_trade_size': 2, 'dollar_trade_size': 13, 'price': 10}
+2026-10-05 12:00:57,192 INFO depth 3 done: 36 accepted total, gene pool 25
+2026-10-05 12:00:57,192 INFO search done in 2127s: {"proposed": 748, "evaluated": 721, "accepted": 36, "rejected": {"redundant": 43, "unhealthy:constant_cross_section": 15, "unhealthy:all_nan": 4, "unhealthy:too_many_nan": 8}, "by_depth": {"1": 14, "2": 11, "3": 11}}
+
+=== ALPHA POOL (36 accepted alphas) ===
+ depth  fitness       ic  ic_ir  t_stat                                                                                                                                                          expression
+     2  0.03269 -0.03269 -0.115  -22.20                                                                                                                              ts_return(scale_l2(low:min), window=5)
+     3  0.02785  0.02785  0.090   17.27                                                                        ts_median(add(winsorize(sell_quote_ratio:last), zscore(average_trade_quote:std)), window=12)
+     3  0.02781  0.02781  0.089   17.23                                                                                                     zscore(ts_median(scale_l2(average_trade_quote:std), window=12))
+     2  0.02777  0.02777  0.090   17.33                                                                                                              ts_median(scale_l2(average_trade_quote:std), window=8)
+     3  0.02771  0.02771  0.108   20.81                                                                 ts_decay_linear(add(winsorize(sell_quote_ratio:last), scale_l2(average_trade_quote:std)), window=2)
+     2  0.02717  0.02717  0.085   16.45                                                                                                         ts_decay_linear(zscore(average_trade_quote:std), window=48)
+     2  0.02687  0.02687  0.084   16.16                                                                                                               ts_mean(scale_l2(average_trade_quote:std), window=72)
+     2  0.02643  0.02643  0.082   15.86                                                                                                   ts_decay_linear(signed_rank(average_trade_quote:std), window=120)
+     3  0.02637  0.02637  0.087   16.68                                                              ts_max(sub(rank(average_trade_quote:std), ts_decay_linear(buy_quote_ratio:mean, window=24)), window=5)
+     3  0.02539  0.02539  0.085   16.47 add(sub(rank(average_trade_quote:std), ts_decay_linear(buy_quote_ratio:mean, window=8)), less(rank(average_trade_size:min), scale_maxabs(average_trade_quote:std)))
+     1  0.02437  0.02437  0.083   16.06                                                                                                                                       rank(average_trade_quote:std)
+     1  0.02437  0.02437  0.083   16.06                                                                                                                                     zscore(average_trade_quote:std)
+     1  0.02437  0.02437  0.083   16.06                                                                                                                                     demean(average_trade_quote:std)
+     1  0.02437  0.02437  0.083   16.06                                                                                                                                   scale_l1(average_trade_quote:std)
+     1  0.02437  0.02437  0.083   16.06                                                                                                                               scale_maxabs(average_trade_quote:std)
+     2  0.02437  0.02437  0.083   16.06                                                                                                                          winsorize(zscore(average_trade_quote:std))
+     2  0.02437  0.02437  0.083   16.06                                                                                                                        signed_sqrt(zscore(average_trade_quote:std))
+     3  0.02437  0.02437  0.083   16.06                                                                                                         signed_log1p(scale_maxabs(zscore(average_trade_quote:std)))
+     3  0.02174  0.02174  0.075   14.39                                                                                                  ts_median(signed_log1p(zscore(average_trade_quote:max)), window=5)
+     3  0.02141  0.02141  0.074   14.21                                                                                add(rank(signed_rank(low:min)), scale_maxabs(scale_maxabs(average_trade_quote:std)))
+... and 16 more accepted alphas in Alpha Pool
+
+Mean fitness: 0.0230  |  Mean |IC|: 0.0230
+Alphas by depth: {1: 14, 2: 11, 3: 11}
+
+funnel: {"proposed": 748, "evaluated": 721, "accepted": 36, "rejected": {"redundant": 43, "unhealthy:constant_cross_section": 15, "unhealthy:all_nan": 4, "unhealthy:too_many_nan": 8}, "by_depth": {"1": 14, "2": 11, "3": 11}}
+Alpha Pool saved -> storage\runs_multi_universe\seed314_Universe20_2021-2026\alpha_pool.csv and storage\runs_multi_universe\seed314_Universe20_2021-2026\alpha_pool.json
+artifacts -> storage\runs_multi_universe\seed314_Universe20_2021-2026
+total 2127s
+2026-10-05 12:01:11,790 INFO Evaluating Alpha Pool with 36 alphas
+2026-10-05 12:01:11,792 INFO Universe: Universe20_2021-2026 | Freq: 1h
+2026-10-05 12:01:11,792 INFO IS: 2022-01-01 -> 2026-03-31 | OOS: 2026-04-01 -> 2026-09-29
+2026-10-05 12:01:20,713 INFO Evaluating individual alpha panels and backtests across Alpha Pool...
+2026-10-05 12:03:25,227 INFO Running downstream qualification funnel...
+2026-10-05 12:04:36,353 INFO Saved Qualified Alphas (2) -> storage\runs_multi_universe\seed314_Universe20_2021-2026\qualified_alphas.csv
+2026-10-05 12:04:36,354 INFO Executing comparative evaluation (Alpha Pool vs. Qualified Alphas)...
+2026-10-05 12:04:37,473 INFO Saved comparison metrics -> storage\runs_multi_universe\seed314_Universe20_2021-2026\comparison_metrics.csv
+2026-10-05 12:04:39,062 INFO Saved comparative equity plot -> storage\runs_multi_universe\seed314_Universe20_2021-2026\comparison_equity.png
+
+======================================================================
+EVALUATION SUMMARY: Universe20_2021-2026
+======================================================================
+Alpha Pool Size:      36
+Passed IC Filter:     36
+Passed Metric Filter: 2
+Qualified Alphas:     2
+
+=== COMPARATIVE METRICS (Alpha Pool vs. Qualified Alphas) ===
+          metric  alpha_pool_mean  alpha_pool_median  qualified_mean  qualified_median  alpha_pool_portfolio_oos  qualified_portfolio_oos
+     alpha_count          36.0000            36.0000          2.0000            2.0000                   36.0000                   2.0000
+      oos_sharpe          -0.0860             0.0260         -0.3870           -0.3870                   -0.0480                  -0.2940
+      oos_abs_ic           0.0298             0.0329          0.0275            0.0275                       NaN                      NaN
+oos_total_return              NaN                NaN             NaN               NaN                   -0.0088                  -0.0644
+        oos_cagr              NaN                NaN             NaN               NaN                   -0.0177                  -0.1256
+oos_max_drawdown           0.4198             0.4218          0.3985            0.3985                    0.4334                   0.4850
+  oos_volatility              NaN                NaN             NaN               NaN                    0.3694                   0.4408
+    oos_turnover           0.2095             0.2188          0.3284            0.3284                    0.1969                   0.3816
+       is_sharpe           0.9340             0.9500          1.3140            1.3140                       NaN                      NaN
+       is_abs_ic           0.0230             0.0231          0.0271            0.0271                       NaN                      NaN
+
+=== TOP QUALIFIED ALPHAS ===
+ depth   is_ic  is_sharpe  oos_sharpe  oos_ic  turnover                                                                                          expression
+     3 0.02771      1.626       0.028 0.02604     0.601 ts_decay_linear(add(winsorize(sell_quote_ratio:last), scale_l2(average_trade_quote:std)), window=2)
+     2 0.02643      1.001      -0.802 0.02903     0.012                                   ts_decay_linear(signed_rank(average_trade_quote:std), window=120)
+
+Evaluation completed in 207.3s
+Artifacts saved to storage\runs_multi_universe\seed314_Universe20_2021-2026

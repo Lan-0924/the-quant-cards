@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantcards-research"
+version = "2.0.0"
+description = "QuantCards (formulaic alpha mining) and PattCards (H&S + CNN) research system for Binance USDT-M perpetuals"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.0,<4.0",
+    "numpy>=1.26,<3.0",
+    "pyarrow>=14.0",
+    "scipy>=1.11",        # SLSQP solver in quantcards.allocation.mvo
+    "requests>=2.31",     # Binance REST (shared.data.crypto_universe)
+    "matplotlib>=3.8",    # report figures
+]
+
+[project.optional-dependencies]
+# PattCards Branch A v2 (CNN training / inference, ML metrics)
+pattcards = ["torch>=2.0", "scikit-learn>=1.3"]
+# Paper trading order routing (Binance USDS-M Futures testnet only)
+paper-trading = ["binance-sdk-derivatives-trading-usds-futures>=1.0"]
+# Paper build helpers under docs/research/papers/*/scripts/
+paper = ["pypdf>=4.0"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["shared*", "quantcards*", "pattcards*", "paper_trading*"]
+
+[tool.setuptools.package-data]
+paper_trading = ["dashboard.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--import-mode=importlib"
+filterwarnings = [
+    "error::RuntimeWarning",
+]
+# Pinned to major ranges: rank(pct=True), rolling skew/kurt and quantile
+# interpolation defaults are semantics the operator test-suite asserts on.

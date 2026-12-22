@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantCard Paper Trading</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f4f3f0; --surface: #fcfcfb; --border: #e2e0da; --grid: #e9e7e1;
+  --text: #0b0b0b; --text-2: #52514e; --text-3: #7d7b75;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --long: #2a78d6; --short: #e34948; --band: #e6e4de;
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #111110; --surface: #1a1a19; --border: #32322f; --grid: #2a2a28;
+    --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e86;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --long: #3987e5; --short: #e66767; --band: #262624;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 14px; }
+h1 { font-size: 20px; margin: 0; font-weight: 650; }
+h2 { font-size: 15px; margin: 0 0 2px; font-weight: 650; }
+.sub { color: var(--text-2); font-size: 13px; }
+.note { color: var(--text-3); font-size: 12px; margin: 0 0 10px; }
+.status { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;
+  padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.status i { font-style: normal; font-weight: 800; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+.tabs button { font: inherit; font-weight: 600; color: var(--text-2); background: none; border: 0;
+  border-bottom: 3px solid transparent; padding: 10px 14px; cursor: pointer; margin-bottom: -1px; }
+.tabs button small { display: block; font-weight: 400; font-size: 12px; color: var(--text-3); }
+.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--s1); }
+.tabs button:focus-visible { outline: 2px solid var(--s1); outline-offset: -2px; border-radius: 6px; }
+.lead { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--s1);
+  border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; color: var(--text-2); font-size: 13px; }
+.lead strong { color: var(--text); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.tile, .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.tile { padding: 12px 14px; }
+.tile .k { color: var(--text-2); font-size: 12px; }
+.tile .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.tile .d { color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.card { padding: 16px; margin-bottom: 14px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 8px 0 10px; align-items: center; }
+.controls label { color: var(--text-2); font-size: 12px; display: inline-flex; gap: 6px; align-items: center; }
+select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-2); margin-bottom: 4px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend b { width: 16px; height: 0; border-top: 2px solid; display: inline-block; }
+.legend b.box { height: 10px; border: 1px solid var(--border); background: var(--band); }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; outline: none; }
+.chart svg:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; border-radius: 6px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  white-space: nowrap; display: none; z-index: 2; }
+.tip .t { color: var(--text-2); margin-bottom: 4px; }
+.tip .r { display: flex; align-items: center; gap: 8px; }
+.tip .r b { width: 12px; border-top: 2px solid; }
+.tip .r strong { font-variant-numeric: tabular-nums; min-width: 64px; text-align: right; }
+.tip .r span { color: var(--text-2); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap;
+  font-variant-numeric: tabular-nums; }
+th { color: var(--text-2); font-weight: 600; font-size: 12px; position: sticky; top: 0; background: var(--surface); }
+td.l, th.l { text-align: left; }
+td.wrap { white-space: normal; }
+tr.hl td { font-weight: 650; }
+.tall { max-height: 420px; overflow-y: auto; }
+.bar { width: 180px; height: 12px; position: relative; display: inline-block; vertical-align: middle; }
+.bar .axis { position: absolute; left: 50%; top: -2px; bottom: -2px; border-left: 1px solid var(--text-3); }
+.bar .fill { position: absolute; top: 1px; bottom: 1px; }
+.bar .tgt { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid2 > * { min-width: 0; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.kv { display: grid; grid-template-columns: auto auto; gap: 4px 16px; font-size: 13px; }
+.kv dt { color: var(--text-2); } .kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.empty { color: var(--text-3); padding: 24px 0; text-align: center; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>QuantCard paper trading</h1>
+    <span class="sub" id="lastbar"></span>
+    <span class="status" id="status" role="status"><i id="status-icon"></i><span id="status-text">Loading</span></span>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-paper" aria-controls="panel-paper" aria-selected="true">Paper trading<small>Real orders on the Binance testnet</small></button>
+    <button role="tab" id="tab-shadow" aria-controls="panel-shadow" aria-selected="false">Shadow books<small>Simulation only, no orders</small></button>
+  </div>
+
+  <!-- ===================== PAPER TRADING ===================== -->
+  <div id="panel-paper" role="tabpanel" aria-labelledby="tab-paper">
+    <div class="lead" id="paper-lead"></div>
+    <div class="tiles" id="paper-tiles"></div>
+
+    <section class="card">
+      <h2>Performance by universe</h2>
+      <p class="note">Each book's PnL as a share of its own capital, from its virtual share of the account. Fees, funding and fills are allocated to the books that caused them.</p>
+      <div class="legend" id="perf-legend"></div>
+      <div class="chart" id="perf-chart"></div>
+      <div class="scroll"><table id="perf-table"></table></div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Testnet margin balance (USDT)</h2>
+        <p class="note">Account value on the testnet, one point per hourly cycle.</p>
+        <div class="chart" id="equity-chart"></div>
+      </section>
+      <section class="card">
+        <h2>Execution so far</h2>
+        <p class="note">Mainnet spread is measured when orders are decided. Testnet slippage comes from a thin sandbox order book, so it is not a cost estimate.</p>
+        <dl class="kv" id="exec"></dl>
+      </section>
+    </div>
+
+    <div class="grid2">
+      <section class="card">
+        <h2>Positions vs target</h2>
+        <div class="controls"><label>Show <select id="pos-view"></select></label></div>
+        <p class="note" id="pos-note"></p>
+        <div class="scroll tall"><table id="positions"></table></div>
+      </section>
+      <section class="card">
+        <h2>Orders in the last traded bar</h2>
+        <p class="note" id="ord-note"></p>
+        <div class="scroll tall"><table id="orders"></table></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Testnet universes</h2>
+      <p class="note">Each testnet universe uses the research ranking rule, but ranks only symbols the testnet lists. Symbols missing on the testnet are replaced by the next ones by volume.</p>
+      <div class="scroll"><table id="universes"></table></div>
+    </section>
+  </div>
+
+  <!-- ===================== SHADOW BOOKS ===================== -->
+  <div id="panel-shadow" role="tabpanel" aria-labelledby="tab-shadow" hidden>
+    <div class="lead"><strong>Simulation only.</strong> Every portfolio is recomputed each hour and marked at Binance mainnet prices with the research backtest and cost model. No orders are sent for these books. Returns are additive, as a fraction of capital.</div>
+    <div class="tiles" id="shadow-tiles"></div>
+
+    <section class="card">
+      <h2>Cumulative return</h2>
+      <div class="controls">
+        <label>Universe set <select id="group">
+          <option value="research">Research universes (as published)</option>
+          <option value="testnet">Testnet-tradeable universes</option>
+        </select></label>
+        <label>Universe <select id="universe"></select></label>
+        <label>Cost scenario <select id="scenario"></select></label>
+      </div>
+      <div class="legend" id="shadow-legend"></div>
+      <div class="chart" id="shadow-chart"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="metrics-title">All books</h2>
+      <p class="note">Same universe set and cost scenario as the chart. Books traded on the testnet are in bold.</p>
+      <div class="scroll"><table id="metrics"></table></div>
+    </section>
+  </div>
+  <p class="note" id="foot"></p>
+</main>
+
+<script>
+"use strict";
+const SCENARIOS = {
+  flat_0bps: "Zero cost", flat_6bps: "Flat 6 bps round trip", taker_fee: "Taker fee only (5 bps/side)",
+  realistic_taker: "Realistic taker (fee + spread + impact + funding)", maker_bound: "Maker bound (2 bps/side + funding)"
+};
+const SERIES = [
+  ["Alpha Pool", "Equal Weight", "Pool EW", "--s1"], ["Alpha Pool", "MVO", "Pool MVO", "--s2"],
+  ["Qualified Alphas", "Equal Weight", "Qualified EW", "--s3"], ["Qualified Alphas", "MVO", "Qualified MVO", "--s4"]
+];
+const SVG = "http://www.w3.org/2000/svg";
+let DATA = null;
+
+const $ = id => document.getElementById(id);
+function el(tag, attrs, text) {
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text !== undefined && text !== null) n.textContent = text;
+  return n;
+}
+function sv(tag, attrs, text) {
+  const n = document.createElementNS(SVG, tag);
+  if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const ok = v => v !== null && v !== undefined && isFinite(v);
+const num = (v, d = 2) => !ok(v) ? "–" : v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const signed = (v, d = 2) => !ok(v) ? "–" : (v > 0 ? "+" : "") + num(v, d);
+const pct = (v, d = 2) => !ok(v) ? "–" : signed(v * 100, d) + "%";
+const pretty = name => name.replace("_testnet", " (testnet)");
+const bookLabel = key => { const [u, s, m] = key.split("|"); return pretty(u) + " · " + s + " · " + m; };
+function utc(t, withDate = true) {
+  const d = new Date(t), p = n => String(n).padStart(2, "0");
+  const hm = p(d.getUTCHours()) + ":" + p(d.getUTCMinutes());
+  return withDate ? d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate()) + " " + hm : hm;
+}
+function ago(ms) {
+  const m = Math.round(ms / 60000);
+  if (m < 1) return "just now";
+  if (m < 90) return m + " min ago";
+  const h = m / 60;
+  return h < 48 ? h.toFixed(1) + " h ago" : (h / 24).toFixed(1) + " d ago";
+}
+function niceTicks(lo, hi, n) {
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+  return out;
+}
+
+/* Line chart: crosshair snaps to the nearest time, one tooltip lists every series. */
+function lineChart(host, cfg) {
+  host.textContent = "";
+  const times = cfg.times, series = cfg.series.filter(s => s.values && s.values.length);
+  if (!times || times.length < 2 || !series.length) {
+    host.appendChild(el("div", { class: "empty" }, cfg.empty || "Not enough data yet."));
+    return;
+  }
+  const W = Math.max(320, host.clientWidth), H = cfg.height || 300;
+  const endLabels = series.length > 1 && series.length <= 4 && W >= 620;
+  const m = { l: 56, r: endLabels ? 142 : 16, t: 12, b: 28 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  let lo = Infinity, hi = -Infinity;
+  for (const s of series) for (const v of s.values) if (v !== null) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  if (cfg.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+  const pad = (hi - lo || 1) * 0.06; lo -= pad; hi += pad;
+  const t0 = times[0], t1 = times[times.length - 1];
+  const X = t => m.l + (t - t0) / (t1 - t0) * iw, Y = v => m.t + (hi - v) / (hi - lo) * ih;
+  const fmt = cfg.fmt || (v => num(v, 2));
+
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, height: H, tabindex: 0, role: "img", "aria-label": cfg.label });
+  for (const [a, b] of cfg.bands || []) {
+    const x0 = X(Math.max(a, t0)), x1 = X(Math.min(b, t1));
+    if (x1 > x0) svg.appendChild(sv("rect", { x: x0, y: m.t, width: x1 - x0, height: ih, fill: css("--band") }));
+  }
+  for (const v of niceTicks(lo, hi, 5)) {
+    svg.appendChild(sv("line", { x1: m.l, x2: m.l + iw, y1: Y(v), y2: Y(v), stroke: css(v === 0 && cfg.zero ? "--text-3" : "--grid"), "stroke-width": 1 }));
+    svg.appendChild(sv("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end", fill: css("--text-3"), "font-size": 11 }, fmt(v)));
+  }
+  const span = t1 - t0, day = 86400;
+  const stepT = span > 6 * day ? Math.ceil(span / day / 7) * day : span > day ? 6 * 3600 * Math.ceil(span / day / 2) : 3600 * Math.max(1, Math.ceil(span / 3600 / 6));
+  for (let t = Math.ceil(t0 / stepT) * stepT; t <= t1; t += stepT) {
+    const d = new Date(t * 1000);
+    const label = stepT >= day ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : utc(t * 1000, false);
+    svg.appendChild(sv("text", { x: X(t), y: H - 8, "text-anchor": "middle", fill: css("--text-3"), "font-size": 11 }, label));
+  }
+  for (const s of series) {
+    let d = "", pen = false;
+    s.values.forEach((v, i) => { if (v === null) { pen = false; return; } d += (pen ? "L" : "M") + X(times[i]).toFixed(1) + " " + Y(v).toFixed(1); pen = true; });
+    svg.appendChild(sv("path", { d, fill: "none", stroke: css(s.color), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    if (times.length <= 12) s.values.forEach((v, i) => { if (v !== null) svg.appendChild(sv("circle", { cx: X(times[i]), cy: Y(v), r: 4, fill: css(s.color), stroke: css("--surface"), "stroke-width": 2 })); });
+  }
+  if (endLabels) {
+    const ends = series.map(s => ({ s, v: s.values[s.values.length - 1] })).filter(e => e.v !== null)
+      .map(e => ({ ...e, y: Y(e.v) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    for (const e of ends) {
+      svg.appendChild(sv("line", { x1: m.l + iw + 6, x2: m.l + iw + 16, y1: e.y, y2: e.y, stroke: css(e.s.color), "stroke-width": 2 }));
+      svg.appendChild(sv("text", { x: m.l + iw + 20, y: e.y + 4, fill: css("--text-2"), "font-size": 11 }, e.s.name + " " + fmt(e.v)));
+    }
+  }
+  const cross = sv("line", { y1: m.t, y2: m.t + ih, stroke: css("--text-3"), "stroke-width": 1, visibility: "hidden" });
+  svg.appendChild(cross);
+  const dots = series.map(s => { const c = sv("circle", { r: 4, fill: css(s.color), stroke: css("--surface"), "stroke-width": 2, visibility: "hidden" }); svg.appendChild(c); return c; });
+  const tip = el("div", { class: "tip" });
+  host.appendChild(svg); host.appendChild(tip);
+
+  let cur = -1;
+  function show(i) {
+    cur = Math.max(0, Math.min(times.length - 1, i));
+    const x = X(times[cur]);
+    cross.setAttribute("x1", x); cross.setAttribute("x2", x); cross.setAttribute("visibility", "visible");
+    tip.textContent = "";
+    const note = cfg.pointNote ? cfg.pointNote(times[cur]) : "";
+    tip.appendChild(el("div", { class: "t" }, utc(times[cur] * 1000) + " UTC" + (note ? " · " + note : "")));
+    series.forEach((s, k) => {
+      const v = s.values[cur];
+      dots[k].setAttribute("visibility", v === null ? "hidden" : "visible");
+      if (v !== null) { dots[k].setAttribute("cx", x); dots[k].setAttribute("cy", Y(v)); }
+      const row = el("div", { class: "r" });
+      const key = el("b"); key.style.borderTopColor = css(s.color);
+      row.appendChild(key); row.appendChild(el("strong", null, v === null ? "–" : fmt(v))); row.appendChild(el("span", null, s.name));
+      tip.appendChild(row);
+    });
+    tip.style.display = "block";
+    const px = x / W * host.clientWidth, tw = tip.offsetWidth;
+    tip.style.left = (px + 14 + tw > host.clientWidth ? px - tw - 14 : px + 14) + "px";
+    tip.style.top = m.t + 4 + "px";
+  }
+  function hide() { cur = -1; cross.setAttribute("visibility", "hidden"); dots.forEach(c => c.setAttribute("visibility", "hidden")); tip.style.display = "none"; }
+  svg.addEventListener("pointermove", ev => {
+    const r = svg.getBoundingClientRect(), t = t0 + ((ev.clientX - r.left) / r.width * W - m.l) / iw * (t1 - t0);
+    let a = 0, b = times.length - 1;
+    while (b - a > 1) { const c = (a + b) >> 1; if (times[c] < t) a = c; else b = c; }
+    show(t - times[a] < times[b] - t ? a : b);
+  });
+  svg.addEventListener("pointerleave", hide);
+  svg.addEventListener("blur", hide);
+  svg.addEventListener("focus", () => show(times.length - 1));
+  svg.addEventListener("keydown", ev => {
+    if (ev.key === "ArrowLeft") { show((cur < 0 ? times.length : cur) - 1); ev.preventDefault(); }
+    if (ev.key === "ArrowRight") { show(cur + 1); ev.preventDefault(); }
+  });
+}
+
+function tile(k, v, d) {
+  const t = el("div", { class: "tile" });
+  t.appendChild(el("div", { class: "k" }, k)); t.appendChild(el("div", { class: "v" }, v));
+  if (d) t.appendChild(el("div", { class: "d" }, d));
+  return t;
+}
+function table(host, head, rows, leftCols = 1, wrapCols = []) {
+  host.textContent = "";
+  const thead = el("thead"), hr = el("tr");
+  head.forEach((h, i) => hr.appendChild(el("th", i < leftCols || wrapCols.includes(i) ? { class: "l" } : null, h)));
+  thead.appendChild(hr); host.appendChild(thead);
+  const tb = el("tbody");
+  for (const r of rows) {
+    const tr = el("tr", r.hl ? { class: "hl" } : null);
+    r.cells.forEach((c, i) => {
+      const cls = (i < leftCols || wrapCols.includes(i) ? "l" : "") + (wrapCols.includes(i) ? " wrap" : "");
+      const td = el("td", cls ? { class: cls.trim() } : null);
+      if (c instanceof Node) td.appendChild(c); else td.textContent = c;
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  }
+  host.appendChild(tb);
+}
+
+/* ---------------- shared header ---------------- */
+function renderStatus(d) {
+  const now = Date.now(), last = d.last_cycle_bar ? Date.parse(d.last_cycle_bar) : null;
+  // A bar opened at T is processed at about T+1h01; the next cycle lands at T+2h01.
+  const late = last === null || now - last > 2.25 * 3600e3;
+  let icon = "✓", text = "Running", color = "--good";
+  if (d.kill_switch) { icon = "■"; text = "Kill switch on: orders blocked"; color = "--critical"; }
+  else if (late) { icon = "!"; text = last === null ? "No cycle yet" : "Stale: last cycle " + ago(now - last - 3600e3); color = "--warning"; }
+  $("status-icon").textContent = icon; $("status-icon").style.color = css(color); $("status-text").textContent = text;
+  $("lastbar").textContent = last === null ? "" : "Last bar processed: " + utc(last) + " UTC";
+}
+
+/* ---------------- paper trading tab ---------------- */
+function renderPaper(d) {
+  const books = d.executed_books || [];
+  const lead = $("paper-lead"); lead.textContent = "";
+  lead.appendChild(el("strong", null, "Real orders on the Binance Futures testnet."));
+  lead.appendChild(document.createTextNode(" " + books.length + " books share one testnet account, " + num(d.capital_usdt, 0) +
+    " USDT gross each. Every hour their targets are added up and only the difference is traded; where books want opposite trades in a symbol, those are matched internally at the mark price. Each book's share of fills, fees and funding is tracked separately. Testnet money is not real and its prices can differ from the real market."));
+
+  const perf = d.book_perf || {}, acct = perf.account ? perf.account.latest : null;
+  const tiles = $("paper-tiles"); tiles.textContent = "";
+  const eq = d.equity, last = eq.length ? eq[eq.length - 1] : null;
+  const e = d.execution || {};
+  if (last) {
+    tiles.appendChild(tile("Margin balance", num(last.margin_balance, 2), "USDT on the testnet account"));
+    if (acct) tiles.appendChild(tile("Account PnL", signed(acct.pnl, 2), "USDT since " + (d.ledger_started ? utc(Date.parse(d.ledger_started)) : "start")));
+    tiles.appendChild(tile("Gross exposure", num(last.gross_notional, 0), num(last.gross_notional / d.total_capital_usdt * 100, 0) + "% of " + num(d.total_capital_usdt, 0) + " combined"));
+    tiles.appendChild(tile("Net exposure", signed(last.net_notional, 0), "USDT; 0 means dollar-neutral"));
+    tiles.appendChild(tile("Open positions", String(last.positions), "after netting"));
+  }
+  tiles.appendChild(tile("Fees paid", num(e.fees_usdt, 2), ok(e.fee_bps_per_side) ? num(e.fee_bps_per_side, 2) + " bps per side" : ""));
+
+  // ---- performance by universe ----
+  const times = d.book_perf_times || [];
+  const series = books.map((b, i) => ({
+    name: b.split("|")[0].replace("_testnet", ""), color: SERIES[i % 4][3],
+    values: perf[b] ? perf[b].pnl.map(v => v === null ? null : v / d.capital_usdt) : null
+  }));
+  const legend = $("perf-legend"); legend.textContent = "";
+  series.forEach(s => { const item = el("span"), key = el("b"); key.style.borderTopColor = css(s.color); item.appendChild(key); item.appendChild(document.createTextNode(s.name)); legend.appendChild(item); });
+  lineChart($("perf-chart"), {
+    times, series, zero: true, fmt: v => pct(v, 2), label: "Return of each traded book on the testnet",
+    empty: "Per-book results start with the first cycle after the switch to several books."
+  });
+  const rows = books.filter(b => perf[b]).map(b => {
+    const l = perf[b].latest;
+    return { cells: [pretty(b.split("|")[0]), b.split("|")[1] + " · " + b.split("|")[2], signed(l.pnl, 2), pct(l.return), num(l.gross, 0), signed(l.net, 0), l.positions, num(l.fees, 2), signed(l.funding, 2), num(l.turnover, 3), num(l.crossed / Math.max(l.traded, 1e-9) * 100, 0) + "%"] };
+  });
+  if (perf.house) {
+    const h = perf.house.latest;
+    rows.push({ cells: ["Unallocated", "rounding and catch-up", signed(h.pnl, 2), "–", num(h.gross, 0), signed(h.net, 0), h.positions, num(h.fees, 2), signed(h.funding, 2), "–", "–"] });
+  }
+  if (acct) {
+    const sum = Object.entries(perf).filter(([k]) => k !== "account").reduce((a, [, v]) => a + (v.latest.pnl || 0), 0);
+    rows.push({ hl: true, cells: ["Account", "books + unallocated = " + signed(sum, 2), signed(acct.pnl, 2), pct(acct.pnl / d.total_capital_usdt), num(acct.gross, 0), signed(acct.net, 0), acct.positions, "", "", "", ""] });
+  }
+  table($("perf-table"), ["Universe", "Book", "PnL (USDT)", "Return", "Gross", "Net", "Positions", "Fees", "Funding", "Hourly turnover", "Matched internally"], rows, 2);
+
+  // ---- account history ----
+  lineChart($("equity-chart"), {
+    times: d.equity.map(r => Date.parse(r.time) / 1000), label: "Testnet margin balance over time", height: 220,
+    series: [{ name: "Margin balance", color: "--s1", values: d.equity.map(r => r.margin_balance) }], fmt: v => num(v, 0)
+  });
+  const host = $("exec"); host.textContent = "";
+  const kv = [
+    ["Hours traded", e.bars_traded ?? 0],
+    ["Orders sent / filled / errors", (e.orders_sent ?? 0) + " / " + (e.orders_filled ?? 0) + " / " + (e.orders_error ?? 0)],
+    ["Notional traded", num(e.traded_usdt, 0) + " USDT"],
+    ["Median mainnet half-spread", num(e.median_mainnet_half_spread_bps, 2) + " bps"],
+    ["Median testnet slippage vs mid", num(e.median_testnet_slippage_bps, 2) + " bps"],
+  ];
+  const tb = e.turnover_by_bar || [];
+  if (tb.length) kv.push(["Mean hourly account turnover (last " + tb.length + " h)", num(tb.reduce((a, b) => a + b.turnover, 0) / tb.length, 3)]);
+  const dropped = [...new Set(Object.values(d.target_dropped || {}).flat())];
+  kv.push(["Dropped from last targets", dropped.length ? dropped.join(", ") + " (rest of each book rescaled to neutral)" : "none"]);
+  for (const [k, v] of kv) { host.appendChild(el("dt", null, k)); host.appendChild(el("dd", null, String(v))); }
+
+  // ---- positions ----
+  const sel = $("pos-view"), views = d.position_views || {}, keep = sel.value;
+  sel.textContent = "";
+  for (const k of Object.keys(views)) sel.appendChild(el("option", { value: k }, k === "account" ? "Whole account (netted)" : pretty(k.split("|")[0]) + " book"));
+  sel.value = keep in views ? keep : "account";
+  const p = views[sel.value] || [];
+  const scale = Math.max(1, ...p.map(r => Math.max(Math.abs(r.held_usdt), Math.abs(r.target_usdt))));
+  table($("positions"), ["Symbol", "Side", "Held (USDT)", "Target (USDT)", ""], p.map(r => ({
+    cells: [r.symbol, r.held_usdt > 0 ? "Long" : r.held_usdt < 0 ? "Short" : "Flat", signed(r.held_usdt, 0), signed(r.target_usdt, 0), bar(r.held_usdt, r.target_usdt, scale)]
+  })), 2);
+  $("pos-note").textContent = (d.positions_bar ? "As of bar " + utc(Date.parse(d.positions_bar)) + " UTC. " : "") +
+    (sel.value === "account" ? "Real exchange positions. " : "This book's virtual share of the account. ") + "Bar: held (blue long, red short). Tick: target.";
+
+  const o = d.orders || [];
+  $("ord-note").textContent = d.orders_bar ? "Bar " + utc(Date.parse(d.orders_bar)) + " UTC, " + o.length + " netted market orders." : "No orders sent yet.";
+  table($("orders"), ["Symbol", "Side", "Notional", "Status", "Slippage (bps)", "Mainnet ½ spread (bps)", "Fee"], o.map(r => ({
+    cells: [r.symbol, r.side === "BUY" ? "Buy" : "Sell", num(r.notional, 0), r.status, signed(r.slippage_bps_vs_testnet_mid, 1), num(r.mainnet_half_spread_bps, 2), num(r.fee_usdt, 3)]
+  })), 2);
+
+  const traded = new Set(books.map(b => b.split("|")[0]));
+  const tu = (d.universes || []).filter(u => u.group === "testnet");
+  table($("universes"), ["Universe", "Members", "Research members", "Research symbols not on testnet", "Replaced by"], tu.map(u => ({
+    hl: traded.has(u.name),
+    cells: [pretty(u.name) + (traded.has(u.name) ? " · traded" : ""), u.members ?? "–", u.research_members ?? "–",
+      (u.not_on_testnet || []).join(", ") || "none", (u.substitutes || []).join(", ") || "none"]
+  })), 1, [3, 4]);
+}
+function bar(held, target, scale) {
+  const b = el("span", { class: "bar", role: "img", "aria-label": "held " + num(held, 0) + ", target " + num(target, 0) });
+  const w = Math.min(50, Math.abs(held) / scale * 50), f = el("span", { class: "fill" });
+  f.style.width = w + "%"; f.style.background = css(held >= 0 ? "--long" : "--short");
+  f.style.left = held >= 0 ? "50%" : (50 - w) + "%";
+  f.style.borderRadius = held >= 0 ? "0 4px 4px 0" : "4px 0 0 4px";
+  b.appendChild(f); b.appendChild(el("span", { class: "axis" }));
+  const t = el("span", { class: "tgt" }); t.style.left = "calc(" + (50 + Math.max(-50, Math.min(50, target / scale * 50))) + "% - 1px)";
+  b.appendChild(t);
+  return b;
+}
+
+/* ---------------- shadow tab ---------------- */
+function backfilledBands(times, realtime) {
+  const live = new Set(realtime || []), bands = [];
+  let start = null;
+  times.forEach((t, i) => {
+    if (!live.has(t)) { if (start === null) start = i === 0 ? t : (times[i - 1] + t) / 2; }
+    else if (start !== null) { bands.push([start, (times[i - 1] + t) / 2]); start = null; }
+  });
+  if (start !== null) bands.push([start, times[times.length - 1]]);
+  return bands;
+}
+function fillUniverses(d) {
+  const group = $("group").value, sel = $("universe"), keep = sel.value;
+  sel.textContent = "";
+  const names = (d.universes || []).filter(u => u.group === group && d.shadow_curves[u.name + "|Alpha Pool|Equal Weight"]).map(u => u.name);
+  for (const n of names) sel.appendChild(el("option", { value: n }, pretty(n)));
+  const traded = (d.executed_books || []).map(b => b.split("|")[0]).find(n => names.includes(n));
+  sel.value = names.includes(keep) ? keep : traded || names[0] || "";
+}
+function renderShadow(d) {
+  const group = $("group").value, u = $("universe").value, sc = $("scenario").value;
+  const times = d.shadow_times || [], live = d.realtime[u] || [];
+
+  const tiles = $("shadow-tiles"); tiles.textContent = "";
+  const nBooks = Object.keys(d.shadow_curves).length;
+  tiles.appendChild(tile("Books simulated", String(nBooks), "research and testnet-tradeable universes"));
+  tiles.appendChild(tile("Hourly bars", String(times.length), "since " + d.live_start));
+  tiles.appendChild(tile("Recorded in real time", live.length + " of " + times.length, u ? pretty(u) + "; the rest were backfilled" : ""));
+  const c = d.shadow_curves[u + "|Alpha Pool|Equal Weight"];
+  if (c && c.flat_0bps) tiles.appendChild(tile(pretty(u) + " Pool EW, simulated", pct(c.flat_0bps[c.flat_0bps.length - 1]),
+    "zero cost · realistic taker " + pct(c.realistic_taker ? c.realistic_taker[c.realistic_taker.length - 1] : null)));
+
+  const legend = $("shadow-legend"); legend.textContent = "";
+  const series = SERIES.map(([set, method, name, color]) => {
+    const curve = d.shadow_curves[u + "|" + set + "|" + method];
+    const item = el("span"), key = el("b"); key.style.borderTopColor = css(color);
+    item.appendChild(key); item.appendChild(document.createTextNode(name)); legend.appendChild(item);
+    return { name, color, values: curve ? curve[sc] : null };
+  });
+  const chip = el("span"); chip.appendChild(el("b", { class: "box" })); chip.appendChild(document.createTextNode("Backfilled (computed after the fact)")); legend.appendChild(chip);
+  const liveSet = new Set(live);
+  lineChart($("shadow-chart"), {
+    times, series, zero: true, fmt: v => pct(v, 1), label: "Simulated cumulative return for " + pretty(u),
+    bands: backfilledBands(times, live), pointNote: t => liveSet.has(t) ? "real time" : "backfilled",
+    empty: "No simulated returns for this universe yet. They appear after its first cycle."
+  });
+
+  const inGroup = new Set((d.universes || []).filter(x => x.group === group).map(x => x.name));
+  $("metrics-title").textContent = group === "testnet" ? "All testnet-tradeable books" : "All research books";
+  const rows = d.shadow_metrics.filter(r => r.scenario === sc && inGroup.has(r.universe)).map(r => ({
+    hl: (d.executed_books || []).includes(r.universe + "|" + r.alpha_set + "|" + r.method),
+    cells: [pretty(r.universe), r.alpha_set, r.method, r.bars, pct(r.net_return), num(r.sharpe, 2), pct(-Math.abs(r.max_drawdown)), num(r.hourly_turnover, 3)]
+  }));
+  table($("metrics"), ["Universe", "Alpha set", "Method", "Bars", "Net return", "Sharpe (ann.)", "Max drawdown", "Hourly turnover"], rows, 3);
+}
+
+/* ---------------- wiring ---------------- */
+function activeTab() { return location.hash === "#shadow" ? "shadow" : "paper"; }
+function showTab() {
+  const t = activeTab();
+  for (const name of ["paper", "shadow"]) {
+    $("tab-" + name).setAttribute("aria-selected", String(name === t));
+    $("panel-" + name).hidden = name !== t;
+  }
+  render();
+}
+function render() {
+  if (!DATA) return;
+  renderStatus(DATA);
+  if (activeTab() === "paper") renderPaper(DATA); else renderShadow(DATA);
+  $("foot").textContent = "Data written " + utc(Date.parse(DATA.generated)) + " UTC (" + ago(Date.now() - Date.parse(DATA.generated)) + "). Times are UTC. The page refreshes every minute.";
+}
+async function load() {
+  try {
+    const res = await fetch("data.json?" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    const first = DATA === null;
+    DATA = await res.json();
+    DATA.realtime = DATA.realtime || {};
+    if (first) {
+      for (const k in SCENARIOS) $("scenario").appendChild(el("option", { value: k }, SCENARIOS[k]));
+      const traded = (DATA.executed_books || [""])[0].split("|")[0];
+      $("group").value = traded.endsWith("_testnet") ? "testnet" : "research";
+    }
+    fillUniverses(DATA);
+    render();
+  } catch (err) {
+    $("status-icon").textContent = "!"; $("status-icon").style.color = css("--warning");
+    $("status-text").textContent = "Cannot load data.json";
+  }
+}
+$("tab-paper").addEventListener("click", () => { location.hash = "#paper"; });
+$("tab-shadow").addEventListener("click", () => { location.hash = "#shadow"; });
+window.addEventListener("hashchange", showTab);
+$("group").addEventListener("change", () => { fillUniverses(DATA); render(); });
+$("universe").addEventListener("change", render);
+$("scenario").addEventListener("change", render);
+$("pos-view").addEventListener("change", render);
+let resizeTimer; window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+showTab(); load(); setInterval(load, 60000);
+</script>
+</body>
+</html>

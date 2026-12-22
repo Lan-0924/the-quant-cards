@@ -1,0 +1,138 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,is_sharpe,observations,features,source_pool
+703facbc422773ee,"sub(signed_rank(upper_shadow_ratio:last), winsorize(body_ratio:last))",1.0,2,0.03583,0.03583,0.309,59.59,10.2286,37199,"['body_ratio', 'upper_shadow_ratio']",seed999_Universe100_2021-2026
+34fa29c39374815d,rank(body_ratio:last),-1.0,1,0.03595,-0.03595,-0.297,-57.31,9.1435,37199,['body_ratio'],seed2029_Universe100_2021-2026
+2ba62423704bfa9d,"mul(scale_l2(upper_shadow_ratio:last), scale_l1(quote_imbalance:min))",-1.0,2,0.02005,-0.02005,-0.181,-34.83,7.6935,37199,"['quote_imbalance', 'upper_shadow_ratio']",seed2031_Universe100_2021-2026
+5c700f3d39b04040,"mul(rank(demean(lower_shadow_ratio:std)), ts_zscore(scale_maxabs(body_ratio:last), window=12))",-1.0,3,0.02652,-0.02652,-0.232,-44.67,7.5397,37177,"['body_ratio', 'lower_shadow_ratio']",seed2025_Universe100_2021-2026
+5828ff86cd16248e,"greater(signed_rank(simple_return:sum), zscore(upper_shadow_ratio:last))",-1.0,2,0.0224,-0.0224,-0.195,-37.52,6.6942,37199,"['simple_return', 'upper_shadow_ratio']",seed2025_Universe100_2021-2026
+f908217076f67115,"rank(ts_delta(signed_rank(simple_return:last), window=48))",-1.0,3,0.02739,-0.02739,-0.209,-40.23,5.9624,37152,['simple_return'],seed2025_Universe100_2021-2026
+99e58ddfd4b6892c,"ts_delta(zscore(body_ratio:last), window=12)",-1.0,2,0.02505,-0.02505,-0.212,-40.96,5.692,37186,['body_ratio'],seed2031_Universe100_2021-2026
+95fb8cfa40ca525e,"greater(ts_zscore(zscore(simple_return:sum), window=24), less(signed_rank(body_ratio:last), scale_l1(taker_buy_ratio:mean)))",-1.0,3,0.03757,-0.03757,-0.265,-51.03,4.7972,37177,"['body_ratio', 'simple_return', 'taker_buy_ratio']",seed2025_Universe100_2021-2026
+8eebf35ae8c52490,"add(ts_rank(sub(body_ratio:last, quote_imbalance:mean), window=3), mul(scale_maxabs(simple_return:sum), signed_rank(lower_shadow_ratio:last)))",-1.0,3,0.02964,-0.02964,-0.242,-46.76,4.691,37198,"['body_ratio', 'lower_shadow_ratio', 'quote_imbalance', 'simple_return']",seed2031_Universe100_2021-2026
+ab9f3954c81bc966,rank(winsorize(sell_quote_ratio:last)),1.0,2,0.01642,0.01642,0.157,30.24,4.2877,37199,['sell_quote_ratio'],seed314_Universe100_2021-2026
+d3dafd20ba9034ee,"sub(rank(log_return:sum), scale_maxabs(vwap:min))",-1.0,2,0.04268,-0.04268,-0.262,-50.57,4.0128,37200,"['log_return', 'vwap']",seed2027_Universe100_2021-2026
+1b1518736cc43dc8,"scale_maxabs(ts_max(rank(simple_return:mean), window=2))",-1.0,3,0.04703,-0.04703,-0.308,-59.49,3.9139,37199,['simple_return'],seed2029_Universe100_2021-2026
+f0db0fed231085d3,"less(ts_log_return(volume_per_trade:sum, window=8), signed_rank(body_ratio:last))",-1.0,2,0.02245,-0.02245,-0.193,-37.27,3.7669,37177,"['body_ratio', 'volume_per_trade']",seed2029_Universe100_2021-2026
+bcbb400ede8a7462,"greater(demean(quote_imbalance:min), signed_rank(body_ratio:last))",1.0,2,0.02008,0.02008,0.171,32.94,3.6981,37199,"['body_ratio', 'quote_imbalance']",seed2031_Universe100_2021-2026
+d00f4297ff9fadb9,"ts_delta(signed_rank(log_return:sum), window=3)",-1.0,2,0.02663,-0.02663,-0.176,-34.03,3.5133,37197,['log_return'],seed2027_Universe100_2021-2026
+b9325d7881ba99f7,"greater(sub(zscore(simple_return:sum), rank(upper_shadow_ratio:last)), less(signed_rank(body_ratio:last), scale_l1(taker_buy_ratio:mean)))",-1.0,3,0.04603,-0.04603,-0.334,-64.4,3.3855,37187,"['body_ratio', 'simple_return', 'taker_buy_ratio', 'upper_shadow_ratio']",seed2025_Universe100_2021-2026
+f0cb0e0ebf80ee58,"ts_delta(signed_rank(simple_return:mean), window=5)",-1.0,2,0.02745,-0.02745,-0.184,-35.45,3.3144,37195,['simple_return'],seed2025_Universe100_2021-2026
+adeb6458419a30c0,"greater(neg(body_ratio:last), sqrt(taker_buy_ratio:min))",1.0,2,0.02248,0.02248,0.194,36.13,3.2718,34745,"['body_ratio', 'taker_buy_ratio']",seed999_Universe100_2021-2026
+c5b81af9830dd017,"ts_max(rank(scale_maxabs(simple_return:sum)), window=3)",-1.0,3,0.0467,-0.0467,-0.329,-63.49,3.2298,37198,['simple_return'],seed2032_Universe100_2021-2026
+f5bb38a27cbb8ed6,"ts_rank(signed_rank(simple_return:sum), window=5)",-1.0,2,0.02411,-0.02411,-0.183,-35.37,3.212,37196,['simple_return'],seed2029_Universe100_2021-2026
+17c5450350cafe8e,"ts_delta(sub(zscore(simple_return:sum), rank(upper_shadow_ratio:last)), window=24)",-1.0,3,0.03572,-0.03572,-0.236,-45.44,2.9021,37176,"['simple_return', 'upper_shadow_ratio']",seed2025_Universe100_2021-2026
+eebf5fb632bfbc3b,"sub(signed_log1p(scale_maxabs(log_return:sum)), neg(abs(taker_buy_ratio:sum)))",-1.0,3,0.02285,-0.02285,-0.186,-35.8,2.6402,37200,"['log_return', 'taker_buy_ratio']",seed2032_Universe100_2021-2026
+f3c5eaa568a61d62,"greater(sub(sqrt(simple_return:last), zscore(intrabar_volatility:mean)), signed_rank(zscore(body_ratio:last)))",1.0,3,0.04532,0.04532,0.196,36.45,2.6261,34713,"['body_ratio', 'intrabar_volatility', 'simple_return']",seed1234_Universe100_2021-2026
+f58c9b6be2676f6b,"ts_zscore(close:last, window=12)",-1.0,1,0.03816,-0.03816,-0.21,-40.58,2.5995,37189,['close'],seed42_Universe100_2021-2026
+ef1cf103facb5811,"add(scale_maxabs(signed_rank(intrabar_volatility:sum)), scale_maxabs(zscore(simple_return:mean)))",-1.0,3,0.05087,-0.05087,-0.239,-46.09,2.5643,37200,"['intrabar_volatility', 'simple_return']",seed2029_Universe100_2021-2026
+9535fe716c28558d,"less(scale_maxabs(lower_shadow_ratio:last), scale_maxabs(body_ratio:last))",-1.0,2,0.02191,-0.02191,-0.185,-35.08,2.5586,36029,"['body_ratio', 'lower_shadow_ratio']",seed999_Universe100_2021-2026
+6da382815ab0dd94,"ts_return(rank(body_ratio:last), window=72)",-1.0,2,0.02326,-0.02326,-0.203,-39.07,2.5194,37128,['body_ratio'],seed2025_Universe100_2021-2026
+ba23fdc965662e91,"less(ts_var(scale_l2(log_return:sum), window=120), scale_l1(signed_rank(simple_return:sum)))",-1.0,3,0.0183,-0.0183,-0.139,-26.4,2.4414,36216,"['log_return', 'simple_return']",seed2027_Universe100_2021-2026
+23bc3652aa132841,log(signed_rank(taker_buy_ratio:min)),-1.0,2,0.01566,-0.01566,-0.101,-19.47,2.4284,37194,['taker_buy_ratio'],seed777_Universe100_2021-2026
+5769a1a44ac92c4d,rank(body_ratio:sum),-1.0,1,0.02422,-0.02422,-0.185,-35.69,2.3585,37200,['body_ratio'],seed999_Universe100_2021-2026
+1cb560749efcbde6,"add(ts_skew(close:max, window=12), winsorize(taker_buy_ratio:min))",-1.0,2,0.0129,-0.0129,-0.08,-15.43,2.325,37189,"['close', 'taker_buy_ratio']",seed777_Universe100_2021-2026
+11dbed48e947c69a,"less(scale_l1(log_return:sum), scale_l2(vwap:min))",1.0,2,0.02813,0.02813,0.207,39.53,2.2158,36321,"['log_return', 'vwap']",seed2026_Universe100_2021-2026
+a706ec8fb4fc4187,rank(sell_quote_ratio:std),1.0,1,0.01783,0.01783,0.142,27.4,2.2102,37200,['sell_quote_ratio'],seed314_Universe100_2021-2026
+4b136ef33e5acd67,"less(zscore(simple_return:mean), signed_rank(log_return:sum))",1.0,2,0.02957,0.02957,0.213,41.0,2.1915,37193,"['log_return', 'simple_return']",seed2027_Universe100_2021-2026
+5f7633eb9f114739,"ts_max(winsorize(zscore(taker_buy_ratio:min)), window=2)",-1.0,3,0.01605,-0.01605,-0.104,-19.98,2.1862,37188,['taker_buy_ratio'],seed888_Universe100_2021-2026
+a83b96a203b55ce2,"ts_mean(signed_rank(body_ratio:last), window=8)",-1.0,2,0.01209,-0.01209,-0.104,-20.0,2.1676,37193,['body_ratio'],seed2028_Universe100_2021-2026
+df6cdf3af2be22da,"less(signed_rank(vwap:min), signed_rank(log_return:sum))",-1.0,2,0.03608,-0.03608,-0.255,-48.93,2.1365,36774,"['log_return', 'vwap']",seed2027_Universe100_2021-2026
+8ceefb0510e8b22a,"neg(winsorize(ts_log_return(close:last, window=3)))",1.0,3,0.04362,0.04362,0.211,40.64,2.0931,37197,['close'],seed888_Universe100_2021-2026
+879e057dafd696ec,"scale_l1(add(zscore(intrabar_volatility:sum), scale_maxabs(body_ratio:last)))",-1.0,3,0.05246,-0.05246,-0.244,-47.12,2.0676,37199,"['body_ratio', 'intrabar_volatility']",seed1234_Universe100_2021-2026
+566d69a63eae9f83,signed_sqrt(sqrt(simple_return:last)),-1.0,2,0.04908,-0.04908,-0.215,-40.74,2.0402,36067,['simple_return'],seed2030_Universe100_2021-2026
+c420059b28ce958f,"scale_l1(greater(rank(log_return:sum), zscore(simple_return:mean)))",1.0,3,0.04404,0.04404,0.303,58.43,2.0381,37164,"['log_return', 'simple_return']",seed2027_Universe100_2021-2026
+c8fc86a1aa73c9b1,"ts_decay_linear(rank(log_return:sum), window=24)",-1.0,2,0.03215,-0.03215,-0.198,-38.13,1.9683,37177,['log_return'],seed2032_Universe100_2021-2026
+220d53c5f9242814,"less(scale_maxabs(zscore(simple_return:mean)), less(zscore(simple_return:mean), signed_rank(log_return:sum)))",1.0,3,0.04047,0.04047,0.273,52.56,1.9151,37194,"['log_return', 'simple_return']",seed2027_Universe100_2021-2026
+4f22ea0ef5a9f98c,"ts_max(rank(scale_maxabs(simple_return:sum)), window=24)",-1.0,3,0.03691,-0.03691,-0.29,-55.83,1.9104,37177,['simple_return'],seed2032_Universe100_2021-2026
+d5810227d6ad4016,"greater(greater(close:sum, volume:min), ts_skew(close:max, window=12))",1.0,2,0.01376,0.01376,0.084,16.06,1.8882,36832,"['close', 'volume']",seed777_Universe100_2021-2026
+7378e172ab48d5fb,"signed_rank(sub(zscore(volume_per_trade:std), scale_maxabs(buy_sell_ratio:min)))",1.0,3,0.01421,0.01421,0.12,23.11,1.8385,37194,"['buy_sell_ratio', 'volume_per_trade']",seed555_Universe100_2021-2026
+329f78a76afda55f,"less(signed_rank(log_return:sum), signed_rank(quote_volume:last))",1.0,2,0.02759,0.02759,0.2,38.36,1.8331,36781,"['log_return', 'quote_volume']",seed2032_Universe100_2021-2026
+736c12b5f465cebf,"add(ts_skew(close:last, window=12), ts_skew(close:last, window=8))",-1.0,2,0.01348,-0.01348,-0.082,-15.9,1.8175,37189,['close'],seed888_Universe100_2021-2026
+11a6a4e82b450c41,"ts_zscore(scale_maxabs(zscore(simple_return:max)), window=48)",-1.0,3,0.01617,-0.01617,-0.106,-20.4,1.787,37153,['simple_return'],seed2025_Universe100_2021-2026
+3a5b7483ab833cb1,"ts_mean(neg(signed_rank(quote_imbalance:max)), window=8)",-1.0,3,0.01597,-0.01597,-0.119,-22.9,1.6645,37193,['quote_imbalance'],seed2031_Universe100_2021-2026
+b564e8484d27948c,"winsorize(ts_cov(zscore(num_trades:mean), signed_rank(volume:last), window=24))",-1.0,3,0.02096,-0.02096,-0.135,-26.1,1.6372,37177,"['num_trades', 'volume']",seed888_Universe100_2021-2026
+aa8ff2386db81982,"ts_zscore(signed_rank(log_return:sum), window=2)",-1.0,2,0.01171,-0.01171,-0.105,-20.18,1.6292,37199,['log_return'],seed2026_Universe100_2021-2026
+5f1e0fdb30e65861,"ts_delta(scale_maxabs(log_return:sum), window=72)",-1.0,2,0.02949,-0.02949,-0.192,-37.02,1.5962,37128,['log_return'],seed2032_Universe100_2021-2026
+95b9f1a23f23104d,"ts_std(zscore(intrabar_volatility:sum), window=5)",-1.0,2,0.03282,-0.03282,-0.253,-48.82,1.5662,37196,['intrabar_volatility'],seed1234_Universe100_2021-2026
+121d8ef1a70e1257,"ts_max(signed_sqrt(taker_buy_ratio:min), window=5)",-1.0,2,0.01395,-0.01395,-0.091,-17.52,1.5121,37196,['taker_buy_ratio'],seed888_Universe100_2021-2026
+9e17e5a5637e300d,rank(num_trades:last),-1.0,1,0.01584,-0.01584,-0.086,-16.67,1.4936,37199,['num_trades'],seed888_Universe100_2021-2026
+3503f4e6d93359f8,"add(scale_l1(average_trade_quote:std), scale_l2(buy_quote_ratio:max))",1.0,2,0.01342,0.01342,0.104,19.97,1.4883,37200,"['average_trade_quote', 'buy_quote_ratio']",seed314_Universe100_2021-2026
+e180304d0e2d8a9a,"ts_var(mul(taker_buy_ratio:max, taker_buy_ratio:last), window=8)",1.0,2,0.01074,0.01074,0.068,13.04,1.4866,37193,['taker_buy_ratio'],seed42_Universe100_2021-2026
+ec00b1d995582dc9,"ts_max(zscore(zscore(simple_return:sum)), window=8)",-1.0,3,0.04286,-0.04286,-0.328,-63.18,1.4604,37193,['simple_return'],seed2026_Universe100_2021-2026
+6041e38c0329aa96,"ts_zscore(close:last, window=48)",-1.0,1,0.03335,-0.03335,-0.182,-35.03,1.4371,37153,['close'],seed42_Universe100_2021-2026
+d19cfbb2b73806cb,"ts_delta(scale_maxabs(simple_return:mean), window=48)",-1.0,2,0.0303,-0.0303,-0.196,-37.76,1.4328,37152,['simple_return'],seed2025_Universe100_2021-2026
+7aa50e9026620ba1,"ts_corr(scale_l2(average_trade_size:min), scale_l1(low:min), window=24)",-1.0,2,0.01042,-0.01042,-0.082,-15.83,1.424,37056,"['average_trade_size', 'low']",seed314_Universe100_2021-2026
+10bfc4e3ad15319d,"ts_regression_residual(signed_rank(num_trades:last), ts_skew(close:last, window=12), window=48)",-1.0,2,0.01358,-0.01358,-0.087,-16.73,1.4053,37142,"['close', 'num_trades']",seed888_Universe100_2021-2026
+fcfbd8a9727582f5,"ts_max(zscore(taker_buy_ratio:min), window=24)",-1.0,2,0.01419,-0.01419,-0.125,-24.12,1.3839,37056,['taker_buy_ratio'],seed2029_Universe100_2021-2026
+087cc2735cf99526,"ts_median(scale_l1(buy_sell_ratio:min), window=5)",-1.0,2,0.01901,-0.01901,-0.147,-28.32,1.3537,37170,['buy_sell_ratio'],seed555_Universe100_2021-2026
+19ee1aefa2a37de5,"ts_zscore(signed_sqrt(dollar_volume:last), window=240)",-1.0,2,0.01619,-0.01619,-0.101,-19.48,1.288,36961,['dollar_volume'],seed777_Universe100_2021-2026
+369257b97098af86,"mul(scale_l2(taker_buy_ratio:min), signed_log1p(volume:last))",-1.0,2,0.02111,-0.02111,-0.121,-23.26,1.2834,37194,"['taker_buy_ratio', 'volume']",seed777_Universe100_2021-2026
+eec8e09b0cb9391d,"add(scale_l1(quote_imbalance:min), sign(body_ratio:mean))",-1.0,2,0.02344,-0.02344,-0.196,-37.77,1.278,37200,"['body_ratio', 'quote_imbalance']",seed2031_Universe100_2021-2026
+3ba13909d858b95a,"mul(ts_var(scale_l2(log_return:sum), window=24), rank(zscore(simple_return:mean)))",-1.0,3,0.04985,-0.04985,-0.294,-56.61,1.2247,37177,"['log_return', 'simple_return']",seed2027_Universe100_2021-2026
+565928350cf60222,abs(zscore(zscore(intrabar_volatility:std))),-1.0,3,0.00596,-0.00596,-0.042,-8.03,1.2188,37200,['intrabar_volatility'],seed1234_Universe100_2021-2026
+05f1dcd1d30e4998,"ts_delta(scale_maxabs(zscore(quote_imbalance:sum)), window=24)",-1.0,3,0.00897,-0.00897,-0.082,-15.81,1.0434,37176,['quote_imbalance'],seed2025_Universe100_2021-2026
+c30fc6e3d5265ddd,"mul(sqrt(scale_maxabs(buy_sell_ratio:min)), greater(zscore(intrabar_volatility:sum), scale_maxabs(intrabar_volatility:max)))",-1.0,3,0.03728,-0.03728,-0.214,-41.32,0.9722,37194,"['buy_sell_ratio', 'intrabar_volatility']",seed555_Universe100_2021-2026
+096d87acb94894a2,"ts_max(scale_maxabs(log_return:sum), window=24)",-1.0,2,0.03401,-0.03401,-0.187,-36.1,0.959,37177,['log_return'],seed2032_Universe100_2021-2026
+271392147572a1a5,"ts_max(zscore(log_return:sum), window=48)",-1.0,2,0.03437,-0.03437,-0.254,-48.93,0.9346,37153,['log_return'],seed2026_Universe100_2021-2026
+583fc445f133e49c,"ts_regression_residual(ts_return(close:last, window=5), ts_rank(volume:mean, window=240), window=12)",-1.0,2,0.0268,-0.0268,-0.139,-26.76,0.9239,36950,"['close', 'volume']",seed42_Universe100_2021-2026
+8dee16232dbe3ca4,scale_maxabs(rank(scale_l1(average_trade_quote:std))),1.0,3,0.00932,0.00932,0.061,11.75,0.8918,37200,['average_trade_quote'],seed314_Universe100_2021-2026
+c9057549ca871db1,"mul(scale_maxabs(simple_return:sum), signed_rank(lower_shadow_ratio:last))",-1.0,2,0.02365,-0.02365,-0.176,-33.9,0.8869,37199,"['lower_shadow_ratio', 'simple_return']",seed2031_Universe100_2021-2026
+59e2dc231f901bee,"ts_mean(zscore(body_ratio:last), window=24)",-1.0,2,0.00541,-0.00541,-0.046,-8.94,0.8707,37153,['body_ratio'],seed2028_Universe100_2021-2026
+29c28326bcfe569b,"ts_rank(neg(scale_maxabs(intrabar_volatility:mean)), window=120)",1.0,3,0.01812,0.01812,0.13,25.07,0.8701,37081,['intrabar_volatility'],seed1234_Universe100_2021-2026
+456df8af941ae839,"ts_delta(zscore(intrabar_volatility:sum), window=48)",-1.0,2,0.01324,-0.01324,-0.089,-17.23,0.8685,37152,['intrabar_volatility'],seed555_Universe100_2021-2026
+666783b3e77d3498,"sign(ts_log_return(close:last, window=3))",-1.0,2,0.02206,-0.02206,-0.132,-24.51,0.8664,34497,['close'],seed42_Universe100_2021-2026
+de8a16ff9d2a9775,"rank(ts_max(scale_l1(body_volatility:mean), window=8))",-1.0,3,0.03878,-0.03878,-0.181,-34.88,0.8636,37193,['body_volatility'],seed2028_Universe100_2021-2026
+5a7d8ab7f5f08fda,"add(zscore(intrabar_volatility:mean), zscore(buy_sell_ratio:sum))",-1.0,2,0.03177,-0.03177,-0.182,-35.18,0.8599,37200,"['buy_sell_ratio', 'intrabar_volatility']",seed555_Universe100_2021-2026
+5407dc5b92de3a8f,rank(volume:last),-1.0,1,0.01601,-0.01601,-0.091,-17.54,0.8536,37199,['volume'],seed101_Universe100_2021-2026
+39e586b7ae7802ae,"ts_var(scale_maxabs(simple_return:mean), window=5)",-1.0,2,0.0278,-0.0278,-0.143,-27.54,0.8299,37196,['simple_return'],seed2026_Universe100_2021-2026
+e67dec29b9787110,"ts_decay_linear(scale_maxabs(simple_return:sum), window=72)",-1.0,2,0.02741,-0.02741,-0.166,-31.9,0.8043,37129,['simple_return'],seed2027_Universe100_2021-2026
+c31e8eb7dd6ad320,"ts_max(signed_rank(simple_return:sum), window=120)",-1.0,2,0.02799,-0.02799,-0.196,-37.81,0.7921,37081,['simple_return'],seed2025_Universe100_2021-2026
+a9681432fc322659,"ts_std(winsorize(zscore(body_ratio:last)), window=8)",-1.0,3,0.01647,-0.01647,-0.134,-25.78,0.7892,37185,['body_ratio'],seed2025_Universe100_2021-2026
+0e07ddc8040e4f08,"ts_mean(scale_l2(log_return:sum), window=5)",-1.0,2,0.03791,-0.03791,-0.244,-47.14,0.7665,37196,['log_return'],seed2026_Universe100_2021-2026
+6a9a441a564736e9,"ts_var(signed_rank(volume:last), window=240)",-1.0,2,0.01302,-0.01302,-0.071,-13.56,0.7546,36961,['volume'],seed777_Universe100_2021-2026
+77e055351ef947d2,"ts_max(signed_rank(taker_buy_ratio:min), window=72)",-1.0,2,0.00881,-0.00881,-0.062,-11.98,0.7392,37129,['taker_buy_ratio'],seed777_Universe100_2021-2026
+61fa8699338cdf7e,"mul(add(ts_log_return(dollar_volume:min, window=240), winsorize(taker_buy_ratio:min)), ts_rank(scale_maxabs(dollar_volume:last), window=120))",-1.0,3,0.01555,-0.01555,-0.096,-18.48,0.7115,36830,"['dollar_volume', 'taker_buy_ratio']",seed777_Universe100_2021-2026
+eedf840141758906,"ts_max(mul(rank(quote_volume:last), scale_l1(log_return:sum)), window=3)",-1.0,3,0.03946,-0.03946,-0.278,-53.68,0.7072,37198,"['log_return', 'quote_volume']",seed2032_Universe100_2021-2026
+408e6120e9176b56,"mul(scale_maxabs(intrabar_volatility:mean), zscore(simple_return:sum))",-1.0,2,0.04127,-0.04127,-0.257,-49.65,0.6901,37200,"['intrabar_volatility', 'simple_return']",seed1234_Universe100_2021-2026
+0f45a99dd64bf108,neg(rank(intrabar_volatility:last)),1.0,2,0.0317,0.0317,0.162,31.32,0.6862,37199,['intrabar_volatility'],seed555_Universe100_2021-2026
+0d4dd264369657f9,"ts_cov(zscore(intrabar_volatility:mean), sqrt(volume_per_trade:min), window=72)",-1.0,2,0.02039,-0.02039,-0.124,-23.95,0.6809,37129,"['intrabar_volatility', 'volume_per_trade']",seed555_Universe100_2021-2026
+97930241807443b4,scale_l1(rank(zscore(intrabar_volatility:max))),-1.0,3,0.03495,-0.03495,-0.163,-31.48,0.6738,37200,['intrabar_volatility'],seed555_Universe100_2021-2026
+bc10eaeac76bca37,"ts_max(ts_min(sub(average_trade_quote:std, buy_sell_ratio:std), window=5), window=3)",1.0,3,0.00933,0.00933,0.059,11.42,0.6694,37194,"['average_trade_quote', 'buy_sell_ratio']",seed555_Universe100_2021-2026
+f8294138ec829f90,"less(signed_rank(intrabar_volatility:sum), rank(quote_per_range:min))",1.0,2,0.01972,0.01972,0.143,27.55,0.6175,37200,"['intrabar_volatility', 'quote_per_range']",seed2029_Universe100_2021-2026
+7197e11dc1a29b8e,"add(signed_sqrt(scale_l2(low:sum)), ts_decay_linear(scale_l2(buy_quote_ratio:max), window=120))",1.0,3,0.01686,0.01686,0.103,19.8,0.5816,37081,"['buy_quote_ratio', 'low']",seed314_Universe100_2021-2026
+05fb747c3fa063f6,"ts_max(zscore(intrabar_volatility:sum), window=240)",-1.0,2,0.02702,-0.02702,-0.158,-30.35,0.5687,36961,['intrabar_volatility'],seed2029_Universe100_2021-2026
+2c7d468442ddc4a0,"ts_min(signed_rank(simple_return:mean), window=48)",1.0,2,0.0248,0.0248,0.154,29.74,0.5425,37153,['simple_return'],seed2031_Universe100_2021-2026
+d5e59a4d2e8e2434,"ts_var(ts_regression_residual(volume:max, dollar_volume:max, window=8), window=8)",-1.0,2,0.01704,-0.01704,-0.092,-17.65,0.5155,37186,"['dollar_volume', 'volume']",seed42_Universe100_2021-2026
+e628d82f907019b4,"ts_max(mul(scale_maxabs(intrabar_volatility:mean), zscore(simple_return:sum)), window=2)",-1.0,3,0.04794,-0.04794,-0.322,-62.04,0.5066,37199,"['intrabar_volatility', 'simple_return']",seed1234_Universe100_2021-2026
+c1f08eca3960a07a,"ts_var(ts_log_return(close:last, window=2), window=8)",-1.0,2,0.0289,-0.0289,-0.114,-21.91,0.4478,37191,['close'],seed42_Universe100_2021-2026
+461406d13019f5bb,"sub(zscore(trades_per_volume:std), winsorize(intrabar_volatility:sum))",1.0,2,0.03495,0.03495,0.157,30.19,0.374,37200,"['intrabar_volatility', 'trades_per_volume']",seed555_Universe100_2021-2026
+6a128047c3c73256,"add(scale_l1(dollar_volume:last), ts_delta(true_range:mean, window=240))",-1.0,2,0.01522,-0.01522,-0.088,-16.94,0.3355,36959,"['dollar_volume', 'true_range']",seed888_Universe100_2021-2026
+0d59614c710d32b2,zscore(num_trades:last),-1.0,1,0.01584,-0.01584,-0.086,-16.67,0.3198,37199,['num_trades'],seed888_Universe100_2021-2026
+decd0003db7a8c4a,"mul(ts_min(intrabar_volatility:min, window=120), signed_rank(buy_sell_ratio:min))",-1.0,2,0.02431,-0.02431,-0.155,-29.64,0.3069,36480,"['buy_sell_ratio', 'intrabar_volatility']",seed555_Universe100_2021-2026
+bc86b039328c4185,"ts_sum(scale_l1(log_return:sum), window=12)",-1.0,2,0.03124,-0.03124,-0.209,-40.26,0.2613,37189,['log_return'],seed2026_Universe100_2021-2026
+48081b8531622b4a,"zscore(rank(ts_regression_residual(high:max, buy_quote_ratio:min, window=5)))",-1.0,3,0.0106,-0.0106,-0.084,-16.21,0.2442,37196,"['buy_quote_ratio', 'high']",seed314_Universe100_2021-2026
+828069c62963cfc4,"log(signed_sqrt(ts_var(sell_quote_ratio:mean, window=72)))",1.0,3,0.01171,0.01171,0.085,16.4,0.2313,37129,['sell_quote_ratio'],seed314_Universe100_2021-2026
+7a93b24bb4f05074,"neg(sub(signed_sqrt(num_trades:last), ts_cov(close:sum, true_range:min, window=24)))",1.0,3,0.01729,0.01729,0.097,18.73,0.2253,37177,"['close', 'num_trades', 'true_range']",seed888_Universe100_2021-2026
+bd28838473b90e8b,"mul(zscore(ts_mean(taker_buy_ratio:min, window=5)), sub(ts_mean(volume:max, window=3), ts_mean(volume:std, window=72)))",-1.0,3,0.01638,-0.01638,-0.101,-19.39,0.2215,37129,"['taker_buy_ratio', 'volume']",seed101_Universe100_2021-2026
+f0c465b0226a3046,"ts_var(winsorize(volume:last), window=8)",-1.0,2,0.01486,-0.01486,-0.085,-16.41,0.2203,37193,['volume'],seed888_Universe100_2021-2026
+912ca5420d247dae,"ts_median(signed_sqrt(intrabar_volatility:sum), window=240)",-1.0,2,0.0282,-0.0282,-0.114,-21.88,0.1931,36961,['intrabar_volatility'],seed2028_Universe100_2021-2026
+a22fc2f42089aa7c,"ts_rank(signed_sqrt(ts_regression_residual(high:max, buy_quote_ratio:min, window=5)), window=120)",-1.0,3,0.01789,-0.01789,-0.138,-26.57,0.1715,37077,"['buy_quote_ratio', 'high']",seed314_Universe100_2021-2026
+ccc5cb4e9965f582,"mul(scale_l2(dollar_volume:last), demean(log_return:sum))",-1.0,2,0.0372,-0.0372,-0.227,-43.76,0.1618,37199,"['dollar_volume', 'log_return']",seed2027_Universe100_2021-2026
+5c2abcb31ee9c69e,"sub(zscore(num_trades:last), ts_cov(close:sum, true_range:min, window=3))",-1.0,2,0.0171,-0.0171,-0.098,-18.8,0.1205,37197,"['close', 'num_trades', 'true_range']",seed888_Universe100_2021-2026
+4adc6661ded238ce,"ts_min(zscore(simple_return:mean), window=120)",1.0,2,0.02381,0.02381,0.164,31.54,0.0614,37081,['simple_return'],seed2029_Universe100_2021-2026
+ea5e6550f7bd5883,"ts_min(ts_median(ts_log_return(close:last, window=3), window=2), window=240)",1.0,3,0.01844,0.01844,0.072,13.82,0.0593,36957,['close'],seed888_Universe100_2021-2026
+1aae62b7ed544866,"ts_max(sign(zscore(volume:min)), window=2)",-1.0,3,0.00844,-0.00844,-0.05,-9.56,0.0182,37188,['volume'],seed888_Universe100_2021-2026
+caa6c98d1a883907,"mul(sub(num_trades:max, true_range:sum), winsorize(volume:last))",-1.0,2,0.01988,-0.01988,-0.115,-22.15,-0.0149,37199,"['num_trades', 'true_range', 'volume']",seed888_Universe100_2021-2026
+d20af7603b08c36e,"zscore(abs(ts_argmax(close:min, window=12)))",-1.0,3,0.01293,-0.01293,-0.1,-19.35,-0.048,37177,['close'],seed314_Universe100_2021-2026
+456a118a7ed2aafe,"winsorize(ts_regression_residual(volume:max, dollar_volume:max, window=8))",1.0,2,0.02187,0.02187,0.127,24.44,-0.0765,37193,"['dollar_volume', 'volume']",seed42_Universe100_2021-2026
+38a3d73decd1f75b,"ts_regression_residual(demean(volume_per_trade:min), mul(intrabar_volatility:mean, intrabar_volatility:sum), window=240)",-1.0,2,0.01362,-0.01362,-0.109,-20.88,-0.0971,36961,"['intrabar_volatility', 'volume_per_trade']",seed555_Universe100_2021-2026
+8e0c895abd73ac70,"ts_return(ts_median(ts_decay_linear(low:mean, window=8), window=8), window=12)",-1.0,3,0.01281,-0.01281,-0.077,-14.89,-0.1498,37174,['low'],seed314_Universe100_2021-2026
+5b3adef0edda4c2c,"mul(ts_median(volume:mean, window=24), ts_regression_residual(volume:max, dollar_volume:max, window=8))",1.0,2,0.01978,0.01978,0.117,22.57,-0.1538,37177,"['dollar_volume', 'volume']",seed42_Universe100_2021-2026
+f194c83083326f97,"ts_return(winsorize(true_range:min), window=240)",-1.0,2,0.01509,-0.01509,-0.091,-17.51,-0.2775,36948,['true_range'],seed888_Universe100_2021-2026
+2241b4b9c5ac9ee3,"ts_zscore(signed_sqrt(close:min), window=240)",-1.0,2,0.02252,-0.02252,-0.124,-23.78,-0.3147,36961,['close'],seed777_Universe100_2021-2026
+e82b9acb9995b918,"signed_sqrt(ts_regression_residual(volume:last, dollar_volume:last, window=8))",1.0,2,0.02663,0.02663,0.151,29.21,-0.3168,37193,"['dollar_volume', 'volume']",seed42_Universe100_2021-2026
+fd9ce8528d04b6de,"ts_skew(winsorize(buy_sell_ratio:min), window=48)",1.0,2,0.00751,0.00751,0.065,12.44,-0.3698,37153,['buy_sell_ratio'],seed555_Universe100_2021-2026
+4279a1ad0fdd17ab,"ts_mean(ts_argmin(scale_l2(high:mean), window=24), window=2)",1.0,3,0.01326,0.01326,0.098,18.82,-0.3824,37176,['high'],seed314_Universe100_2021-2026
+0901337c0e694517,"ts_median(ts_corr(volume:max, dollar_volume:max, window=72), window=24)",1.0,2,0.02144,0.02144,0.088,16.98,-0.5705,37106,"['dollar_volume', 'volume']",seed42_Universe100_2021-2026
+b5f226fc30b90073,"ts_delta(demean(low:max), window=3)",-1.0,2,0.01119,-0.01119,-0.085,-16.3,-0.6295,37197,['low'],seed314_Universe100_2021-2026
+6e8de7d0e56737e6,"signed_sqrt(ts_regression_residual(high:max, buy_quote_ratio:min, window=5))",-1.0,2,0.0106,-0.0106,-0.084,-16.21,-0.6475,37196,"['buy_quote_ratio', 'high']",seed314_Universe100_2021-2026
+a4a4215e72ffd7e3,"add(ts_decay_linear(taker_buy_ratio:min, window=3), ts_regression_residual(volume:last, dollar_volume:last, window=24))",1.0,2,0.02392,0.02392,0.134,25.84,-0.8136,37177,"['dollar_volume', 'taker_buy_ratio', 'volume']",seed42_Universe100_2021-2026

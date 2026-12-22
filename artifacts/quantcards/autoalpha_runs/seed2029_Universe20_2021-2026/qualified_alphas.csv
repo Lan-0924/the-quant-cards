@@ -1,0 +1,4 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,-0.04239,1.792,2.149,1.33,0.43,1.655,0.04438,0.0
+6d69053b7b8981d1,winsorize(rank(body_ratio:last)),-1.0,2,-0.02417,3.199,4.512,1.319,0.223,3.467,0.0286,0.17
+71b25007bee9c7e5,"less(ts_log_return(volume_per_trade:sum, window=8), zscore(average_trade_quote:std))",1.0,2,0.0203,1.103,1.441,0.534,0.255,-1.145,0.02172,0.012

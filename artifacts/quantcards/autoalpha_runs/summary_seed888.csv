@@ -1,0 +1,5 @@
+universe,status,runtime_s,proposed,evaluated,pool_size,qualified,pool_oos_sharpe,pool_oos_cagr,pool_oos_max_dd,mean_is_sharpe,mean_oos_sharpe,top_alpha
+Universe20_2021-2026,SUCCESS,1175.6,1660,1501,38,3,-0.76,-0.201,0.201,1.33,1.9,"less(winsorize(true_range:max), zscore(taker_buy_ratio:last))"
+Universe50_2021-2026,SUCCESS,1442.5,1657,1489,53,2,0.586,0.263,0.285,2.23,0.97,"add(signed_rank(signed_sqrt(volume:last)), scale_l2(zscore(order_imbalance:last)))"
+Universe80_2021-2026,SUCCESS,2100.4,1654,1498,60,3,0.968,0.537,0.259,1.57,1.12,"mul(signed_log1p(winsorize(volume:sum)), scale_l2(winsorize(taker_buy_ratio:last)))"
+Universe100_2021-2026,SUCCESS,2336.3,1658,1504,59,1,1.822,1.53,0.347,1.24,1.08,"add(ts_skew(close:last, window=12), ts_skew(close:last, window=8))"

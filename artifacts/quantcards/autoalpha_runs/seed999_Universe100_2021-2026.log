@@ -1,0 +1,127 @@
+2026-10-04 17:03:33,179 INFO ============================================================
+2026-10-04 17:03:33,179 INFO FEATURE VOCABULARY (5 features across 4 families):
+2026-10-04 17:03:33,179 INFO   candle_body    : ['body_ratio']
+2026-10-04 17:03:33,179 INFO   flow           : ['order_imbalance', 'taker_buy_ratio']
+2026-10-04 17:03:33,179 INFO   lower_shadow   : ['lower_shadow_ratio']
+2026-10-04 17:03:33,179 INFO   upper_shadow   : ['upper_shadow_ratio']
+2026-10-04 17:03:33,179 INFO AGGREGATIONS: ['last', 'max', 'min', 'mean', 'std', 'sum']
+2026-10-04 17:03:33,179 INFO ============================================================
+2026-10-04 17:03:33,179 INFO loading features for Universe100_2021-2026
+2026-10-04 17:03:59,472 INFO train (37201, 309), test (4345, 231)
+2026-10-04 17:04:01,405 INFO ============================================================
+2026-10-04 17:04:01,405 INFO SEARCH SPACE:
+2026-10-04 17:04:01,405 INFO   features: 5
+2026-10-04 17:04:01,405 INFO   aggregations: 6 ('last', 'max', 'min', 'mean', 'std', 'sum')
+2026-10-04 17:04:01,405 INFO   operators: 41 (32 unary, 9 binary)
+2026-10-04 17:04:01,405 INFO ============================================================
+2026-10-04 17:04:01,421 INFO depth 1: evaluating 400 enumerated expressions
+2026-10-04 17:16:46,380 INFO   depth 1 progress 200/400, 200 usable
+2026-10-04 17:27:08,655 INFO   depth 1 progress 400/400, 369 usable
+2026-10-04 17:27:09,938 INFO accepted depth=1 ic=-0.0359 ir=-0.297 rank(body_ratio:last)
+2026-10-04 17:27:13,246 INFO accepted depth=1 ic=-0.0359 ir=-0.297 zscore(body_ratio:last)
+2026-10-04 17:27:13,914 INFO accepted depth=1 ic=-0.0359 ir=-0.297 demean(body_ratio:last)
+2026-10-04 17:27:20,849 INFO accepted depth=1 ic=-0.0329 ir=-0.152 sqrt(body_ratio:last)
+2026-10-04 17:27:21,646 INFO accepted depth=1 ic=-0.0267 ir=-0.117 log(body_ratio:mean)
+2026-10-04 17:27:22,449 INFO accepted depth=1 ic=-0.0266 ir=-0.117 sqrt(body_ratio:sum)
+2026-10-04 17:27:23,869 INFO accepted depth=1 ic=-0.0265 ir=-0.220 sign(body_ratio:last)
+2026-10-04 17:27:24,593 INFO accepted depth=1 ic=-0.0242 ir=-0.185 signed_sqrt(body_ratio:mean)
+2026-10-04 17:27:26,115 INFO accepted depth=1 ic=-0.0242 ir=-0.185 scale_l1(body_ratio:sum)
+2026-10-04 17:27:30,963 INFO accepted depth=1 ic=-0.0242 ir=-0.185 rank(body_ratio:sum)
+2026-10-04 17:27:34,090 INFO depth 1 evaluated feature usage: {'body_ratio': 76, 'lower_shadow_ratio': 74, 'order_imbalance': 73, 'taker_buy_ratio': 72, 'upper_shadow_ratio': 74}
+2026-10-04 17:27:34,090 INFO depth 1 evaluated family usage: {'candle_body': 76, 'flow': 145, 'lower_shadow': 74, 'upper_shadow': 74}
+2026-10-04 17:27:34,096 INFO gene pool composition (30 genes): {'candle_body': 12, 'flow': 6, 'lower_shadow': 6, 'upper_shadow': 6}
+2026-10-04 17:27:34,096 INFO depth 1 done: 369 evaluated, 10 accepted, gene pool 30
+2026-10-04 17:27:34,138 INFO depth 2: warm start
+2026-10-04 17:45:34,455 INFO accepted depth=2 ic=-0.0380 ir=-0.316 add(scale_maxabs(taker_buy_ratio:min), demean(body_ratio:last))
+2026-10-04 17:45:55,858 INFO accepted depth=2 ic=0.0358 ir=0.309 sub(signed_rank(upper_shadow_ratio:last), winsorize(body_ratio:last))
+2026-10-04 17:45:59,575 INFO accepted depth=2 ic=0.0225 ir=0.194 greater(neg(body_ratio:last), sqrt(taker_buy_ratio:min))
+2026-10-04 17:46:01,062 INFO accepted depth=2 ic=-0.0219 ir=-0.185 less(scale_maxabs(lower_shadow_ratio:last), scale_maxabs(body_ratio:last))
+2026-10-04 17:46:02,145 INFO accepted depth=2 ic=-0.0199 ir=-0.150 ts_sum(signed_sqrt(taker_buy_ratio:min), window=5)
+2026-10-04 17:46:04,776 INFO accepted depth=2 ic=-0.0187 ir=-0.158 signed_sqrt(winsorize(taker_buy_ratio:min))
+2026-10-04 17:46:06,945 INFO accepted depth=2 ic=-0.0115 ir=-0.106 ts_zscore(scale_maxabs(taker_buy_ratio:min), window=72)
+2026-10-04 17:46:06,945 INFO gene pool composition (24 genes): {'candle_body': 20, 'flow': 4}
+2026-10-04 17:46:06,945 INFO depth 2 done: 17 accepted total, gene pool 24
+2026-10-04 17:46:07,043 INFO depth 3: warm start
+2026-10-04 18:07:29,239 INFO accepted depth=3 ic=0.0328 ir=0.287 ts_rank(sub(signed_rank(upper_shadow_ratio:last), winsorize(body_ratio:last)), window=12)
+2026-10-04 18:07:31,334 INFO accepted depth=3 ic=-0.0311 ir=-0.202 sqrt(mul(zscore(body_ratio:last), sqrt(taker_buy_ratio:min)))
+2026-10-04 18:07:33,139 INFO accepted depth=3 ic=-0.0311 ir=-0.203 sqrt(zscore(demean(body_ratio:last)))
+2026-10-04 18:07:40,601 INFO accepted depth=3 ic=0.0304 ir=0.266 greater(ts_median(ts_median(body_ratio:max, window=3), window=72), zscore(signed_rank(body_ratio:last)))
+2026-10-04 18:07:40,601 INFO gene pool composition (25 genes): {'candle_body': 25}
+2026-10-04 18:07:40,609 INFO depth 3 done: 21 accepted total, gene pool 25
+2026-10-04 18:07:40,609 INFO search done in 3847s: {"proposed": 740, "evaluated": 678, "accepted": 21, "rejected": {"unhealthy:constant_cross_section": 28, "unhealthy:too_many_nan": 27, "redundant": 61, "unhealthy:all_nan": 7, "low_fitness": 1}, "by_depth": {"1": 10, "2": 7, "3": 4}}
+
+=== ALPHA POOL (21 accepted alphas) ===
+ depth  fitness       ic  ic_ir  t_stat                                                                                               expression
+     2  0.03799 -0.03799 -0.316  -60.95                                          add(scale_maxabs(taker_buy_ratio:min), demean(body_ratio:last))
+     1  0.03595 -0.03595 -0.297  -57.31                                                                                    rank(body_ratio:last)
+     1  0.03595 -0.03595 -0.297  -57.31                                                                                  zscore(body_ratio:last)
+     1  0.03595 -0.03595 -0.297  -57.31                                                                                  demean(body_ratio:last)
+     2  0.03583  0.03583  0.309   59.59                                    sub(signed_rank(upper_shadow_ratio:last), winsorize(body_ratio:last))
+     1  0.03287 -0.03287 -0.152  -28.88                                                                                    sqrt(body_ratio:last)
+     3  0.03281  0.03281  0.287   55.27                ts_rank(sub(signed_rank(upper_shadow_ratio:last), winsorize(body_ratio:last)), window=12)
+     3  0.03115 -0.03115 -0.202  -39.00                                            sqrt(mul(zscore(body_ratio:last), sqrt(taker_buy_ratio:min)))
+     3  0.03113 -0.03113 -0.203  -39.15                                                                    sqrt(zscore(demean(body_ratio:last)))
+     3  0.03045  0.03045  0.266   51.33 greater(ts_median(ts_median(body_ratio:max, window=3), window=72), zscore(signed_rank(body_ratio:last)))
+     1  0.02669 -0.02669 -0.117  -22.11                                                                                     log(body_ratio:mean)
+     1  0.02662 -0.02662 -0.117  -22.05                                                                                     sqrt(body_ratio:sum)
+     1  0.02651 -0.02651 -0.220  -42.21                                                                                    sign(body_ratio:last)
+     1  0.02422 -0.02422 -0.185  -35.69                                                                             signed_sqrt(body_ratio:mean)
+     1  0.02422 -0.02422 -0.185  -35.69                                                                                 scale_l1(body_ratio:sum)
+     1  0.02422 -0.02422 -0.185  -35.69                                                                                     rank(body_ratio:sum)
+     2  0.02248  0.02248  0.194   36.13                                                 greater(neg(body_ratio:last), sqrt(taker_buy_ratio:min))
+     2  0.02191 -0.02191 -0.185  -35.08                               less(scale_maxabs(lower_shadow_ratio:last), scale_maxabs(body_ratio:last))
+     2  0.01989 -0.01989 -0.150  -28.86                                                       ts_sum(signed_sqrt(taker_buy_ratio:min), window=5)
+     2  0.01870 -0.01870 -0.158  -30.46                                                              signed_sqrt(winsorize(taker_buy_ratio:min))
+... and 1 more accepted alphas in Alpha Pool
+
+Mean fitness: 0.0280  |  Mean |IC|: 0.0280
+Alphas by depth: {1: 10, 2: 7, 3: 4}
+
+funnel: {"proposed": 740, "evaluated": 678, "accepted": 21, "rejected": {"unhealthy:constant_cross_section": 28, "unhealthy:too_many_nan": 27, "redundant": 61, "unhealthy:all_nan": 7, "low_fitness": 1}, "by_depth": {"1": 10, "2": 7, "3": 4}}
+Alpha Pool saved -> storage\runs_multi_universe\seed999_Universe100_2021-2026\alpha_pool.csv and storage\runs_multi_universe\seed999_Universe100_2021-2026\alpha_pool.json
+artifacts -> storage\runs_multi_universe\seed999_Universe100_2021-2026
+total 3848s
+2026-10-04 18:07:54,696 INFO Evaluating Alpha Pool with 21 alphas
+2026-10-04 18:07:54,696 INFO Universe: Universe100_2021-2026 | Freq: 1h
+2026-10-04 18:07:54,696 INFO IS: 2022-01-01 -> 2026-03-31 | OOS: 2026-04-01 -> 2026-09-29
+2026-10-04 18:08:04,010 INFO Evaluating individual alpha panels and backtests across Alpha Pool...
+2026-10-04 18:10:08,866 INFO Running downstream qualification funnel...
+2026-10-04 18:12:29,065 INFO Saved Qualified Alphas (8) -> storage\runs_multi_universe\seed999_Universe100_2021-2026\qualified_alphas.csv
+2026-10-04 18:12:29,065 INFO Executing comparative evaluation (Alpha Pool vs. Qualified Alphas)...
+2026-10-04 18:12:31,574 INFO Saved comparison metrics -> storage\runs_multi_universe\seed999_Universe100_2021-2026\comparison_metrics.csv
+2026-10-04 18:12:33,079 INFO Saved comparative equity plot -> storage\runs_multi_universe\seed999_Universe100_2021-2026\comparison_equity.png
+
+======================================================================
+EVALUATION SUMMARY: Universe100_2021-2026
+======================================================================
+Alpha Pool Size:      21
+Passed IC Filter:     21
+Passed Metric Filter: 8
+Qualified Alphas:     8
+
+=== COMPARATIVE METRICS (Alpha Pool vs. Qualified Alphas) ===
+          metric  alpha_pool_mean  alpha_pool_median  qualified_mean  qualified_median  alpha_pool_portfolio_oos  qualified_portfolio_oos
+     alpha_count          21.0000            21.0000          8.0000            8.0000                   21.0000                   8.0000
+      oos_sharpe           5.1880             5.1310          5.3400            4.8620                    8.5900                   8.5420
+      oos_abs_ic           0.0249             0.0249          0.0234            0.0228                       NaN                      NaN
+oos_total_return              NaN                NaN             NaN               NaN                    1.0656                   1.1248
+        oos_cagr              NaN                NaN             NaN               NaN                    3.3167                   3.5698
+oos_max_drawdown           0.1353             0.1116          0.1346            0.1220                    0.1160                   0.1119
+  oos_volatility              NaN                NaN             NaN               NaN                    0.2501                   0.2655
+    oos_turnover           1.3217             1.3328          1.1360            1.1700                    1.3546                   1.2943
+       is_sharpe           4.2310             2.5590          4.3920            2.9150                       NaN                      NaN
+       is_abs_ic           0.0280             0.0267          0.0267            0.0246                       NaN                      NaN
+
+=== TOP QUALIFIED ALPHAS ===
+ depth    is_ic  is_sharpe  oos_sharpe  oos_ic  turnover                                                                                               expression
+     2 -0.03799      7.213       7.837 0.03244     1.352                                          add(scale_maxabs(taker_buy_ratio:min), demean(body_ratio:last))
+     2  0.03583     10.229       8.835 0.03018     1.370                                    sub(signed_rank(upper_shadow_ratio:last), winsorize(body_ratio:last))
+     3  0.03045      6.854       5.505 0.02432     1.021 greater(ts_median(ts_median(body_ratio:max, window=3), window=72), zscore(signed_rank(body_ratio:last)))
+     1 -0.02669      1.150       4.219 0.02478     1.689                                                                                     log(body_ratio:mean)
+     2  0.02248      3.272       8.422 0.02121     1.178                                                 greater(neg(body_ratio:last), sqrt(taker_buy_ratio:min))
+     2 -0.02191      2.559       2.874 0.02123     1.265                               less(scale_maxabs(lower_shadow_ratio:last), scale_maxabs(body_ratio:last))
+     2 -0.01989      1.579       2.292 0.01637     0.333                                                       ts_sum(signed_sqrt(taker_buy_ratio:min), window=5)
+     2 -0.01870      2.280       2.733 0.01658     1.099                                                              signed_sqrt(winsorize(taker_buy_ratio:min))
+
+Evaluation completed in 278.4s
+Artifacts saved to storage\runs_multi_universe\seed999_Universe100_2021-2026

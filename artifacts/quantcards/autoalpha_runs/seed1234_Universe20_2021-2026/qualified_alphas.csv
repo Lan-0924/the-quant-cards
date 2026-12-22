@@ -1,0 +1,3 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,-0.04239,1.792,2.149,1.33,0.43,1.655,0.04438,0.0
+d210f1df7004f17e,"ts_rank(demean(zscore(simple_return:last)), window=120)",-1.0,3,-0.0297,2.42,3.557,1.323,0.278,2.555,0.0369,0.212

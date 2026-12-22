@@ -1,0 +1,2 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+086420ecad786a01,"signed_sqrt(ts_zscore(taker_buy_ratio:last, window=120))",-1.0,2,-0.01619,2.951,3.52,1.312,0.335,-1.034,0.01032,0.0

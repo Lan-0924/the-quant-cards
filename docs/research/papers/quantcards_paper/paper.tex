@@ -1,0 +1,430 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=3cm]{geometry}
+\renewcommand{\familydefault}{utm}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{bm}
+
+\emergencystretch=1.5em
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
+    pdftitle={Formulaic Alpha Mining and Transaction-Cost Evaluation in Cryptocurrency Markets},
+    pdfauthor={Nguyen Anh Dung, Nguyen Sy Bach, Dang Cong Minh, Vu Duc Hoc, Tran Hoang Phi, Nguyen Van Tang}
+}
+
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.75}
+
+\let\oldenumerate\enumerate
+\let\oldendenumerate\endenumerate
+\renewenvironment{enumerate}{
+  \oldenumerate\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+}{\oldendenumerate}
+
+\let\olditemize\itemize
+\let\oldenditemize\enditemize
+\renewenvironment{itemize}{
+  \olditemize\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+}{\oldenditemize}
+
+\makeatletter
+\def\@oddhead{\hfill{\small Formulaic Alpha Mining in Cryptocurrency Markets}\hfill}
+\def\@evenhead{\hfill{\small Formulaic Alpha Mining in Cryptocurrency Markets}\hfill}
+\def\@oddfoot{\hfill{\small\thepage}\hfill}
+\def\@evenfoot{\hfill{\small\thepage}\hfill}
+\makeatother
+
+\title{\textbf{\Large Formulaic Alpha Mining and Transaction-Cost Evaluation in Cryptocurrency Markets}}
+
+\author{
+  \textbf{Nguyen Anh Dung\textsuperscript{1}, Nguyen Sy Bach\textsuperscript{1}, Dang Cong Minh\textsuperscript{1},} \\
+  \textbf{Vu Duc Hoc\textsuperscript{1}, Tran Hoang Phi\textsuperscript{2}, Nguyen Van Tang\textsuperscript{1,*}} \\
+  \textit{\textsuperscript{1}Faculty of Technology and Data Science, Foreign Trade University,} \\
+  \textit{91 Chua Lang Street, Lang Thuong Ward, Hanoi, Vietnam} \\
+  \textit{\textsuperscript{2}WorldQuant Investment Software Vietnam LLC,} \\
+  \textit{29 Lieu Giai Street, Ngoc Ha Ward, Hanoi, Vietnam} \\
+  \textit{*Corresponding author: Nguyen Van Tang, tangnv@ftu.edu.vn}
+}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+
+\vspace{0.25em}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{0.5em}
+
+\begin{abstract}
+\noindent Formulaic alpha mining combines symbolic expression search with portfolio construction, but reported gains often ignore trading frictions. We adapt a hierarchical evolutionary search to continuous hourly cryptocurrency panels and evaluate the resulting factors on a six-month out-of-sample window. Across 64 runs over four dynamic Binance futures universes, the engine accepted 1,992 candidate expressions, which reduced to 1,477 distinct expressions; correlation-constrained aggregation retained 479 alpha memberships (439 distinct expressions) across separate universe-specific pools. We compare equal weighting with walk-forward mean-variance optimization under 0, 3, and 6 basis-point round-trip cost scenarios. At 6 basis points, the broad Universe50 pool under equal weighting is the only one of the 16 configurations at that cost with a positive net Sharpe ratio (1.980; net arithmetic return 72.1\%), whereas the 15-alpha qualified subsets have negative net Sharpe ratios in all four universes. Cost sensitivity and pool breadth therefore affect conclusions drawn from frictionless factor evaluations.
+\end{abstract}
+
+\vspace{1em}
+\noindent\textbf{Keywords:} Cryptocurrency markets, Evolutionary computation, Formulaic alpha factors, Portfolio optimization, Transaction costs
+
+\section{Introduction}
+
+Formulaic alpha factors are mathematical expressions that map historical price, volume, and microstructure variables to expected cross-sectional returns~\cite{kakushadze2016}. Alpha construction has traditionally relied on manual design. Automated symbolic search, including genetic programming and hierarchical evolutionary methods, has broadened the set of expressions that can be explored~\cite{zhang2020autoalpha}.
+
+Cryptocurrency markets present distinctive conditions for this task. Trading is continuous, cross-sectional dispersion is large, volatility is fat-tailed, and listing and delisting are frequent. These features increase both the number of candidate signals and the rate at which positions change. Because execution costs are incurred on traded notional, a strategy that appears attractive in a frictionless backtest may lose its advantage when turnover is charged~\cite{garleanu2013}. This paper studies the joint effect of expression search, pool construction, allocation, and transaction costs in that setting. Mining and qualification are cost-blind; transaction costs enter only at the portfolio evaluation stage.
+
+We document the methodology and out-of-sample evaluation of a research pipeline that separates feature computation, evolutionary expression search, quality-diversity screening, alpha qualification, and portfolio allocation. The study is organized around four questions:
+\begin{enumerate}
+    \item Can hierarchical evolutionary search discover formulaic expressions that satisfy statistical screens across dynamic cryptocurrency universes?
+    \item How do the Full Alpha Pool and the Qualified Alpha Subset differ in composition, correlation structure, and standalone behavior?
+    \item How do equal weighting and walk-forward mean-variance optimization compare on out-of-sample risk and return?
+    \item How sensitive are the portfolios to round-trip transaction costs of 0, 3, and 6 basis points (bps)?
+\end{enumerate}
+
+The main contributions are as follows:
+\begin{enumerate}
+    \item We adapt the hierarchical evolutionary search of Zhang et al.~\cite{zhang2020autoalpha} to hourly cryptocurrency panels, using depth-1 enumeration, depth-2/3 warm-start evolution, parent-offspring replacement, and PCA-based quality-diversity screening. The implementation supports 41 active operators and six temporal aggregations.
+    \item We run 64 searches across 16 seeds and four dynamic universes, accept 1,992 candidate expressions, reduce them to 1,477 distinct expressions, and retain 479 alpha memberships (439 distinct expressions) in four separate pools. The aggregation applies a 0.70 absolute-correlation constraint within each universe.
+    \item We evaluate the retained pools and the qualified subsets on a six-month holdout under 0, 3, and 6 bps round-trip costs. The cost scenarios show that conclusions about allocation methods depend on the fee level.
+    \item We report a post-hoc turnover-penalized mean-variance variant as a secondary diagnostic. The main comparison remains equal weighting versus standard walk-forward mean-variance optimization.
+\end{enumerate}
+
+Section~2 reviews related work. Section~3 describes the data and experimental design. Section~4 presents the mining methodology. Section~5 describes validation, aggregation, and qualification. Section~6 defines portfolio construction, costs, and performance metrics. Section~7 reports results. Section~8 discusses limitations, and Section~9 concludes.
+
+\section{Related Work}
+
+\subsection{Formulaic Alphas and Symbolic Generation}
+Kakushadze~\cite{kakushadze2016} documents 101 formulaic alphas used in quantitative equity trading, including cross-sectional rank, moving averages, correlation operators, and decay-linear weights. Symbolic search represents such expressions as trees over market descriptors. Standard genetic programming can suffer from premature convergence and combinatorial growth in deep tree spaces, which motivates structured search procedures.
+
+\subsection{Hierarchical Evolutionary Search}
+Zhang et al.~\cite{zhang2020autoalpha} propose AutoAlpha, which builds alphas depth by depth. The design combines four mechanisms: enumeration of shallow expressions, warm-start sampling from the previous depth, parent-offspring replacement that preserves one copy of each gene, and a PCA-based quality-diversity gate. AutoAlpha was evaluated on daily Chinese equity data and used a supervised learning-to-rank ensemble for portfolio selection. Our implementation keeps the hierarchical search and the PCA diversity gate but uses long/short dollar-neutral portfolios and an explicit alpha-level qualification and allocation stage.
+
+\subsection{Portfolio Optimization and Shrinkage Covariance}
+Shrinkage estimation~\cite{ledoit2004well} addresses the sensitivity of mean-variance portfolios to sample covariance noise. The Ledoit-Wolf estimator combines the sample covariance matrix with a scaled identity target, yielding a well-conditioned matrix without an ad hoc tuning parameter. This estimator builds on the mean-variance framework of Markowitz~\cite{markowitz1952}, in which expected return is traded against portfolio variance.
+
+\subsection{Equal Weighting and Parameter Uncertainty}
+DeMiguel et al.~\cite{demiguel2009} compare naive $1/N$ diversification with optimized portfolios across several asset classes. They find that estimation error in expected returns and covariances can prevent mean-variance optimization from reliably outperforming equal weighting out of sample. Their result motivates the use of equal weighting as a baseline in high-frequency settings, where the estimation window is short relative to the number of candidate signals.
+
+\subsection{Transaction Costs, Overfitting, and Convex Optimization}
+Garleanu and Pedersen~\cite{garleanu2013} show that dynamic trading with transaction costs leads to smoothed, cost-aware policies rather than static mark-to-market allocations. Harvey et al.~\cite{harvey2016} and L\'opez de Prado~\cite{deprado2018} emphasize that backtest overfitting and unmodeled frictions are common sources of strategy failure. Boyd and Vandenberghe~\cite{boyd2004} provide the convex optimization tools used to impose turnover penalties and weight constraints.
+
+\section{Data and Experimental Setup}
+
+\subsection{Data Ingestion and Cleaning}
+The raw data consist of 5-minute OHLCV bars for Binance futures pairs quoted in USDT, covering January 1, 2021 through September 29, 2026. The ingestion layer checks monotonic UTC timestamps, positive prices, high-low consistency, zero-fill volume handling, and a 3-MAD filter for price spikes. All symbols are aligned to a common 5-minute UTC grid.
+
+\subsection{Dynamic Universe Construction}
+To reduce survivorship bias, universes are reconstructed monthly from 30-day trailing average daily dollar volume:
+\begin{equation}
+    \text{ADV}_{30}(t) = \frac{1}{30} \sum_{d=1}^{30} \left( \text{Close}_{t-d} \times \text{Volume}_{t-d} \right).
+\end{equation}
+An asset enters when its liquidity rank is within the entry ceiling and is removed only when its rank falls below the exit threshold. Assets must also have at least 180 days of listing history at the rebalance timestamp. The rolling ADV calculation requires at least 15 daily observations, so a newly listed asset, or an asset with missing or discontinuous daily data, can enter on a 15- to 29-day average rather than a full 30-day window even when the listing-age screen is satisfied. Table~\ref{tab:universe_specs} summarizes the four universes. They are analyzed separately and are not combined into one pool. Their entry and exit rank windows are nested, and the monthly membership panels satisfy Universe20 $\subseteq$ Universe50 $\subseteq$ Universe80 $\subseteq$ Universe100 at every rebalance snapshot from July 2021 through September 2026; the universes therefore overlap and are not independent replications.
+
+\input{tables/table_universe_specs_final_single_hyphens_corrected.tex}
+
+\subsection{In-Sample and Test Periods}
+The sample is partitioned as follows:
+\begin{itemize}
+    \item \textbf{Warmup and listing screen:} January 1, 2021 to December 31, 2021.
+    \item \textbf{In-sample (IS) period:} January 1, 2022 00:00:00 UTC to March 31, 2026 00:00:00 UTC, comprising 37,201 hourly observations.
+    \item \textbf{Test period:} April 1, 2026 00:00:00 UTC to September 29, 2026 00:00:00 UTC, comprising 4,345 consecutive hourly rows.
+\end{itemize}
+The test-period timestamp filter ends at midnight on September 29, 2026, so the final 23 hours of that calendar day are outside the evaluated interval. No claim is made that these hours were removed as invalid observations. Figure~\ref{fig:experimental_timeline} shows the partition.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/experimental_timeline_final.png}
+\caption{Data timeline: one-year warmup and listing screen, 4.25-year in-sample mining window, and six-month test period.}
+\label{fig:experimental_timeline}
+\end{figure}
+
+\subsection{Feature Space and Temporal Aggregation}
+The feature store contains 49 base features covering price, returns, volume, liquidity, order flow, trade activity, and volatility. Six of these are raw OHLCV fields; the remaining 43 are derived or logical feature columns. Each search template selects between 4 and 10 base features and applies six aggregations-\texttt{last}, \texttt{mean}, \texttt{max}, \texttt{min}, \texttt{sum}, and \texttt{std}-yielding between 24 and 60 feature representations per template. The 209 cached matrix files are materialized feature-aggregation artifacts and universe-membership masks, not 209 distinct features. Base features are computed once at 5-minute resolution and aggregated lazily to one hour inside the expression tree.
+
+\section{Alpha Mining Methodology}
+
+\subsection{Symbolic Expression Representation}
+Each alpha is a typed abstract syntax tree (AST). Leaf nodes are $\text{FeatureNode}(f, \text{agg})$, where $f$ is a base feature and \text{agg} is one of the six temporal aggregations. Internal nodes are $\text{OperatorNode}(\text{op}, \text{operands}, w)$, where the rolling window $w$ belongs to $\{2, 3, 5, 8, 12, 24, 48, 72, 120, 240\}$. Every AST has a canonical string form and a SHA256 hash, which is used for deterministic deduplication.
+
+\subsection{Operator Search Space}
+The operator library implements 52 mathematical, time-series, cross-sectional, and logical operators. Eleven operators are excluded from the default search because they either require exact floating-point equality, produce unstable scales, or require boolean operands. The active search space contains 41 operators:
+\begin{itemize}\raggedright
+    \item \textbf{Time-series (16):} \texttt{ts\_mean}, \texttt{ts\_std}, \texttt{ts\_zscore}, \texttt{ts\_delta}, \texttt{ts\_delay}, \texttt{ts\_rank}, \texttt{ts\_min}, \texttt{ts\_max}, \texttt{ts\_median}, \texttt{ts\_skew}, \texttt{ts\_kurt}, \texttt{ts\_decay\_linear}, \texttt{ts\_corr}, \texttt{ts\_cov}, \texttt{ts\_beta}, \texttt{ts\_regression\_residual}.
+    \item \textbf{Cross-sectional (9):} \texttt{rank}, \texttt{zscore}, \texttt{scale\_l1}, \texttt{scale\_l2}, \texttt{scale\_maxabs}, \texttt{demean}, \texttt{signed\_rank}, \texttt{winsorize}, \texttt{truncate}.
+    \item \textbf{Mathematical and arithmetic (16):} \texttt{add}, \texttt{sub}, \texttt{mul}, \texttt{neg}, \texttt{abs}, \texttt{sign}, \texttt{log}, \texttt{sqrt}, \texttt{signed\_sqrt}, \texttt{signed\_log1p}, \texttt{less}, \texttt{greater}, \texttt{maximum}, \texttt{minimum}, \texttt{inv}, \texttt{safe\_div}.
+\end{itemize}
+
+\subsection{Search Fitness: Mean Rank IC}
+Search fitness is the mean cross-sectional rank information coefficient (IC). For alpha values $a_t \in \mathbb{R}^N$ and one-hour forward returns $r^{(1)}_t \in \mathbb{R}^N$:
+\begin{equation}
+    \text{IC}_t = \text{SpearmanCorr}(a_t, r^{(1)}_t),
+\end{equation}
+\begin{equation}
+    \text{SF}_i = \left| \frac{1}{T_i} \sum_{t \in \mathcal{V}_i} \text{IC}_t^{(i)} \right|,
+\end{equation}
+where $\mathcal{V}_i$ is the set of timestamps at which alpha $i$ and its one-hour forward return have at least three valid assets, and $T_i = |\mathcal{V}_i|$ is the number of valid observations for alpha $i$. The in-sample window contains 37,201 hourly bars, but $T_i$ can be smaller when observations are unavailable. The search configuration used in this study retains candidates with $\text{SF}_i \ge 0.005$ and at least 500 valid IC observations. Following Zhang et al.~\cite{zhang2020autoalpha}, an alpha with a negative mean IC is sign-flipped rather than discarded, so $\text{SF}_i$ is non-negative.
+
+\subsection{Hierarchical Evolutionary Search}
+The search proceeds by depth:
+\begin{enumerate}
+    \item \textbf{Depth 1:} Enumerate valid unary and binary combinations over the template's features and aggregations, score them, and use the highest search-fitness candidates to seed the gene pool.
+    \item \textbf{Depth 2/3 warm start:} For depth $d>1$, draw $K \times N_{\text{pop}} = 160$ candidates from the previous depth's gene pool and retain the top $N_{\text{pop}} = 40$ by search fitness.
+    \item \textbf{Crossover and replacement:} Parent trees exchange equal-depth subtrees. Offspring replace their parents only when the best child search fitness exceeds the best parent search fitness. This keeps one copy of each gene and reduces premature convergence.
+    \item \textbf{PCA quality-diversity gate:} Each candidate's value panel is compressed to its leading principal component $u_i$. A candidate is rejected if its Pearson correlation with any recorded alpha's signature satisfies
+    \begin{equation}
+        \max_{j \in \text{Record}} |\text{Corr}(u_i, u_j)| \ge 0.90.
+    \end{equation}
+\end{enumerate}
+Equation~(4) applies during the search to the first principal component of each candidate. The 0.70 threshold in Section~5.2 is a separate, later constraint applied to exact mean cross-sectional correlations during pool aggregation. Appendix~A lists the search hyperparameters.
+
+\section{Alpha Validation and Selection}
+
+\subsection{Multi-Universe Aggregation}
+Across 64 runs (16 seeds $\times$ 4 universes), the engine proposed 79,518 expressions and accepted 1,992 candidates into the per-universe pools. Exact AST hashing removed 235 within-universe duplicates, leaving 1,757 universe-level unique entries. These entries correspond to 1,477 globally distinct expressions. The four retained pools contain 87, 121, 134, and 137 alpha memberships, for a total of 479 memberships and 439 distinct expressions.
+
+Candidates were processed in descending in-sample Sharpe order. A candidate was retained if its maximum absolute similarity to the existing pool was below 0.70. A strict replacement rule allowed a candidate to displace conflicting members if its Sharpe exceeded 1.20 times the incumbent's Sharpe for positive incumbents, or was positive when the incumbent's Sharpe was non-positive. Because of the descending-Sharpe order, replacements could not occur in practice. Of the 1,757 entries, 1,278 were rejected and 479 were retained. Table~\ref{tab:aggregation_summary} reports the per-universe counts.
+
+\input{tables/table_aggregation_summary_final.tex}
+
+\subsection{Correlation Screening}
+Pairwise similarity is the mean cross-sectional Pearson correlation over timestamps with at least three active assets:
+\begin{equation}
+    \rho_t(A,B) = \frac{\sum_{j \in S_t} (A_{t,j} - \bar{A}_t)(B_{t,j} - \bar{B}_t)}
+    {\sqrt{\sum_{j \in S_t} (A_{t,j} - \bar{A}_t)^2 \sum_{j \in S_t} (B_{t,j} - \bar{B}_t)^2}},
+\end{equation}
+\begin{equation}
+    \text{Sim}(A,B) = \frac{1}{M} \sum_{t \in \text{Valid}} \rho_t(A,B).
+\end{equation}
+The 0.70 threshold is a design constraint applied during pool construction. The 29,228 post-aggregation checks are the sum of within-universe pairs, $\binom{87}{2}+\binom{121}{2}+\binom{134}{2}+\binom{137}{2}$. Cross-universe pairs were not tested. No tested pair exceeded 0.70; the maximum absolute correlations were 0.6975, 0.6972, 0.6987, and 0.6998 in Universes 20, 50, 80, and 100, respectively. These checks confirm that the constraint was applied to the retained pools; they are not independent out-of-sample evidence of generalization, and they do not establish independence across all alpha pairs.
+
+\subsection{Qualification Funnel}
+The qualification stage uses a separate metric, which we call qualification fitness. For the frictionless single-alpha backtest of candidate $i$, let $\text{SR}_i$ be the in-sample Sharpe ratio, $R_i^{\text{tot}}$ the arithmetic total return, and $\text{Turnover}_i$ the mean hourly turnover. Qualification fitness is
+\begin{equation}
+    \text{QF}_i = \text{SR}_i \sqrt{\frac{|R_i^{\text{tot}}|}{\max(\text{Turnover}_i,\epsilon)}},
+\end{equation}
+where $\epsilon=10^{-12}$ is a numerical-stability floor, not an economic minimum-turnover threshold. This Sharpe-return-turnover metric is inspired by WorldQuant and is used by the metric screen; it is distinct from the search fitness $\text{SF}_i$ defined in Section~4.3. The qualification IC threshold is described below and is separate from the search fitness floor of $0.005$.
+
+Candidates are examined in descending in-sample-Sharpe order, up to a cap of 60 entries (four times the target subset size). The scan stops once 15 qualified alphas have been obtained. The examined prefixes were 28, 20, 15, and 15 entries for Universes 20, 50, 80, and 100, respectively. Within those prefixes, 25, 19, 15, and 15 candidates passed the IC screen; these are prefix counts, not counts over the full capped set.
+
+The IC screen required $|\text{IC}| \ge 0.01$ with at least 500 valid observations; the $|t|$-statistic threshold was disabled at 0.0. The metric screen required $|\text{SR}_i| \ge 1.0$, $|\text{QF}_i| \ge 0.30$, $\text{Turnover}_i \le 2.0$, $\text{MaxDD}_{abs,i} \le 0.50$ initial-capital units, and an absolute correlation of at most 0.70 against already qualified alphas. These qualification metrics are computed on frictionless single-alpha backtests at 0 bps; the portfolio results in Section~7 apply the transaction-cost scenarios described in Section~6.6. The turnover bound is non-binding for unit-gross portfolios. The scan stops after 15 qualified instances per universe. No Deflated Sharpe Ratio or false-discovery-rate adjustment was applied.
+
+The metric screen and the 15-instance target produced 15 qualified instances per universe, for 60 instances in total. These instances correspond to 57 distinct expressions. Figure~\ref{fig:alpha_funnel} shows the funnel and the depth distribution of the retained memberships. Depth-2 expressions account for 50-60\% of retained memberships, and depth-3 or deeper expressions account for 34-45\%.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/alpha_funnel_and_depth_final.png}
+\caption{(a) Candidate selection funnel across universes; (b) retained alpha memberships by expression depth. Counts are memberships, not distinct expressions.}
+\label{fig:alpha_funnel}
+\end{figure}
+
+\section{Portfolio Construction and Performance Metrics}
+
+\subsection{Position Mapping and Execution Lag}
+Raw alpha values are converted to dollar-neutral, unit-gross target weights:
+\begin{equation}
+    \tilde{w}_{t,j} = a_{t,j} - \frac{1}{|U_t|} \sum_{k \in U_t} a_{t,k},
+\end{equation}
+\begin{equation}
+    w_{t,j} = \frac{\tilde{w}_{t,j}}{\sum_{k \in U_t} |\tilde{w}_{t,k}|},
+\end{equation}
+where $U_t$ is the eligible universe at bar $t$. Weights decided at the close of bar $t$ are shifted by one bar before they are applied to returns:
+\begin{equation}
+    R_{t+1}^{\text{gross}} = \sum_{j} w_{t,j} \, r_{t+1,j}.
+\end{equation}
+Returns are computed from unmasked continuous close prices, so assets leaving a universe realize market returns rather than artificial missing-value PnL.
+
+\subsection{Alpha Sets}
+Two alpha sets are evaluated in each universe:
+\begin{itemize}
+    \item \textbf{Full Alpha Pool:} all retained pool memberships (87, 121, 134, and 137 in Universes 20, 50, 80, and 100).
+    \item \textbf{Qualified Alpha Subset:} the 15 retained qualified instances in each universe.
+\end{itemize}
+The two sets differ in both size and composition. Comparisons between them therefore describe the joint effect of pool breadth and selection, not the effect of either factor alone.
+
+\subsection{Equal Weighting}
+The equal-weighted portfolio averages the alpha target-weight panels and then restores dollar neutrality and unit gross exposure:
+\begin{equation}
+    \tilde{w}_t^{\text{EW}} = \frac{1}{N_t} \sum_{i \in \mathcal{I}_t} w_{i,t},
+    \qquad
+    w_t^{\text{EW}} = \operatorname{norm}\left( \tilde{w}_t^{\text{EW}} \right),
+\end{equation}
+where $\mathcal{I}_t$ is the set of alpha panels with a valid target weight at bar $t$ and $N_t = |\mathcal{I}_t|$. For a vector $v$ over $U_t$, $\operatorname{norm}(v)_j = (v_j - \bar{v}) / \sum_{k \in U_t} |v_k - \bar{v}|$, with $\bar{v} = |U_t|^{-1}\sum_{k \in U_t} v_k$; this is the same cross-sectional demeaning and unit-gross normalization as in Eqs.~(8)-(9).
+
+\subsection{Walk-Forward Mean-Variance Optimization}
+Walk-forward mean-variance optimization (MVO) chooses alpha-level weights $\bm{a} \in \mathbb{R}^N$ at weekly rebalance timestamps:
+\begin{equation}
+    \max_{\bm{a}} \frac{\bm{a}^\top \hat{\bm{\mu}}}{\sqrt{\bm{a}^\top \hat{\bm{\Sigma}} \bm{a}}}
+    \quad \text{s.t.} \quad \sum_{i=1}^N a_i = 1, \quad 0 \le a_i \le 0.25.
+\end{equation}
+The expected-return vector $\hat{\bm{\mu}}$ and covariance matrix $\hat{\bm{\Sigma}}$ are estimated from the trailing 720 hours. The covariance estimator is the Ledoit-Wolf analytical shrinkage estimator~\cite{ledoit2004well}, with eigenvalues floored at $10^{-8}$. The alpha-allocation weights are rebalanced every 168 hours and held constant between rebalances. Asset-level target weights are recalculated at each bar from the alpha panels and re-normalized to unit gross exposure. If the solver fails or expected returns are non-positive, the portfolio falls back to equal weights. Appendix~B gives the covariance and turnover-penalty expressions.
+
+\subsection{Turnover-Aware MVO}
+As a secondary diagnostic, we also evaluate a post-hoc turnover-aware MVO that adds an $\ell_1$ penalty on changes in alpha weights~\cite{garleanu2013}. The objective is a convex quadratic program with linear constraints and can be solved with standard convex optimization methods~\cite{boyd2004}; it is a penalized mean-variance objective rather than the maximum-Sharpe objective used in the main comparison, and the penalty applies to alpha-allocation weights rather than directly to asset-level portfolio turnover. This variant was run after the main experiments and is reported as exploratory evidence, not as a confirmatory allocation comparison.
+
+\subsection{Transaction Costs}
+Transaction costs are applied at the portfolio level after alpha positions are aggregated. Let $\bar w_{t,j}$ denote the target weight held during bar $t$ after the one-bar execution lag; equivalently, $\bar w_{t,j}=w_{t-1,j}$ in the notation of Section~6.1. Turnover is computed from consecutive target-weight panels over the full asset set, with missing or out-of-universe weights treated as zero:
+\begin{equation}
+    \text{Turnover}_t = \sum_{j \in \mathcal{A}} |\bar w_{t,j} - \bar w_{t-1,j}|,
+\end{equation}
+where $\mathcal{A}$ is the set of all assets in the weight panel. The implementation uses target weights and does not model drift in holdings between target updates. Costs are deducted once per bar from the aggregated portfolio return:
+\begin{equation}
+    \text{Cost}_t = \text{Turnover}_t \times \left( \frac{\text{Cost}_{\text{bps}}}{2 \times 10^4} \right),
+\end{equation}
+\begin{equation}
+    R_t^{\text{net}} = R_t^{\text{gross}} - \text{Cost}_t,
+\end{equation}
+where $R_t^{\text{gross}} = \sum_j \bar w_{t,j} r_{t,j}$ is the gross return realized during bar $t$ under the held target weights; this is the held-weight counterpart of the gross-return equation in Section~6.1. A 6 bps round-trip cost charges 3 bps per one-way leg. A full round trip of one unit of notional (turnover 2.0) therefore costs 6 bps. The 6 bps level is an assumed higher-cost scenario, not a claim that this fee applies to every exchange tier or execution condition; actual fees, spread, slippage, market impact, and execution conditions may differ. The turnover series begins with the first target-weight panel, so the initial entry trade from cash is not charged; reported costs therefore omit that one-time trade. Evaluating costs after aggregation allows offsetting alpha orders in the same asset to net before execution.
+
+\subsection{Performance Metrics and Accounting}
+The reported metrics follow the evaluation code. The Sharpe ratio~\cite{sharpe1966} is annualized from hourly net returns:
+\begin{equation}
+    \text{Sharpe} = \frac{\operatorname{mean}(R_t^{\text{net}})}{\operatorname{std}(R_t^{\text{net}})} \sqrt{8{,}760}.
+\end{equation}
+Cumulative net return is arithmetic rather than compounded. With equity $E_t = 1 + \sum_{s=1}^t R_s^{\text{net}}$, net return is $E_T - 1$, and
+\begin{equation}
+    \text{MaxDD}_{abs} = \max_t \left( P_t - E_t \right), \qquad P_t = \max_{s \le t} E_s.
+\end{equation}
+MaxDD$_{abs}$ is measured in initial-capital units, not as a percentage of the running peak. We do not report an annualized arithmetic return: annualizing the additive equity endpoint would extrapolate a non-compounded quantity and would not represent an achievable annual return. Hourly turnover is the mean of $\text{Turnover}_t$. The effective number of alpha positions is $N_{\text{eff}} = 1/\sum_i a_i^2$. For equal weighting, $N_{\text{eff}} = N$ by construction; this measure reflects allocation weights and does not account for correlations among alpha return streams.
+
+Because the backtest uses an additive return convention without a liquidation or bankruptcy boundary, cumulative returns can fall below $-100\%$ and MaxDD$_{abs}$ can exceed 1.0. These values are accounting outcomes of the additive model; they are not compounded investor losses and do not represent a tradable insolvency path. The reported net returns and Sharpe ratios should be read with this convention in mind.
+
+\section{Results}
+
+\subsection{Pool Composition}
+The 1,992 accepted candidates reduced to 1,757 universe-level unique entries and 1,477 globally distinct expressions. The retained pools contain 479 memberships and 439 distinct expressions. The qualified subsets contain 60 instances and 57 distinct expressions. The 0.70 correlation constraint was applied during pool construction; a post-aggregation count covered 29,228 intra-universe pairs, none above 0.70. This is a consistency check, not an independent robustness test. Table~\ref{tab:aggregation_summary} and Figure~\ref{fig:alpha_funnel} summarize these counts.
+
+The qualified subsets have higher mean in-sample Sharpe ratios than their source pools: 1.813 versus 0.744 in Universe20, 2.925 versus 0.869 in Universe50, 4.441 versus 1.282 in Universe80, and 5.709 versus 1.620 in Universe100. These are in-sample descriptive statistics for the selected subsets and are not out-of-sample performance estimates.
+
+\subsection{Frictionless Baseline (0 bps)}
+Table~\ref{tab:comprehensive_all_universes} in Appendix~C reports all 48 configurations; we summarize representative rows here. Under equal weighting at 0 bps, the Full Pool net Sharpe ratios are 1.063, 4.674, 2.428, and 2.841 in Universes 20, 50, 80, and 100. The Qualified Subset values are 1.624, 8.345, 7.373, and 8.653. Under standard MVO, the Full Pool values are 1.451, 5.658, 5.399, and 7.420, and the Qualified Subset values are 1.095, 8.435, 8.399, and 10.378.
+
+At 0 bps, MVO raises the Full Pool Sharpe ratio relative to equal weighting in all four universes. For the Qualified Subset, MVO raises Sharpe in Universes 50, 80, and 100 but lowers it in Universe20. MVO trades more in the Full Pool cases shown here. For the Qualified Subset, the turnover comparison is configuration-dependent: MVO turnover is slightly lower than equal weighting in Universes 20 and 100 but higher in Universes 50 and 80. For example, Universe50 Full Pool hourly turnover is 0.752 under equal weighting and 1.176 under MVO; Universe100 Full Pool turnover is 0.803 and 1.219, respectively. MVO concentrates the full pool: mean effective breadth is 17.3 alphas in Universe50 and 16.8 in Universe100, versus 121 and 137 equal-weighted memberships. At 0 bps, Universe50 Full Pool annualized volatility falls from 73.4\% under equal weighting to 44.4\% under MVO. The higher 0 bps Sharpe ratios in this scenario are therefore accompanied by higher trading activity and greater concentration. These high frictionless Sharpe ratios may reflect short-horizon market microstructure effects, such as bid-ask bounce or transient price reversals, and should not be interpreted as evidence of profitability after realistic execution costs.
+
+\subsection{Reference Cost Scenario (3 bps)}
+At 3 bps, the Full Pool equal-weighted Sharpe ratios are $-0.030$, 3.327, 1.124, and 1.420 in Universes 20, 50, 80, and 100. The Qualified Subset equal-weighted values are $-0.851$, 3.412, 1.651, and 1.236. Under standard MVO, the Full Pool values are $-0.596$, 2.175, 0.916, and 2.447, and the Qualified Subset values are $-1.865$, 2.890, 1.697, and 2.050.
+
+The ranking at 3 bps is configuration-dependent. In Universes 50, 80, and 100, all four pool-method combinations have positive net Sharpe ratios. The Universe80 values range from 0.916 to 1.697. In Universe100, MVO is higher than equal weighting for the Full Pool (2.447 versus 1.420). In Universe20, all four combinations are negative. No single allocation method has the highest net Sharpe ratio in every universe at this cost level.
+
+\subsection{Assumed Higher-Cost Scenario (6 bps)}
+Under the assumed 6 bps higher-cost scenario, the Full Pool equal-weighted Sharpe ratios are $-1.123$, 1.980, $-0.180$, and $-0.002$ in Universes 20, 50, 80, and 100. The Qualified Subset equal-weighted values are $-3.327$, $-1.520$, $-4.071$, and $-6.180$. Under standard MVO, the Full Pool values are $-2.643$, $-1.308$, $-3.566$, and $-2.525$, and the Qualified Subset values are $-4.824$, $-2.653$, $-5.005$, and $-6.274$.
+
+Three patterns are visible. First, among the 16 configurations evaluated at 6 bps, Universe50 Full Pool equal weighting is the only one with a positive net Sharpe ratio (1.980), a net arithmetic return of 72.1\%, and MaxDD$_{abs}$ of 0.317 initial-capital units. Second, equal weighting exceeds standard MVO in all eight pool-universe comparisons at 6 bps. Third, the Full Pool exceeds the Qualified Subset in all eight comparisons at 6 bps.
+
+The cross-universe differences are associated with gross return relative to cost drag. The Full Pool equal-weighted gross returns are 50.1\%, 170.2\%, 91.3\%, and 104.7\% in Universes 20, 50, 80, and 100, while the cumulative 6 bps cost drag is approximately 98-105\% of initial capital in each case because hourly turnover is similar (0.752-0.803). Universe50 remains positive; its gross return is substantially larger than its cost drag, whereas Universe80 and Universe100 do not remain positive. Turnover alone does not explain the cross-universe ranking. Under the linear cost model and holding the observed portfolio weights and turnover fixed, extrapolation from the reported gross return and cost drag implies a break-even round-trip cost of approximately 10.4 bps for Universe50 Full Pool EW. This is an extrapolated threshold, not a separately tested cost scenario. The 0 bps volatility reduction also does not translate into net performance at 6 bps: in Universe50, the Full Pool net Sharpe ratio is 1.980 under equal weighting and $-1.308$ under standard MVO. Figure~\ref{fig:cost_decay} shows the cost sensitivity for selected configurations.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/cost_sensitivity_decay.png}
+\caption{(a) Net Sharpe ratio across 0, 3, and 6 bps for selected Universe50 and Universe100 configurations; (b) MaxDD$_{abs}$ for Universe50 in initial-capital units.}
+\label{fig:cost_decay}
+\end{figure}
+
+\subsection{Synthesis Across Cost Scenarios}
+The 48 configurations in Table~\ref{tab:comprehensive_all_universes} show a consistent cost effect. At 0 bps, MVO generally improves Full Pool Sharpe ratios. At 3 bps, the results are mixed. At 6 bps, equal weighting has a higher net Sharpe ratio than standard MVO in all eight pool-universe comparisons, and the Full Pool has a higher net Sharpe ratio than the Qualified Subset in all eight comparisons. The Qualified Subset's higher 0 bps Sharpe ratios do not survive the 6 bps higher-cost scenario, while the broad Universe50 pool remains positive. These eight-comparison counts are descriptive results for this sample and cost model; they do not establish general or long-term superiority.
+
+These comparisons are descriptive. The Full Pool and Qualified Subset differ in size (for example, 121 versus 15 in Universe50) and in composition, and the qualified instances were the first 15 passers in descending in-sample-Sharpe order, with a cap of 60 examined entries. The results therefore do not isolate the causal effects of pool breadth, diversity, or trade netting. In this sample and under the stated cost model, the broader pool has a higher net Sharpe ratio at 6 bps than the concentrated qualified subset; this difference should not be attributed to breadth or netting alone.
+
+The post-hoc turnover-aware MVO variant produces higher net Sharpe than standard MVO in the tested Universe50, Universe80, and Universe100 Full Pool cases, with values of 0.767, 0.254, and 1.144 at 6 bps; its mean hourly turnover in those cases is 0.906, 0.805, and 0.714, respectively. It does not produce positive net Sharpe ratios for the Qualified Subsets. Because its objective differs from the main maximum-Sharpe comparison and its penalty is applied at the alpha-allocation level, these values are a post-hoc diagnostic, not evidence of superiority.
+
+Table~\ref{tab:comprehensive_all_universes} reports endpoint metrics and Figure~\ref{fig:cost_decay} summarizes cost sensitivity across the three assumed cost levels. Figure~\ref{fig:equity_drawdown_figure} complements them with the cumulative net-equity and drawdown paths for Universe50 at 0 and 6 bps. Universe50 is the only universe with a positive Full Pool equal-weighted net Sharpe ratio at 6 bps; the figure is therefore a case study, not evidence of general cost resilience across all universes, and it introduces no new cost scenario or result.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/mvo_equity_drawdown_u50_revised.png}
+\caption{Universe50 out-of-sample test period (2026-04-01 to 2026-09-29; 4,345 hourly bars). Top row: cumulative net equity $E_t = 1 + \sum_{s=1}^{t} R_s^{\mathrm{net}}$ for Equal Weight and Walk-forward MVO. Bottom row: drawdown $E_t - \max_{s \le t} E_s$ in initial-capital units. Columns: Full Alpha Pool (a, c; 121 alphas) and Qualified Alpha Subset (b, d; 15 alphas). Solid lines: 0 bps (frictionless); dashed lines: 6 bps round-trip (3 bps per side). All series are net of costs; equity is arithmetic and non-compounded.}
+\label{fig:equity_drawdown_figure}
+\end{figure}
+
+\section{Discussion and Limitations}
+
+The results support three observations. First, frictionless factor evaluations can rank portfolios differently from evaluations that include transaction costs. In this sample, the concentrated qualified subsets have the highest 0 bps Sharpe ratios but negative net Sharpe ratios at 6 bps in every universe. Second, the broad Universe50 pool has a higher net Sharpe ratio at 6 bps than the other broad pools in this sample, and its advantage is associated with a larger gross return relative to a similar cost drag. This relative advantage is specific to the tested Universe50 configuration and cost scenario and should not be generalized to other allocation methods, universes, or periods. Third, standard MVO's volatility reduction at 0 bps does not translate into better net performance at 6 bps, consistent with the parameter-uncertainty and turnover concerns emphasized by DeMiguel et al.~\cite{demiguel2009}.
+
+Several limitations qualify these conclusions:
+\begin{enumerate}
+    \item \textbf{Linear cost model.} The 6 bps round-trip model applies a flat proportional fee and is treated as an assumed higher-cost scenario, not a universal fee. Market impact, bid-ask spread variation, nonlinear costs with order size, slippage, and execution conditions are not modeled. The turnover series begins with the first target panel, so the initial entry from cash is not charged.
+    \item \textbf{Single venue and futures-specific frictions.} Data come from Binance USDT-margined futures. Short positions are native to the instrument, but perpetual funding payments, margin requirements, leverage and liquidation constraints, and the difference between last-traded and mark prices are not modeled. Because the portfolios are dollar-neutral long/short with high turnover, funding is a first-order cost or income term whose sign and magnitude are not captured here. The backtest applies a one-bar lag and marks positions against close-to-close returns; it does not model intra-bar fills, latency, queue position, or execution delay.
+    \item \textbf{Arithmetic accounting.} Returns are additive, without compounding or a liquidation boundary. This explains negative cumulative returns below $-100\%$ and MaxDD$_{abs}$ values above 1.0, but it limits direct comparison with compounded investment returns.
+    \item \textbf{Selection and holdout.} The factors were selected using in-sample data and evaluated on one six-month holdout. No Deflated Sharpe Ratio or false-discovery-rate correction was applied, and the high Sharpe point estimates are likely affected by selection and non-normality. The results do not establish statistical significance, long-term persistence, robustness across market regimes, or live profitability; no confidence intervals, p-values, bootstrap, or multiple-testing corrections are reported.
+    \item \textbf{Qualification pre-screen.} Candidates were examined in descending in-sample-Sharpe order with a cap of 60 entries, and the scan stopped after 15 qualified alphas; the examined prefixes were 28/20/15/15. The qualified subsets are therefore conditional on this sequential pre-screen and are not random samples of the full pools.
+    \item \textbf{Pool-size confound.} The Full Pool and Qualified Subset differ in breadth and composition. The analysis does not include a size-matched ablation, so the turnover and net-return differences cannot be attributed solely to diversity, netting, or selection.
+    \item \textbf{Correlation scope.} The 29,228 correlation checks cover intra-universe pairs only. Cross-universe correlations were not tested, and the four pools are not a single unified portfolio. The 0.70 threshold is a design constraint, not independent evidence of generalization.
+    \item \textbf{Search-space dependence.} The results depend on the feature templates, operator set, window grid, and seeds used in the 64 runs. No random-search or standard genetic-programming baseline was run.
+\end{enumerate}
+
+\section{Conclusion}
+
+This paper studied formulaic alpha mining and transaction-cost evaluation of portfolio allocation in continuous cryptocurrency markets. A hierarchical evolutionary search was run across 64 configurations over four dynamic Binance futures universes. The search accepted 1,992 candidate expressions, which reduced to 1,477 distinct expressions; correlation-constrained aggregation retained 479 alpha memberships (439 distinct expressions), and the qualification funnel produced 60 instances (57 distinct expressions).
+
+Under a 0 bps baseline, the Qualified Subsets had the highest Sharpe ratios, and MVO generally improved Full Pool Sharpe ratios. Under the assumed 6 bps higher-cost scenario, the ranking in this sample changed: equal weighting exceeded standard MVO in all eight pool-universe comparisons, the Full Pool exceeded the Qualified Subset in all eight comparisons, and the Universe50 Full Pool under equal weighting was the only one of the 16 configurations evaluated at 6 bps with a positive net Sharpe ratio (1.980; net arithmetic return 72.1\%). The cross-universe differences were associated with gross return relative to a similar cost drag. A post-hoc turnover-penalized MVO variant produced higher net Sharpe in several Full Pool cases but did not restore positive net performance for the Qualified Subsets; because its objective differs from the main maximum-Sharpe comparison, we treat it as exploratory. The results indicate that cost assumptions and pool breadth should be reported alongside frictionless factor performance. These findings are specific to the tested sample and cost scenarios and do not establish live profitability or long-term robustness.
+
+\section*{Data Availability}
+The raw 5-minute OHLCV data analyzed in this study are publicly available from Binance. The historical universe membership data and processed feature store used in this study are publicly available through the \href{https://huggingface.co/datasets/Klein0924/crypto-alpha-research-data}{Crypto Alpha Research Dataset} repository on the Hugging Face Hub. These resources are provided to facilitate research reproducibility and further investigation. The alpha pools, portfolio weights, and research code have not been publicly released.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\appendix
+
+\section{Search Space Hyperparameters}
+Table~\ref{tab:search_space} lists the configured search bounds.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.90}
+\caption{AutoAlpha Search Space Hyperparameters}
+\label{tab:search_space}
+\begin{tabularx}{0.88\textwidth}{l>{\raggedleft\arraybackslash}X}
+\toprule
+\textbf{Hyperparameter} & \textbf{Base Engine Default} \\
+\midrule
+Maximum tree depth ($d_{\max}$) & 3 \\
+Population size ($N_{\text{pop}}$) & 40 individuals \\
+Generations per depth & 12 \\
+Warm-start oversampling ($K$) & 4 ($K \times N_{\text{pop}} = 160$) \\
+Gene pool size & 30 distinct nodes \\
+Minimum search fitness (mean IC) & $\text{SF} \ge 0.005$ \\
+Minimum valid IC observations & 500 \\
+PCA-QD similarity threshold & 0.90 \\
+Depth-1 enumeration limit & 4,000 / 6,000 \\
+Rolling window set ($w$) & $\{2, 3, 5, 8, 12, 24, 48, 72, 120, 240\}$ \\
+\bottomrule
+\end{tabularx}
+\par\vspace{3pt}\footnotesize
+\textit{Note:} Population size and generations varied across the 64 seed-specific runs. The values shown are base engine defaults, not verified settings for all runs. The search fitness floor and minimum observation count are the implemented values.
+\end{table}
+
+\section{Covariance and Turnover-Penalty Formulation}
+The Ledoit-Wolf estimator used in MVO is
+\begin{equation}
+    \hat{\bm{\Sigma}} = (1-\delta^*) \bm{S} + \delta^* \bm{F},
+\end{equation}
+where $\bm{S}$ is the sample covariance matrix, $\bm{F} = \text{Tr}(\bm{S})\bm{I}/N$ is the scaled identity target, and $\delta^*$ is the estimated shrinkage intensity~\cite{ledoit2004well}. Eigenvalues are floored at $10^{-8}$.
+
+The turnover-aware variant solves
+\begin{equation}
+    \min_{\bm{w}} \frac{\lambda}{2} \bm{w}^\top \hat{\bm{\Sigma}} \bm{w} - \hat{\bm{\mu}}^\top \bm{w} + \tau \sum_{i=1}^N |w_i - w_{t-1,i}|
+\end{equation}
+subject to $\sum_i w_i = 1$ and $0 \le w_i \le 0.25$, with $\lambda=1.0$ and $\tau = c_t + \kappa = 0.000300 + 0.000500 = 0.000800$. Here $c_t=0.000300$ corresponds to 3 bps per side and $\kappa$ is the turnover regularization.
+
+This objective is a penalized mean-variance objective, not the maximum-Sharpe objective used in the main MVO comparison. The penalty applies to changes in alpha-allocation weights, not directly to asset-level portfolio turnover, and the expected-return and penalty terms need not share the same time scale. The reported turnover-aware results are therefore a post-hoc diagnostic and do not establish superiority over standard MVO.
+
+\section{Comprehensive Multi-Universe Results}
+Table~\ref{tab:comprehensive_all_universes} reports all tested universe, alpha-set, method, and cost combinations. The table includes net Sharpe ratio, net arithmetic return, MaxDD$_{abs}$ in initial-capital units, mean hourly turnover, and mean effective number of alpha positions.
+
+\input{tables/table_comprehensive_all_universes_final_corrected.tex}
+
+\end{document}

@@ -1,0 +1,904 @@
+% =====================================================================
+%  D1 – Báo cáo Kiến trúc Hệ thống (Architecture Description)
+%  Theo ISO/IEC/IEEE 42010:2022 – Systems and software engineering –
+%  Architecture description.  Biên dịch: xelatex (2 lần).
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[a4paper,margin=2.5cm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{vietnamese}
+\setotherlanguage{english}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont[Scale=0.88]{Consolas}
+
+\usepackage{amsmath}
+\usepackage{array,booktabs,tabularx,longtable,xltabular,multirow}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{float}
+
+% ---------------------------------------------------------------- màu, kiểu
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{steel}{HTML}{2F5D8A}
+\definecolor{headfill}{HTML}{DCE6F1}
+\definecolor{notefill}{HTML}{F4F5F7}
+
+\titleformat{\chapter}[hang]{\sffamily\bfseries\LARGE\color{navy}}{\thechapter.}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{steel}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large}{\thesubsection}{0.6em}{}
+
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\captionsetup[table]{position=top,skip=4pt}
+\addto\captionsvietnamese{%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\contentsname}{Mục lục}%
+  \renewcommand{\listtablename}{Danh mục bảng}%
+  \renewcommand{\listfigurename}{Danh mục hình}%
+  \renewcommand{\chaptername}{Chương}%
+  \renewcommand{\appendixname}{Phụ lục}}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\path{#1}}
+\DeclareRobustCommand{\capcode}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\thead}[1]{\textbf{#1}}
+\newcommand{\hdr}{\rowcolor{headfill}}
+\newcommand{\term}[1]{\textit{(#1)}}
+
+\newenvironment{notebox}{\par\medskip\noindent\begin{tabularx}{\textwidth}{|>{\columncolor{notefill}}L|}\hline}{\\\hline\end{tabularx}\par\medskip}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily D1 – Mô tả kiến trúc hệ thống (ISO/IEC/IEEE 42010)}
+\fancyhead[R]{\small\sffamily The Quant Cards}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\hypersetup{pdftitle={D1 – Báo cáo kiến trúc hệ thống (ISO/IEC/IEEE 42010)},
+            pdfauthor={We iTech-Innovator – The Quant Cards}}
+
+\begin{document}
+
+% ================================================================ BÌA
+\begin{titlepage}
+\centering\sffamily
+{\large TRƯỜNG ĐẠI HỌC NGOẠI THƯƠNG\par}
+{\large KHOA CÔNG NGHỆ VÀ KHOA HỌC DỮ LIỆU\par}
+\vspace{1.2cm}
+{\normalsize ĐỀ TÀI NGHIÊN CỨU KHOA HỌC SINH VIÊN\par}
+\vspace{0.4cm}
+{\Large\bfseries Thiết kế và tối ưu hóa chiến lược giao dịch tự động\\ dựa trên tín hiệu định lượng\par}
+\vspace{2cm}
+{\large Sản phẩm D1\par}
+\vspace{0.3cm}
+{\huge\bfseries\color{navy} BÁO CÁO KIẾN TRÚC TỔNG THỂ HỆ THỐNG\par}
+\vspace{0.4cm}
+{\large Mô tả kiến trúc theo ISO/IEC/IEEE 42010:2022\par}
+\vspace{0.2cm}
+{\normalsize Hệ thống nghiên cứu định lượng, pipeline dữ liệu và pipeline nghiên cứu\par}
+\vfill
+{\large Nhóm: \textbf{We iTech-Innovator – The Quant Cards}\par}
+\vspace{0.3cm}
+Nguyễn Anh Dũng (Chủ nhiệm đề tài)\par
+Đặng Công Minh \;·\; Nguyễn Sỹ Bách \;·\; Vũ Đức Học\par
+\vspace{0.3cm}
+Cố vấn khoa học: Trần Hoàng Phi (WorldQuant Việt Nam)\par
+\vspace{1.2cm}
+Hà Nội, tháng 12 năm 2026
+\end{titlepage}
+
+% ================================================================ KIỂM SOÁT TÀI LIỆU
+\chapter*{Kiểm soát tài liệu}
+\addcontentsline{toc}{chapter}{Kiểm soát tài liệu}
+
+\begin{table}[H]
+\caption{Thông tin tài liệu.}
+\begin{tabularx}{\textwidth}{P{4.2cm}L}
+\toprule\hdr \thead{Mục} & \thead{Giá trị} \\ \midrule
+Tài liệu & D1 – Báo cáo kiến trúc tổng thể hệ thống (sản phẩm 1/11, Mục 15 thuyết minh đề tài) \\
+Loại tài liệu & Mô tả kiến trúc \term{Architecture Description, AD} theo ISO/IEC/IEEE 42010:2022 \\
+Phiên bản & 2.0 (thay thế bản 1.0 ngày 27/11/2026) \\
+Trạng thái mô tả & Hệ thống \emph{như đã xây dựng} \term{as built} sau đợt hợp nhất mã nguồn ngày 04/12/2026 \\
+Ngôn ngữ & Tiếng Việt; thuật ngữ của tiêu chuẩn giữ tiếng Anh trong ngoặc \\
+Kho mã được mô tả & Kho hợp nhất \code{QuantCards---We-iTech-innovators-2025}: \code{shared/}, \code{quantcards/}, \code{pattcards/}, \code{paper_trading/}, \code{scripts/} \\
+Phạm vi & Bốn thành phần trong phạm vi (Mục~\ref{sec:scope}); không mô tả gì ngoài bốn thành phần này \\
+Người đọc & Hội đồng nghiệm thu đề tài; sinh viên tiếp nối nghiên cứu \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Lịch sử phiên bản.}
+\begin{tabularx}{\textwidth}{P{1.6cm}P{2.6cm}L}
+\toprule\hdr \thead{Phiên bản} & \thead{Ngày} & \thead{Thay đổi} \\ \midrule
+1.0 & 27/11/2026 & Bản đầu tiên (tiếng Anh), cấu trúc theo thành phần, dẫn đường dẫn trước hợp nhất. \\
+2.0 & 04/12/2026 & Viết lại theo cấu trúc ISO/IEC/IEEE 42010; giới hạn đúng bốn thành phần trong phạm vi; cập nhật toàn bộ đường dẫn theo kho hợp nhất; bỏ các nội dung ngoài phạm vi. \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Cách đọc.} Chương~\ref{ch:ad} và~\ref{ch:context} xác định tài liệu và hệ thống. Chương~\ref{ch:stake} liệt kê các bên liên quan và mối quan tâm của họ; Chương~\ref{ch:vp} định nghĩa các góc nhìn \term{viewpoints} dùng để trả lời các mối quan tâm đó. Chương~\ref{ch:views} trình bày các khung nhìn \term{views} — phần chính của báo cáo. Chương~\ref{ch:corr}–\ref{ch:issues} chứa các tương ứng \term{correspondences}, lý do kiến trúc \term{rationale} và các vấn đề đã biết. Đây là báo cáo kiến trúc, không phải báo cáo kết quả: số liệu hiệu suất chỉ xuất hiện khi chúng giải thích một quyết định thiết kế.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ================================================================ 1
+\chapter{Thông tin mô tả kiến trúc}\label{ch:ad}
+
+\section{Mục đích}
+Tài liệu mô tả kiến trúc của hệ thống nghiên cứu định lượng \emph{The Quant Cards} cho hợp đồng tương lai vĩnh cửu USDT-M trên Binance, ở trạng thái đã xây dựng. Tài liệu trả lời câu hỏi: hệ thống gồm những thành phần nào, chúng trao đổi dữ liệu ra sao, và kiến trúc bảo vệ tính đúng đắn của kết quả nghiên cứu (không nhìn trước tương lai, có thể tái lập, đo lường nhất quán, giao dịch an toàn) bằng cơ chế nào.
+
+\section{Hệ thống quan tâm}
+Hệ thống quan tâm \term{entity of interest} là hệ thống phần mềm biến dữ liệu sàn giao dịch thô thành tín hiệu giao dịch, kết hợp tín hiệu thành danh mục, đo lường danh mục bằng backtest nghiêm ngặt và chạy các danh mục đã công bố trên dữ liệu thời gian thực trong tầng paper trading.
+
+\section{Phạm vi}\label{sec:scope}
+Mô tả kiến trúc này bao gồm \textbf{đúng bốn thành phần} sau và không gì khác:
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Nền tảng dữ liệu dùng chung} \term{shared data foundation}: tải dữ liệu, làm sạch, universe động, bộ dữ liệu nghiên cứu, đặc trưng và thư viện chỉ số — gói \code{shared/}.
+  \item \textbf{Nhánh khai phá dữ liệu} \term{data-mining branch}: thư viện toán tử, tìm kiếm AutoAlpha, sàng lọc tín hiệu, phân bổ Equal Weight và MVO walk-forward, backtest và mô hình chi phí — gói \code{quantcards/}.
+  \item \textbf{Tầng paper trading} chạy các danh mục của nhánh khai phá dữ liệu trên dữ liệu thời gian thực — gói \code{paper_trading/}.
+  \item \textbf{Nhánh H\&S + CNN} ở dạng cuối cùng (\textbf{Branch A v2}): bộ phát hiện mẫu hình, bộ lọc CNN và bộ mô phỏng giao dịch — gói \code{pattcards/}.
+\end{enumerate}
+
+Các điểm vào dòng lệnh \code{scripts/{data,quantcards,pattcards,paper_trading}/} được mô tả trong chừng mực chúng kích hoạt bốn thành phần trên.
+
+\section{Quy ước}
+\begin{table}[H]
+\caption{Quy ước dùng trong toàn bộ tài liệu.}
+\begin{tabularx}{\textwidth}{P{2.8cm}L}
+\toprule\hdr \thead{Thuật ngữ} & \thead{Ý nghĩa} \\ \midrule
+Thời gian & Mọi mốc thời gian là UTC. Một nến được gắn nhãn bằng thời điểm mở. \\
+Nến \term{bar} & Một khoảng 5 phút hoặc 1 giờ. Nghiên cứu chạy trên nến 1 giờ; một năm có 8.760 nến giờ. \\
+bps & Điểm cơ bản, 0,01\%. Chi phí luôn tính khứ hồi: “6 bps” nghĩa là 3 bps khi vào và 3 bps khi ra. \\
+Universe & Tập mã đủ điều kiện giao dịch trong một tháng, chọn theo thứ hạng thanh khoản. \\
+Alpha & Công thức cho mỗi mã một điểm số tại mỗi nến; điểm cao hơn nghĩa là vị thế mua lớn hơn. \\
+IS / test & Giai đoạn trong mẫu (tìm kiếm, chọn lọc) và giai đoạn kiểm định ngoài mẫu (chỉ để đánh giá). \\
+Đường dẫn & Tương đối với thư mục gốc của kho; \code{a::b} chỉ hàm \code{b} trong tệp \code{a}. \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Cấu trúc tài liệu theo ISO/IEC/IEEE 42010}
+\begin{table}[H]
+\caption{Ánh xạ yêu cầu của tiêu chuẩn tới các chương.}
+\begin{tabularx}{\textwidth}{P{6.2cm}L}
+\toprule\hdr \thead{Thành phần của mô tả kiến trúc (42010)} & \thead{Vị trí trong tài liệu} \\ \midrule
+Thông tin nhận diện và tổng quan AD & Chương~\ref{ch:ad}, Kiểm soát tài liệu \\
+Hệ thống quan tâm và môi trường & Chương~\ref{ch:context} \\
+Bên liên quan \term{stakeholders} & Mục~\ref{sec:stakeholders} \\
+Mối quan tâm \term{concerns} & Mục~\ref{sec:concerns} \\
+Góc nhìn \term{viewpoints} và loại mô hình \term{model kinds} & Chương~\ref{ch:vp} \\
+Khung nhìn \term{views} và mô hình \term{models} & Chương~\ref{ch:views} \\
+Tương ứng \term{correspondences} & Chương~\ref{ch:corr} \\
+Lý do kiến trúc \term{architecture rationale} & Chương~\ref{ch:rationale} \\
+Vấn đề đã biết \term{known issues} & Chương~\ref{ch:issues} \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tài liệu tham chiếu}
+\begin{itemize}
+  \item ISO/IEC/IEEE 42010:2022, \emph{Software, systems and enterprise — Architecture description}.
+  \item Mô tả kiến trúc dạng mã nguồn: \code{docs/architecture/system_architecture.md}; mô tả module: \code{docs/modules/*.md}.
+  \item Đặc tả: \code{docs/specs/operator_library_spec.md}, \code{docs/specs/metrics_definitions_and_methodology.md}.
+  \item Hướng dẫn chạy: \code{docs/usage/execution_guide.md}; triển khai paper trading: \code{paper_trading/deploy/README.md}.
+\end{itemize}
+
+% ================================================================ 2
+\chapter{Hệ thống và môi trường}\label{ch:context}
+
+\section{Ranh giới hệ thống}
+Hệ thống có một nền tảng dùng chung và hai nhánh nghiên cứu, cộng một tầng chạy thực tế (Hình~\ref{fig:context}). Mỗi tầng chỉ đọc đầu ra đã công bố của tầng dưới, vì vậy có thể kiểm thử, dựng lại hoặc thay thế một tầng mà không chạm vào các tầng khác. Nền tảng dữ liệu được xây một lần và dùng chung; hai nhánh nghiên cứu đọc nhưng không ghi vào nó; paper trading đọc các alpha pool và cache nghiên cứu đã công bố nhưng chỉ ghi vào thư mục riêng.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{figures/fig_context.pdf}
+\caption{Khung nhìn bối cảnh: bốn thành phần trong phạm vi và hai hệ thống bên ngoài.}\label{fig:context}
+\end{figure}
+
+\section{Các thực thể bên ngoài}
+\begin{table}[H]
+\caption{Thực thể bên ngoài và giao diện.}
+\begin{tabularx}{\textwidth}{P{4.3cm}P{3.2cm}L}
+\toprule\hdr \thead{Thực thể} & \thead{Thành phần dùng} & \thead{Giao diện, ràng buộc} \\ \midrule
+Binance USDT-M REST công khai (mainnet) & (1), (3) & \code{/fapi/v1/klines}, \code{exchangeInfo}, lịch sử funding; không cần khóa API; giới hạn trọng số yêu cầu. \\
+Binance USDS-M Futures testnet & (3) & Lệnh market qua connector chính thức; \code{paper_trading/broker.py} chỉ chấp nhận host testnet. Khóa trong \code{secret/binance_testnet}. \\
+Máy chủ Linux của nhóm & (3) & systemd user timer/service trong \code{paper_trading/deploy/}; dashboard tĩnh chỉ trong mạng riêng. \\
+Mã nguồn mở \code{neurotrader888/TechnicalAnalysisAutomation} (MIT) & (4) & Bộ phát hiện H\&S gốc, chép nguyên vẹn vào \code{pattcards/detector/upstream/}. \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Công nghệ}
+\begin{table}[H]
+\caption{Ngăn xếp công nghệ.}
+\begin{tabularx}{\textwidth}{P{3.6cm}L}
+\toprule\hdr \thead{Mục đích} & \thead{Công nghệ} \\ \midrule
+Ngôn ngữ & Python 3.12 (môi trường \code{.venv}); cài dạng gói bằng \code{pip install -e .} \\
+Tính toán số & pandas, NumPy, SciPy (bộ tối ưu SLSQP); phiên bản được ghim vì test khẳng định chính xác ngữ nghĩa xếp hạng và thống kê cuộn \\
+Lưu trữ & Apache Parquet qua PyArrow \\
+Học sâu & PyTorch (CNN), scikit-learn (chỉ số phân loại) \\
+Truy cập sàn & REST công khai của Binance cho dữ liệu; connector chính thức \code{binance-sdk-derivatives-trading-usds-futures} cho lệnh testnet \\
+Vận hành & systemd user timer/service trên Linux; dashboard HTML tĩnh \\
+Kiểm thử & pytest với \code{filterwarnings = error::RuntimeWarning}, \code{--import-mode=importlib} \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+% ================================================================ 3
+\chapter{Bên liên quan và mối quan tâm}\label{ch:stake}
+
+\section{Bên liên quan}\label{sec:stakeholders}
+\begin{table}[H]
+\caption{Bên liên quan của hệ thống.}
+\begin{tabularx}{\textwidth}{P{1.0cm}P{4.2cm}L}
+\toprule\hdr \thead{Mã} & \thead{Bên liên quan} & \thead{Vai trò đối với hệ thống} \\ \midrule
+S1 & Hội đồng nghiệm thu & Đánh giá các sản phẩm cam kết; cần thấy mỗi sản phẩm được hiện thực ở đâu và vì sao kết quả đáng tin. \\
+S2 & Nhóm nghiên cứu (nhà phát triển, nhà nghiên cứu) & Xây dựng, chạy và mở rộng pipeline; cần ranh giới module rõ ràng và các bất biến được test bảo vệ. \\
+S3 & Cố vấn khoa học & Đánh giá phương pháp; quan tâm tới thiên lệch nhìn trước, overfitting và chi phí thực tế. \\
+S4 & Người vận hành paper trading & Chạy chu kỳ hàng giờ trên máy chủ; cần cơ chế an toàn, giám sát và khôi phục. \\
+S5 & Sinh viên tiếp nối & Tái lập kết quả và thay thế thành phần (ví dụ mô hình CNN mới); cần đường dẫn, cấu hình và artefact ổn định. \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Mối quan tâm}\label{sec:concerns}
+\begin{table}[H]
+\caption{Mối quan tâm kiến trúc và bên liên quan nắm giữ.}
+\begin{tabularx}{\textwidth}{P{1.0cm}LP{2.4cm}}
+\toprule\hdr \thead{Mã} & \thead{Mối quan tâm} & \thead{Bên liên quan} \\ \midrule
+C1 & \textbf{Không nhìn trước} \term{no look-ahead}: không phép tính nào tại nến $t$ dùng thông tin sau $t$, cả trong đặc trưng, toán tử, nhãn CNN và backtest. & S1, S2, S3 \\
+C2 & \textbf{Không thiên lệch sống sót}: universe gồm cả hợp đồng đã hủy niêm yết; dữ liệu thiếu không bị lấp giả. & S1, S3 \\
+C3 & \textbf{Tái lập}: mọi kết quả công bố có thể được tạo lại từ artefact đã lưu, cấu hình khóa và mã hiện tại. & S1, S5 \\
+C4 & \textbf{Đo lường nhất quán}: cùng một chỉ số có cùng công thức ở mọi báo cáo và mọi nhánh. & S1, S3 \\
+C5 & \textbf{Chi phí giao dịch thực tế}: kết quả phải chịu phí, spread, tác động thị trường và funding. & S3, S4 \\
+C6 & \textbf{An toàn giao dịch}: không có đường đặt lệnh mainnet; giới hạn rủi ro trước lệnh; công tắc dừng. & S4, S1 \\
+C7 & \textbf{Tính module và khả năng thay thế}: thay một tầng (ví dụ mô hình CNN) không phá các tầng khác. & S2, S5 \\
+C8 & \textbf{Hiệu năng nghiên cứu}: tìm kiếm hàng triệu lần đánh giá công thức phải khả thi trên một máy. & S2 \\
+C9 & \textbf{Tương đương nghiên cứu – thực tế} \term{parity}: mã chạy thực tế tạo ra đúng trọng số nghiên cứu. & S1, S4 \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+% ================================================================ 4
+\chapter{Các góc nhìn kiến trúc}\label{ch:vp}
+Mỗi góc nhìn \term{viewpoint} quy định mối quan tâm nó đóng khung, bên liên quan hướng tới, loại mô hình \term{model kinds} và quy ước. Mỗi khung nhìn ở Chương~\ref{ch:views} tuân theo đúng một góc nhìn.
+
+\begin{table}[H]
+\caption{Định nghĩa các góc nhìn.}
+\small
+\begin{tabularx}{\textwidth}{P{2.6cm}P{1.6cm}P{1.6cm}LP{2.4cm}}
+\toprule\hdr \thead{Góc nhìn} & \thead{Mối quan tâm} & \thead{Bên liên quan} & \thead{Loại mô hình và quy ước} & \thead{Khung nhìn} \\ \midrule
+VP1 Bối cảnh \term{Context} & C6, C7 & S1, S3 & Sơ đồ khối: hệ thống, thành phần, thực thể ngoài, luồng dữ liệu; màu theo thành phần (xanh dương = dùng chung, xanh lá = data mining, cam = H\&S, tím = paper trading). & Mục~\ref{sec:v-context} \\
+VP2 Phân rã module \term{Module} & C4, C7 & S2, S5 & Sơ đồ phụ thuộc gói; bảng quy tắc “được / không được import”; bảng trách nhiệm theo tệp. & Mục~\ref{sec:v-module} \\
+VP3 Thông tin \term{Information} & C1, C2, C3 & S2, S3 & Sơ đồ pipeline dữ liệu; bảng artefact (vị trí, nội dung, kích thước); hợp đồng dữ liệu; phân chia thời gian. & Mục~\ref{sec:v-data} \\
+VP4 Luồng xử lý \term{Process} & C1, C3, C4, C5, C8 & S2, S3 & Sơ đồ luồng theo bước; bảng tham số; bảng cơ chế – vấn đề – thiết lập. & Mục~\ref{sec:v-mining}, \ref{sec:v-hs} \\
+VP5 Triển khai và vận hành \term{Deployment \& Operations} & C5, C6, C9 & S4, S1 & Sơ đồ thành phần thời gian chạy; chuỗi bước chu kỳ giờ; bảng quy tắc an toàn. & Mục~\ref{sec:v-paper} \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+% ================================================================ 5
+\chapter{Các khung nhìn kiến trúc}\label{ch:views}
+
+% ---------------------------------------------------------------- 5.1
+\section{Khung nhìn bối cảnh (theo VP1)}\label{sec:v-context}
+Hình~\ref{fig:context} là mô hình của khung nhìn này. Luồng đầu–cuối của hệ thống:
+\begin{center}
+tải dữ liệu $\to$ làm sạch $\to$ universe $\to$ đặc trưng $\to$ ma trận giờ, rồi\\
+\textbf{hoặc} tìm kiếm $\to$ sàng lọc $\to$ phân bổ $\to$ backtest $\to$ paper trading\\
+\textbf{hoặc} phát hiện $\to$ chấm điểm CNN $\to$ lọc $\to$ mô phỏng,
+\end{center}
+và cả hai nhánh được đo bằng cùng thư viện chỉ số. Hai nhánh trả lời hai câu hỏi khác nhau — máy có tìm được tín hiệu cắt ngang hay không, và mạng nơ-ron có làm một mẫu hình kỹ thuật kinh điển trở nên giao dịch được hay không — nhưng dựa trên cùng nền tảng để câu trả lời so sánh được (Bảng~\ref{tab:branches}).
+
+\begin{table}[H]
+\caption{Điểm chung và khác biệt giữa hai nhánh nghiên cứu.}\label{tab:branches}
+\small
+\begin{tabularx}{\textwidth}{P{3.0cm}LL}
+\toprule\hdr \thead{Khía cạnh} & \thead{(2) Data mining} & \thead{(4) H\&S + CNN Branch A v2} \\ \midrule
+Dữ liệu, universe & Dùng chung, Universe20/50/80/100 & Dùng chung, Universe20 \\
+Ma trận giờ & \code{MatrixStore} & Cùng tệp cache, đọc qua \code{pattcards/market_data.py} \\
+Phân chia thời gian & IS 2022-01 → 2026-03; test 2026-04 → 2026-09 & Như trên, IS chia thành train và validation \\
+Tín hiệu & Alpha dạng công thức tìm bằng tiến hóa & Mẫu hình hình học, lọc bằng CNN \\
+Phương pháp học & Hồi quy ký hiệu tiến hóa & Học sâu có giám sát \\
+Kiểu vị thế & Cắt ngang, dollar-neutral, tái cân bằng mỗi giờ & Lệnh từng mã với stop, target, timeout \\
+Backtest & Backtest danh mục vector hóa & Mô phỏng theo sự kiện \\
+Độ trễ thực thi & Một nến, áp dụng một lần trong \code{_pnl_from_weights} & Một nến, vào lệnh ở giá mở nến kế tiếp \\
+Chi phí & Phẳng 0/3/6 bps và mô hình thực tế & Phẳng 6 bps khứ hồi \\
+Chỉ số & \code{shared/evaluation/metrics.py} & Như trên cho simulator; \code{pattcards/evaluation/metrics.py} cho holdout \\
+Chạy thực tế & Paper trading từ 01/11/2026 & Chỉ nghiên cứu \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------- 5.2
+\section{Khung nhìn module (theo VP2)}\label{sec:v-module}
+
+\subsection{Phân rã gói và quy tắc phụ thuộc}
+\begin{figure}[H]
+\centering\includegraphics[width=0.9\textwidth]{figures/fig_modules.pdf}
+\caption{Phụ thuộc giữa các gói.}\label{fig:modules}
+\end{figure}
+
+\begin{table}[H]
+\caption{Quy tắc phụ thuộc gói (được kiểm tra bởi \capcode{tests/test_project_layout.py}).}
+\begin{tabularx}{\textwidth}{P{3.2cm}P{2.6cm}LP{3.2cm}}
+\toprule\hdr \thead{Tầng} & \thead{Gói} & \thead{Được import} & \thead{Không được import} \\ \midrule
+(1) Nền tảng dùng chung & \code{shared} & numpy, pandas, requests & \code{quantcards}, \code{pattcards}, \code{paper_trading} \\
+(2) Data mining & \code{quantcards} & \code{shared} & \code{pattcards}, \code{paper_trading} \\
+(4) H\&S + CNN & \code{pattcards} & \code{shared} (metrics, paths), torch, scikit-learn & \code{quantcards}, \code{paper_trading} \\
+(3) Paper trading & \code{paper_trading} & \code{shared}, \code{quantcards} & \code{pattcards} \\
+Điểm vào & \code{scripts/*} & mọi gói & — (thư viện không import scripts) \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Trách nhiệm theo gói}
+\begin{table}[H]
+\caption{Gói con và trách nhiệm.}
+\small
+\begin{tabularx}{\textwidth}{P{5.6cm}L}
+\toprule\hdr \thead{Gói / tệp} & \thead{Trách nhiệm} \\ \midrule
+\multicolumn{2}{l}{\textit{(1) Nền tảng dữ liệu dùng chung}} \\
+\code{shared/data/crypto_universe/} & Client Binance, downloader, làm sạch, xây universe, xuất tệp, pipeline \\
+\code{shared/features/price_volume.py} & 49 đặc trưng 5 phút theo từng mã \\
+\code{shared/data/matrix.py} & \code{MatrixStore}: pivot dài→rộng, 5m→1h, mask universe, cache \\
+\code{shared/data/validation.py}, \code{returns.py} & Hợp đồng ma trận; lợi suất nến dùng cho PnL \\
+\code{shared/evaluation/metrics.py} & Thư viện chỉ số duy nhất \\
+\code{shared/paths.py} & Phân giải đường dẫn dự án và biến môi trường ghi đè \\ \midrule
+\multicolumn{2}{l}{\textit{(2) Data mining}} \\
+\code{quantcards/operators/} & 52 toán tử có kiểu, registry, tiện ích \code{safe_div} \\
+\code{quantcards/autoalpha/} & Cây biểu thức, executor, không gian tìm kiếm, PCA-QD, động cơ GA \\
+\code{quantcards/qualification/} & Bộ lọc, gộp pool, đọc/ghi pool \\
+\code{quantcards/allocation/} & Equal Weight, MVO walk-forward \\
+\code{quantcards/backtest/} & Động cơ backtest, mô hình chi phí \\ \midrule
+\multicolumn{2}{l}{\textit{(3) Paper trading}} \\
+\code{paper_trading/} (14 module) & config, market\_data, universe, signals, shadow, execution, ledger, risk, broker, secrets, cycle, state, dashboard; \code{deploy/} \\ \midrule
+\multicolumn{2}{l}{\textit{(4) H\&S + CNN Branch A v2}} \\
+\code{pattcards/detector/} & \code{upstream/} (MIT, giữ nguyên byte) + \code{adapter.py} \\
+\code{pattcards/simulator/} & Mô phỏng giao dịch OHLC \\
+\code{pattcards/dataset/} & Cửa sổ 64 nến, đặc trưng, phân chia \\
+\code{pattcards/cnn/} & Mô hình, huấn luyện, suy luận và chọn ngưỡng \\
+\code{pattcards/evaluation/} & Chỉ số giao dịch, danh mục holdout, chỉ số học máy \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Thành phần dùng chung và thành phần riêng}
+\begin{table}[H]
+\caption{Mối quan tâm được giải quyết ở đâu.}
+\small
+\begin{tabularx}{\textwidth}{P{2.1cm}LLLL}
+\toprule\hdr \thead{Vấn đề} & \thead{Dùng chung} & \thead{Data mining} & \thead{H\&S + CNN} & \thead{Paper trading} \\ \midrule
+Tải dữ liệu & \code{shared/data/crypto_universe} & — & — & \code{market_data.py} (dùng lại client) \\
+Ma trận & \code{matrix.py} & qua \code{MatrixStore} & \code{pattcards/market_data.py} đọc cùng tệp & lớp con \code{LiveMatrixStore} \\
+Đặc trưng & \code{price_volume.py} & toán tử trên đặc trưng & cửa sổ OHLCV 64 nến & tính lại trên dữ liệu live \\
+Chỉ số & \code{metrics.py} & mọi báo cáo & simulator; holdout dùng chỉ số riêng & shadow book, báo cáo \\
+Chi phí & — & \code{backtest/costs.py} & 6 bps phẳng & dùng lại chi phí của (2) \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------- 5.3
+\section{Khung nhìn thông tin – Nền tảng dữ liệu dùng chung (theo VP3)}\label{sec:v-data}
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{figures/fig_data_pipeline.pdf}
+\caption{Pipeline dữ liệu từ API Binance tới ma trận nghiên cứu theo giờ.}\label{fig:data}
+\end{figure}
+
+\subsection{Nguồn và tải dữ liệu}
+Nguồn là thị trường hợp đồng vĩnh cửu USDT-M của Binance. Danh sách mã gồm cả hợp đồng đã hủy niêm yết hoặc tất toán, nên universe không có thiên lệch sống sót (C2). Với mỗi mã, downloader (\code{shared/data/crypto_universe/downloader.py}) lấy nến 5 phút từ 01/01/2021 đến 29/09/2026, 1.000 nến mỗi yêu cầu, có retry và xử lý giới hạn tốc độ; mỗi mã được cache riêng nên tải bị gián đoạn có thể tiếp tục. Mỗi nến có 11 trường: thời gian, mã, open, high, low, close, volume, quote volume, số giao dịch, taker-buy base và quote volume. Một downloader thứ hai (\code{scripts/data/download_funding_rates.py}) thu lịch sử funding cho mô hình chi phí thực tế.
+
+\subsection{Làm sạch}
+\begin{table}[H]
+\caption{Quy tắc làm sạch áp dụng cho mọi mã.}
+\begin{tabularx}{\textwidth}{LL}
+\toprule\hdr \thead{Quy tắc} & \thead{Lý do} \\ \midrule
+Ép mọi trường về kiểu số cố định; giá trị lỗi thành thiếu & Một dòng API hỏng không thể lặng lẽ thành một con số \\
+Bỏ thời điểm trùng, sắp theo thời gian & Cửa sổ cuộn giả định thời gian duy nhất, tăng dần \\
+Cắt các nến cuối có volume và số giao dịch bằng 0 sau khi hợp đồng ngừng giao dịch & Sau hủy niêm yết, sàn vẫn phát nến tất toán phẳng trông như giao dịch thật với lợi suất 0 \\
+Ghi ngày quan sát đầu và cuối làm ngày niêm yết và hủy niêm yết & Cần cho quy tắc universe \\
+Kiểm tra hình dạng ma trận một lần khi nhập (\code{validate_matrix}) & Các tầng sau dựa vào hình dạng mà không cần kiểm lại \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Universe động}
+\code{shared/data/crypto_universe/universe.py} xây bốn universe gồm các hợp đồng thanh khoản nhất và tái lập hằng tháng:
+\begin{itemize}
+  \item Dollar volume ngày = tổng close × volume; ADV30 là trung bình 30 ngày (cần ít nhất 15 ngày dữ liệu).
+  \item Hợp đồng cần ít nhất 180 ngày lịch sử trước khi được vào.
+  \item Xếp hạng chỉ dùng ADV30 \emph{trước} ngày tái cân bằng, nên universe không dùng volume tương lai (C1).
+  \item Ngưỡng vào và ra khác nhau \term{hysteresis}: mã mới phải nằm trong hạng vào; thành viên ở lại tới khi rơi dưới hạng ra.
+  \item Hợp đồng đã ngừng giao dịch không thể vào hoặc ở lại.
+\end{itemize}
+
+\begin{table}[H]
+\caption{Định nghĩa universe.}
+\begin{tabularx}{\textwidth}{P{2.6cm}P{2.0cm}P{2.0cm}L}
+\toprule\hdr \thead{Universe} & \thead{Hạng vào} & \thead{Hạng ra} & \thead{Sử dụng} \\ \midrule
+Universe20 & 20 & 25 & Data mining; universe duy nhất của nhánh H\&S + CNN \\
+Universe50 & 50 & 60 & Data mining \\
+Universe80 & 80 & 95 & Data mining \\
+Universe100 & 100 & 120 & Data mining \\ \bottomrule
+\end{tabularx}
+\end{table}
+Do các cửa sổ hạng lồng nhau, Universe20 $\subseteq$ Universe50 $\subseteq$ Universe80 $\subseteq$ Universe100 trong mọi tháng; bốn universe chồng lấn và được phân tích riêng.
+
+\subsection{Đặc trưng và ma trận giờ}
+\code{shared/features/price_volume.py} biến nến của mỗi mã thành 49 đặc trưng gốc ở độ phân giải 5 phút: 9 trường nến thô và 40 đặc trưng dẫn xuất, tính vector hóa, mọi mẫu số được bảo vệ khỏi chia cho 0.
+
+\begin{table}[H]
+\caption{Nhóm đặc trưng.}
+\begin{tabularx}{\textwidth}{P{3.8cm}P{1.4cm}L}
+\toprule\hdr \thead{Nhóm} & \thead{Số lượng} & \thead{Ví dụ} \\ \midrule
+Trường nến thô & 9 & open, high, low, close, volume, quote volume, số giao dịch, taker-buy volume \\
+Hình học nến & 11 & mid price, typical price, thân nến, bóng trên/dưới, tỷ lệ thân \\
+Lợi suất & 5 & lợi suất đơn và log, open-to-close, high-to-low, gap \\
+Khối lượng, thanh khoản & 8 & dollar volume, VWAP, ADV, cỡ giao dịch trung bình \\
+Dòng lệnh & 9 & tỷ lệ taker mua/bán, mất cân bằng lệnh, mất cân bằng quote \\
+Hoạt động giao dịch & 4 & giao dịch trên volume, volume trên giao dịch \\
+Biến động & 3 & true range, biến động trong nến, biến động thân \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\code{MatrixStore} (\code{shared/data/matrix.py}) chuyển tệp 5 phút của từng mã thành ma trận rộng (thời gian × mã), gộp về 1 giờ, áp mask universe và cache. Có sáu cách gộp: last, mean, max, min, sum, std. Cách gộp là một phần của công thức tín hiệu chứ không của feature store, vì “close cuối giờ” và “close trung bình giờ” là hai giả thuyết khác nhau. Resample đóng trái và nhãn trái (\code{closed="left", label="left"}): nến 10:00 chỉ chứa dữ liệu 10:00–10:55 (C1). Đọc một ma trận từ cache mất khoảng 0,23 giây thay vì khoảng 65 giây khi dựng lại — điều làm cho tìm kiếm quy mô lớn khả thi (C8).
+
+\subsection{Bộ dữ liệu nghiên cứu và artefact}
+\begin{table}[H]
+\caption{Artefact dữ liệu (đường dẫn theo \capcode{shared/paths.py}).}
+\small
+\begin{tabularx}{\textwidth}{P{2.6cm}P{5.2cm}LP{1.3cm}}
+\toprule\hdr \thead{Artefact} & \thead{Vị trí} & \thead{Nội dung} & \thead{Kích thước} \\ \midrule
+Tệp universe thô & \code{research_data/raw/Universe{20,50,80,100}_2021-2026.parquet} & Nến 5 phút của mọi mã từng là thành viên & 5,9 GB \\
+Funding & \code{research_data/raw/funding_rates_*.parquet} & Lịch sử funding & nhỏ \\
+Feature store & \code{research_data/feature_store/price_volume/} & 530 tệp, 49 đặc trưng 5 phút & 39 GB \\
+Cache ma trận & \code{research_data/cache/matrix/} & \code{<feature>__<freq>__<agg>.parquet} và \code{membership__<universe>.parquet} (209 tệp) & 18 GB \\
+Kết quả AutoAlpha & \code{artifacts/quantcards/autoalpha_runs/} & 64 lần chạy, log, cấu hình & nhỏ \\
+Alpha pool & \code{artifacts/quantcards/alpha_pool/<U>_pool/} & Cây biểu thức đã tuần tự hóa, checksum, alpha đủ điều kiện & nhỏ \\
+Phân bổ, chi phí & \code{artifacts/quantcards/{allocation,realistic_costs,qualification,metrics_audit}/} & Kết quả công bố & nhỏ \\
+Mẫu hình, dataset CNN & \code{artifacts/pattcards/{detector,dataset}/} & Mẫu hình, giao dịch, tensor \code{branch_a_universe20.npz}, manifest & nhỏ \\
+Mô hình CNN & \code{artifacts/pattcards/cnn/{checkpoints,logs}/} & 6 checkpoint, log huấn luyện và holdout & nhỏ \\
+Trạng thái paper trading & \code{artifacts/paper_trading/} (không theo dõi bởi git) & Dữ liệu live, state, book, ledger, báo cáo, dashboard & — \\ \bottomrule
+\end{tabularx}
+\end{table}
+\code{research_data/} (≈ 68 GB) nằm ngoài git. Thư mục \code{artifacts/quantcards/} và \code{artifacts/pattcards/} là kết quả nghiên cứu đã công bố: không sinh lại hay sửa tại chỗ; lần chạy mới ghi vào thư mục khác (C3).
+
+\subsection{Phân chia thời gian}
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{figures/fig_timeline.pdf}
+\caption{Phân chia thời gian dùng chung cho hai nhánh và paper trading.}\label{fig:timeline}
+\end{figure}
+Năm 2021 chỉ dùng để khởi động phép tính cuộn và quy tắc tuổi niêm yết. Nhánh data mining tìm kiếm và chọn tín hiệu trong giai đoạn IS (01/01/2022–31/03/2026, 37.201 nến giờ) và đánh giá một lần trên giai đoạn test (01/04/2026–29/09/2026, 4.345 nến giờ). Nhánh H\&S chia IS thành train (2022–2024) và validation (01/2025–03/2026) và giữ cùng sáu tháng làm holdout cách ly (\code{pattcards/dataset/splits.py}).
+
+\subsection{Hợp đồng dữ liệu}
+\begin{itemize}
+  \item Ma trận có thời gian theo hàng, mã theo cột; chỉ mục UTC duy nhất và tăng dần; cột mã duy nhất; kiểu float64. Kiểm tra bằng \code{shared.data.validation.validate_matrix} chỉ tại điểm nhập dữ liệu.
+  \item NaN nghĩa là chưa biết hoặc ngoài universe; không bao giờ lấp bằng 0 hay giá trị trước đó. Trong ma trận đã mask phần lớn ô là NaN theo thiết kế.
+  \item Có hai chuỗi lợi suất không bao giờ dùng lẫn: \code{shared.data.returns.bar_returns_from_close} (lợi suất trong nến, dùng cho PnL) và \code{shared.data.matrix.forward_returns} (lợi suất kỳ sau, chỉ dùng đo IC, không bao giờ là đặc trưng).
+  \item Dataset mẫu hình loại các giao dịch vắt qua ranh giới train/validation/holdout \term{embargo}, nên không mẫu nào xuất hiện ở hai phần.
+\end{itemize}
+
+% ---------------------------------------------------------------- 5.4
+\section{Khung nhìn luồng xử lý – Nhánh Data mining (theo VP4)}\label{sec:v-mining}
+Pipeline: \code{operators} $\to$ \code{autoalpha} $\to$ \code{qualification} $\to$ \code{allocation} $\to$ \code{backtest}, tất cả trên ma trận rộng từ \code{MatrixStore} và mọi chỉ số từ \code{shared.evaluation.metrics}.
+
+\subsection{Thư viện toán tử}
+\code{quantcards/operators/} đăng ký 52 toán tử. Mỗi toán tử tác động theo đúng một trục và không trộn trục — điều giữ cho công thức không nhìn trước (C1).
+\begin{table}[H]
+\caption{Nhóm toán tử.}
+\begin{tabularx}{\textwidth}{P{2.6cm}P{1.4cm}P{4.0cm}L}
+\toprule\hdr \thead{Nhóm (tệp)} & \thead{Số lượng} & \thead{Tác động lên} & \thead{Ví dụ} \\ \midrule
+Toán học (\code{math.py}) & 15 & từng ô độc lập & neg, abs, log, sqrt, add, div \\
+Cắt ngang (\code{cross_sectional.py}) & 8 & mọi mã tại một thời điểm & rank, zscore, demean, winsorize \\
+Chuỗi thời gian (\code{time_series.py}) & 16 & một mã theo thời gian & ts\_mean, ts\_rank, ts\_delta, ts\_decay\_linear \\
+Thống kê (\code{statistical.py}) & 6 & cặp chuỗi cuộn & ts\_corr, ts\_cov, ts\_beta \\
+Logic (\code{logical.py}) & 7 & ba giá trị (1 / 0 / NaN) & greater, less, where \\ \bottomrule
+\end{tabularx}
+\end{table}
+Quy tắc do thư viện và test bảo đảm: cửa sổ cuộn kết thúc tại nến hiện tại (\code{tests/quantcards/operators/test_no_lookahead.py} thay mọi hàng tương lai bằng giá trị cực đoan và kiểm tra đầu ra quá khứ không đổi); mọi phép chia qua \code{safe_div} (mẫu số nhỏ hơn $10^{-12}$ cho NaN), vô cực trả về NaN; so sánh trả 1, 0 hoặc NaN để “ngoài universe” không thành “sai”; toán tử nặng dùng nhân NumPy thuần sau lớp bọc pandas (C8).
+
+\subsection{Công thức là cây có kiểu}
+Mỗi alpha là một cây biểu thức có kiểu (\code{quantcards/autoalpha/ast_nodes.py}). Lá là một đặc trưng kèm cách gộp giờ (ví dụ \code{close:last}); nút trong là toán tử với cửa sổ chọn từ $\{2,3,5,8,12,24,48,72,120,240\}$ giờ. Mỗi cây có dạng văn bản chính tắc — \emph{chính là danh tính của alpha} — dùng để khử trùng lặp, làm khóa cache và tuần tự hóa JSON, nhờ đó alpha có thể chạy lại trên dữ liệu mới (đúng điều paper trading làm). Executor (\code{executor.py}) cache biểu thức con chung nên hàng nghìn ứng viên chia sẻ một cây con chỉ tính một lần.
+
+\subsection{Tìm kiếm tiến hóa AutoAlpha}
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{figures/fig_mining_funnel.pdf}
+\caption{Vòng lặp tìm kiếm AutoAlpha (trái) và phễu chọn lọc trên 64 lần chạy (phải).}\label{fig:mining}
+\end{figure}
+\begin{table}[H]
+\caption{Cơ chế tìm kiếm (\capcode{quantcards/autoalpha/engine.py}, \capcode{pca_qd.py}).}
+\small
+\begin{tabularx}{\textwidth}{P{3.4cm}LL}
+\toprule\hdr \thead{Cơ chế} & \thead{Vấn đề giải quyết} & \thead{Thiết lập} \\ \midrule
+Vòng lặp độ sâu phân tầng & Công thức sâu tốt thường chứa gốc nông tốt; cây sâu ngẫu nhiên hiếm khi hiệu quả & Liệt kê đầy đủ độ sâu 1; độ sâu kế tiếp gieo từ độ sâu trước \\
+Warm start & Quần thể ngẫu nhiên ban đầu phần lớn vô dụng & Rút 160 ứng viên, giữ 40 tốt nhất \\
+Lai ghép cùng độ sâu, chỉ thay cha & Một công thức thống trị chiếm cả quần thể & Con chỉ thay chính cha của nó và chỉ khi tốt hơn \\
+Cổng đa dạng PCA-QD & Các lần chạy tìm lại cùng một tín hiệu & Loại ứng viên có thành phần chính thứ nhất tương quan $\ge 0{,}90$ với alpha đã ghi \\
+Fitness & Cần điểm rẻ, bền cho hàng triệu ứng viên & $|\text{mean rank IC}|$ với lợi suất giờ kế tiếp $\ge 0{,}005$, ít nhất 500 quan sát; IC âm được đảo dấu, không bị loại \\ \bottomrule
+\end{tabularx}
+\end{table}
+AutoAlpha là hồi quy ký hiệu tiến hóa: mô hình là công thức thay vì tập trọng số. Huấn luyện là tìm kiếm trên IS; mục tiêu là rank IC; độ phức tạp được kiểm soát bởi giới hạn độ sâu và cổng đa dạng. Quy mô đã chạy: 64 lần (16 seed × 4 universe, \code{scripts/quantcards/run_multi_universe_search.py}) đề xuất 79.518 công thức, chấp nhận 1.992.
+
+\subsection{Sàng lọc tín hiệu và Alpha Pool}
+Kiểm tra được sắp từ rẻ tới đắt: kiểm IC tốn vài phép vector, backtest tốn hơn nhiều.
+
+\paragraph{Gộp pool} (\code{quantcards/qualification/pool_aggregator.py}, \code{scripts/quantcards/pool_aggregate.py}): khử trùng lặp chính xác theo biểu thức chính tắc (1.992 → 1.757); xét theo Sharpe IS giảm dần; một alpha vào pool chỉ khi $|\text{corr}| \le 0{,}70$ với mọi thành viên. Kết quả: bốn pool 87, 121, 134, 137 thành viên (Universe20 → Universe100), tổng 479.
+
+\paragraph{Phễu đủ điều kiện} (\code{quantcards/qualification/filters.py}, \code{scripts/quantcards/evaluate_alpha_pool.py}) áp quy tắc chặt hơn trên backtest từng alpha không chi phí của IS:
+\begin{table}[H]
+\caption{Quy tắc đủ điều kiện (IS, 0 bps).}
+\begin{tabularx}{\textwidth}{P{4.0cm}L}
+\toprule\hdr \thead{Bước} & \thead{Quy tắc} \\ \midrule
+Sàng IC & $|\text{mean IC}| \ge 0{,}01$ với ít nhất 500 quan sát hợp lệ \\
+Sharpe & $|\text{Sharpe}| \ge 1{,}0$ \\
+Fitness đủ điều kiện & $\text{Sharpe} \times \sqrt{|\text{tổng lợi suất}| / \text{turnover}} \ge 0{,}30$ \\
+Turnover & turnover giờ trung bình $\le 2{,}0$ \\
+Drawdown & MaxDD $\le 0{,}50$ vốn ban đầu \\
+Đa dạng & $|\text{corr}| \le 0{,}70$ với các alpha đã đủ điều kiện \\
+Kích thước & dừng ở 15 alpha mỗi universe \\ \bottomrule
+\end{tabularx}
+\end{table}
+Phễu cho 15 alpha mỗi universe, tổng 60. Lý do loại của từng ứng viên được ghi lại nên có thể chỉnh phễu mà không chạy lại tìm kiếm. Tìm kiếm và sàng lọc tách rời có chủ đích: cả Alpha Pool và Qualified Alphas đi qua cùng mã phân bổ, backtest, chi phí, nên phép so sánh là tương đương.
+
+\subsection{Phân bổ vốn và kiểm soát rủi ro}
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{figures/fig_allocation_backtest.pdf}
+\caption{Từ tín hiệu alpha tới lợi suất danh mục đo được.}\label{fig:alloc}
+\end{figure}
+\paragraph{Ánh xạ vị thế} (\code{quantcards/backtest/engine.py::to_positions}): điểm của mỗi alpha được demean theo mã của universe và chia cho tổng trị tuyệt đối — sổ dollar-neutral với gross bằng 1, nên mọi alpha và mọi danh mục có cùng thang.
+
+\paragraph{Equal Weight} (\code{quantcards/allocation/equal_weight.py::build_ensemble_weights}): lấy trung bình các panel trọng số và chuẩn hóa lại; vị thế ngược chiều trên cùng mã bù trừ trước khi giao dịch.
+
+\paragraph{MVO walk-forward} (\code{quantcards/allocation/mvo.py}) chọn trọng số cho từng \emph{alpha} tại mỗi lần tái cân bằng hằng tuần:
+\[
+\max_{a}\; \frac{a^\top\hat\mu}{\sqrt{a^\top\hat\Sigma a}} \quad\text{với}\quad \textstyle\sum_i a_i = 1,\; 0 \le a_i \le 0{,}25 .
+\]
+\begin{table}[H]
+\caption{Tham số MVO (\capcode{MVOConfig}).}
+\small
+\begin{tabularx}{\textwidth}{P{3.0cm}P{4.4cm}L}
+\toprule\hdr \thead{Tham số} & \thead{Giá trị} & \thead{Lý do} \\ \midrule
+Cửa sổ ước lượng & 720 giờ gần nhất (30 ngày) & Chỉ dùng lợi suất đã thực hiện trước thời điểm tái cân bằng \\
+Tái cân bằng & 168 giờ (hằng tuần) & Trọng số alpha giữ nguyên giữa hai lần \\
+Hiệp phương sai & Ledoit–Wolf co về ma trận đơn vị có tỷ lệ; sàn trị riêng $10^{-8}$ & Hiệp phương sai mẫu của 87–137 alpha từ 720 giờ không ổn định \\
+Cận trọng số & chỉ mua, tối đa 0,25 mỗi alpha & Tránh tập trung vào một alpha \\
+Bộ giải & SLSQP, tối đa 500 vòng & Bộ tối ưu có ràng buộc chuẩn của SciPy \\
+Dự phòng & Equal Weight & Khi bộ giải lỗi, đầu vào không hữu hạn hoặc mọi lợi suất kỳ vọng $\le 0$ \\ \bottomrule
+\end{tabularx}
+\end{table}
+Module ghi chẩn đoán tại mỗi lần tái cân bằng: số alpha hiệu dụng $N_\text{eff} = 1/\sum a_i^2$, trọng số lớn nhất, cường độ co, số điều kiện và trạng thái bộ giải.
+
+\begin{table}[H]
+\caption{Nơi kiểm soát rủi ro.}
+\begin{tabularx}{\textwidth}{LP{6.0cm}}
+\toprule\hdr \thead{Kiểm soát} & \thead{Vị trí} \\ \midrule
+Rủi ro thị trường: sổ dollar-neutral, gross bằng 1 & \code{engine.py::to_positions} \\
+Rủi ro ước lượng: co hiệp phương sai, sàn trị riêng & \code{allocation/mvo.py} \\
+Tập trung: trần 25\% mỗi alpha, giám sát $N_\text{eff}$ & \code{allocation/mvo.py} \\
+Lỗi mô hình: dự phòng Equal Weight tất định & \code{allocation/mvo.py} \\
+Trùng lặp tín hiệu: giới hạn tương quan 0,70 & \code{qualification/} \\
+Giới hạn giao dịch thực tế & \code{paper_trading/risk.py} (Mục~\ref{sec:v-paper}) \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Backtest vector hóa và mô hình chi phí}
+\paragraph{Độ trễ thực thi.} Trọng số quyết định với dữ liệu tới hết nến $t$ hưởng lợi suất của nến $t+1$. Dịch một nến được áp dụng \textbf{đúng một lần} trong \code{quantcards/backtest/engine.py::_pnl_from_weights}; yêu cầu độ trễ 0 gây lỗi. Test \code{test_execution_lag_prevents_same_bar_fill} đưa vào tín hiệu bằng chính lợi suất cùng nến và kiểm tra nó không kiếm được tiền (C1). Lợi suất lấy từ giá close liên tục không bị mask, nên mã rời universe vẫn chịu lợi suất thật thay vì 0.
+
+\paragraph{Chi phí phẳng.} Chi phí tính một lần trên danh mục gộp để lệnh ngược chiều của các alpha bù trừ trước: chi phí mỗi giờ $=\text{turnover}\times\text{cost\_bps}/20.000$, với turnover là tổng thay đổi trọng số tuyệt đối và \code{cost_bps} là khứ hồi. Các mức đánh giá: 0, 3, 6 bps.
+
+\paragraph{Chi phí thực tế} (\code{quantcards/backtest/costs.py::realistic_backtest}): phí sàn theo loại lệnh, nửa spread (ước từ dollar volume), tác động thị trường căn bậc hai theo cỡ lệnh, và funding. Ở chế độ phí phẳng, mô hình tái tạo chính xác mô hình phẳng — điều kiểm chứng nó với kết quả công bố (C5).
+
+\subsection{Thư viện chỉ số}
+Mọi chỉ số của nhánh data mining và paper trading đến từ \code{shared/evaluation/metrics.py} (C4).
+\begin{table}[H]
+\caption{Chỉ số cốt lõi.}
+\small
+\begin{tabularx}{\textwidth}{P{3.2cm}LP{3.6cm}}
+\toprule\hdr \thead{Chỉ số} & \thead{Định nghĩa} & \thead{Ghi chú} \\ \midrule
+Sharpe & mean(lợi suất ròng giờ) / std $\times\sqrt{8760}$ & Lãi suất phi rủi ro 0 \\
+Lợi suất ròng & $E_t = 1 + \sum$ lợi suất; ròng $= E_T - 1$ & Cộng dồn, không lãi kép \\
+Max drawdown & mức giảm lớn nhất của equity từ đỉnh & Theo đơn vị vốn ban đầu \\
+Turnover & trung bình giờ $\sum|w_t - w_{t-1}|$ & Quyết định chi phí \\
+IC & tương quan hạng giữa alpha và lợi suất giờ kế tiếp & mean IC và IC/std (IR) \\
+Fitness & $\text{Sharpe}\times\sqrt{|\text{tổng lợi suất}|/\text{turnover}}$ & Thưởng Sharpe đạt với ít giao dịch \\
+Số alpha hiệu dụng & $1/\sum a_i^2$ & Mức tập trung phân bổ \\ \bottomrule
+\end{tabularx}
+\end{table}
+Quy ước cộng dồn giữ lợi suất các danh mục so sánh được nhưng không có biên thanh lý: lợi suất tích lũy dưới $-100\%$ hoặc drawdown trên 1,0 là kết quả kế toán, không phải đường đi tài khoản thật.
+
+% ---------------------------------------------------------------- 5.5
+\section{Khung nhìn luồng xử lý – Nhánh H\&S + CNN Branch A v2 (theo VP4)}\label{sec:v-hs}
+Nhánh kiểm tra liệu một CNN 1-D, huấn luyện trên 64 nến giờ trước điểm phá vỡ của mẫu hình Vai–Đầu–Vai (H\&S), có cải thiện giao dịch H\&S dựa trên quy tắc hay không. Bộ phát hiện đề xuất ứng viên; CNN chấm điểm; chỉ ứng viên có điểm $\ge\tau^*$ được giao dịch.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{figures/fig_hs_cnn_pipeline.pdf}
+\caption{Pipeline H\&S + CNN, từ dữ liệu giờ tới giao dịch mô phỏng.}\label{fig:hs}
+\end{figure}
+
+\begin{table}[H]
+\caption{Các bước, mã nguồn và artefact.}
+\small
+\begin{tabularx}{\textwidth}{P{3.0cm}P{4.6cm}L}
+\toprule\hdr \thead{Bước} & \thead{Mã} & \thead{Điểm vào → đầu ra} \\ \midrule
+1. Nạp OHLCV 1h + membership Universe20 & \code{pattcards/market_data.py::MarketDataLoader} & đọc \code{research_data/cache/matrix} \\
+2. Phát hiện H\&S & \code{pattcards/detector/upstream/head_shoulders.py}, \code{adapter.py::QuantCardHSAdapter} & \code{scripts/pattcards/detect_and_simulate.py} → \code{artifacts/pattcards/detector/universe20_patterns.parquet} \\
+3. Mô phỏng giao dịch & \code{pattcards/simulator/trade_simulator.py} & như trên → \code{universe20_trades.parquet} \\
+4. Dựng dataset CNN & \code{pattcards/dataset/{features,splits,builder}.py} & \code{build_dataset.py} → \code{artifacts/pattcards/dataset/} \\
+5. Huấn luyện CNN & \code{pattcards/cnn/{model,trainer}.py} & \code{train_cnn.py} → \code{artifacts/pattcards/cnn/checkpoints/} \\
+6. Chọn $\tau^*$ chỉ trên validation & \code{pattcards/cnn/inference.py::select_optimal_threshold} & \code{select_threshold.py} → \code{configs/pattcards/locked_filter_config.json} \\
+7. Chấm holdout một lần & \code{pattcards/cnn/inference.py}, \code{pattcards/evaluation/metrics.py} & \code{evaluate_holdout.py} → \code{artifacts/pattcards/cnn/logs/} \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Bộ phát hiện mẫu hình}
+Bộ phát hiện hình học không do nhóm viết: nó đến từ kho mã nguồn mở \code{neurotrader888/TechnicalAnalysisAutomation} (giấy phép MIT) và được giữ \textbf{nguyên vẹn từng byte} trong \code{pattcards/detector/upstream/} (\code{head_shoulders.py}, \code{rolling_window.py}, \code{LICENSE}); \code{adapter.py} nối nó với cache ma trận và universe dùng chung. Bộ phát hiện quét giá close giờ (log) tìm cực trị cục bộ bằng cửa sổ cuộn bậc 6 — một điểm phải cao/thấp nhất trong 6 nến mỗi bên, nên chỉ được xác nhận 6 nến sau và không dùng dữ liệu tương lai (C1). Mẫu hình cần năm cực trị liên tiếp (vai trái, nách trái, đầu, nách phải, vai phải) với đầu vượt cả hai vai, và đường cổ qua hai nách; xác nhận khi giá close cắt đường cổ (\code{early_find=False}). H\&S thường là tín hiệu bán; H\&S ngược là tín hiệu mua.
+
+\begin{table}[H]
+\caption{Thiết lập lệnh cho mỗi điểm phá vỡ.}
+\begin{tabularx}{\textwidth}{P{3.0cm}L}
+\toprule\hdr \thead{Thành phần} & \thead{Quy tắc} \\ \midrule
+Vào lệnh & Giá mở của nến sau nến phá vỡ (trễ một nến, không khớp cùng nến) \\
+Stop-loss & Tại vai phải \\
+Take-profit & Chiều cao đầu chiếu từ đường cổ, tính trong không gian log giá \\
+Timeout & Đóng sau thời gian nắm giữ bằng độ rộng đầu của mẫu hình \\
+Chi phí & 6 bps khứ hồi (3 bps mỗi chiều) \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Bộ lọc chất lượng CNN}
+CNN không tìm mẫu hình. Nó nhìn hình dạng giá và khối lượng quanh mỗi điểm phá vỡ mà bộ phát hiện đã tìm và xuất xác suất giao dịch có lãi sau chi phí. Điểm phá vỡ có điểm dưới ngưỡng khóa không được giao dịch.
+
+\paragraph{Đầu vào.} Với điểm phá vỡ xác nhận tại nến $t$, đầu vào là mảng $7\times64$ của 64 nến giờ kết thúc tại $t$ (\code{pattcards/dataset/features.py}). Giá được biểu diễn tương đối với close của nến phá vỡ để BTC và hợp đồng nhỏ dùng chung thang. Cửa sổ kết thúc tại chính nến phá vỡ; builder khẳng định điều này cho từng mẫu (C1). Nhãn bằng 1 nếu giao dịch có lãi sau 6 bps, ngược lại bằng 0.
+\begin{table}[H]
+\caption{Kênh đầu vào.}
+\begin{tabularx}{\textwidth}{P{3.4cm}LP{2.2cm}}
+\toprule\hdr \thead{Kênh} & \thead{Định nghĩa} & \thead{Cắt tại} \\ \midrule
+open, high, low, close & (giá $-$ close[$t$]) / close[$t$] & $\pm 2$ \\
+body & (close $-$ open) / close[$t$] & $\pm 2$ \\
+range & (high $-$ low) / close[$t$] & $\pm 2$ \\
+volume & z-score của $\log(1+\text{volume})$ trong cửa sổ & $\pm 4$ \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Kiến trúc \capcode{BranchA_CNN} (\capcode{pattcards/cnn/model.py}).}
+\begin{tabularx}{\textwidth}{P{2.6cm}LP{2.6cm}}
+\toprule\hdr \thead{Khối} & \thead{Lớp} & \thead{Đầu ra} \\ \midrule
+Tích chập 1 & Conv1D 7→32, kernel 5; BatchNorm; LeakyReLU; dropout 0,25 & 32 × 64 \\
+Tích chập 2 & Conv1D 32→64, kernel 5; BatchNorm; LeakyReLU; max-pool 2; dropout 0,25 & 64 × 32 \\
+Tích chập 3 & Conv1D 64→128, kernel 3; BatchNorm; LeakyReLU; global average pool & 128 \\
+Đầu ra & Dense 128→32; LeakyReLU; dropout 0,25; Dense 32→1; sigmoid & $p\in[0,1]$ \\
+Tổng & 40.545 tham số huấn luyện được & \\ \bottomrule
+\end{tabularx}
+\end{table}
+Mạng được giữ nhỏ có chủ đích: tập huấn luyện chỉ có 1.119 mẫu, mạng lớn hơn sẽ học thuộc.
+
+\begin{table}[H]
+\caption{Cấu hình huấn luyện (\capcode{configs/pattcards/train_config_lr*.json}) và ngưỡng.}
+\small
+\begin{tabularx}{\textwidth}{P{3.0cm}L}
+\toprule\hdr \thead{Mục} & \thead{Giá trị} \\ \midrule
+Dữ liệu & train 2022–2024: 1.119 điểm phá vỡ; validation 01/2025–03/2026: 464; holdout 04/2026–09/2026: 176 (\code{dataset_manifest.json}) \\
+Bộ tối ưu & AdamW, learning rate $3\times10^{-4}$ (cũng thử $1\times10^{-4}$), weight decay $10^{-4}$, lịch cosine \\
+Hàm mất mát & Binary cross-entropy, trọng số lớp dương 1,2883 \\
+Lịch & batch 64, tối đa 40 epoch, dừng sớm sau 15 epoch không cải thiện \\
+Quy tắc checkpoint & PR-AUC validation tốt nhất, chỉ chấp nhận khi độ lệch chuẩn điểm $\ge 0{,}015$ và giao dịch thắng có điểm cao hơn giao dịch thua (chống mô hình sụp đổ) \\
+Ngưỡng & $\tau^* = 0{,}525939$ — mức giữ 50\% giao dịch validation; khóa trong \code{locked_filter_config.json} ngày 17/10/2026, \emph{trước} khi mở holdout; không bao giờ chọn lại trên holdout \\
+Checkpoint & Mô hình khóa \code{branch_a_v2_lr3e-4_best.pt} (seed 42); \code{lr1e-4} và seed 43–46 giữ để phân tích độ ổn định \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Mô phỏng giao dịch theo sự kiện}
+Giao dịch mẫu hình là các sự kiện rời rạc có entry, stop và target riêng, nên nhánh dùng bộ mô phỏng theo sự kiện (\code{pattcards/simulator/trade_simulator.py::evaluate_ohlc_adverse_trades}) thay vì backtest danh mục vector hóa:
+\begin{enumerate}
+  \item Vào lệnh tại giá mở nến sau điểm phá vỡ.
+  \item Mỗi nến tiếp theo, so high và low với stop và target; nếu cả hai bị chạm trong cùng nến, giả định stop chạm trước (lựa chọn bảo thủ).
+  \item Nếu nến mở vượt qua stop, khớp tại giá mở chứ không tại giá stop \term{gap slippage}.
+  \item Nếu không chạm gì trước timeout, thoát tại giá close của nến timeout.
+  \item Trừ 6 bps khứ hồi.
+\end{enumerate}
+Kết quả giao dịch được chuyển thành danh mục giờ có phân bổ vốn cho các giao dịch chồng lấn (\code{backtest_portfolio_reconciled}) và đo bằng thư viện chỉ số dùng chung, nên nhánh báo cáo Sharpe, drawdown, turnover giống nhánh data mining. Chỉ số cấp giao dịch — tỷ lệ thắng, profit factor, lợi suất ròng trung bình, thời gian nắm giữ, tỷ lệ thoát theo stop/target/timeout — và chỉ số học máy (PR-AUC…) nằm trong \code{pattcards/evaluation/metrics.py}. Đánh giá holdout công bố dùng \code{compute_portfolio_backtest} của module này, có drawdown tính theo \emph{phần trăm equity lãi kép}; sự khác biệt được giữ có chủ đích (Chương~\ref{ch:rationale}).
+
+% ---------------------------------------------------------------- 5.6
+\section{Khung nhìn triển khai và vận hành – Paper trading (theo VP5)}\label{sec:v-paper}
+Paper trading (\code{paper_trading/}, lệnh \code{scripts/paper_trading/paper_trade.py}) chạy các danh mục data mining đã công bố tiến về phía trước trên dữ liệu thời gian thực, từng giờ, từ 01/11/2026. Nó trả lời câu hỏi mà backtest không trả lời được: hệ thống có hành xử như vậy trên dữ liệu chưa từng thấy, với độ trễ dữ liệu và xử lý lệnh thật hay không.
+
+\begin{figure}[H]
+\centering\includegraphics[width=\textwidth]{figures/fig_paper_trading.pdf}
+\caption{Thành phần thời gian chạy của paper trading và luồng của một chu kỳ giờ.}\label{fig:paper}
+\end{figure}
+
+\subsection{Hai loại book}
+\begin{itemize}
+  \item \textbf{Shadow book (32)}: 8 universe (Universe20/50/80/100 và biến thể \code{_testnet} cùng quy tắc nhưng giới hạn trong mã testnet niêm yết) × \{Alpha Pool, Qualified Alphas\} × \{Equal Weight, MVO\}, định giá theo giá mainnet bằng chính mã backtest và chi phí nghiên cứu (\code{paper_trading/shadow.py}); so sánh trực tiếp được với kết quả nghiên cứu.
+  \item \textbf{Executed book (4)}: \code{Universe{20,50,80,100}_testnet|Alpha Pool|Equal Weight} gửi lệnh market thật tới testnet, mỗi book 3.750 USDT gross. Mã testnet không giao dịch được bị bỏ và trọng số còn lại được co giãn để mỗi phía giữ một nửa gross.
+\end{itemize}
+MVO dùng thiết lập công bố (720 h, 168 h, trần 0,25). \code{live_start} = 01/11/2026 neo lịch MVO hằng tuần và không được đổi khi book đã tồn tại.
+
+\subsection{Chu kỳ hằng giờ}
+\begin{enumerate}
+  \item Phút 01 mỗi giờ (UTC), tải nến 5 phút mới nhất đã đóng từ API mainnet công khai, trong ngân sách trọng số 1.200/phút (\code{market_data.py}).
+  \item Mở rộng membership universe quá giai đoạn nghiên cứu bằng cách chạy lại đúng hàm universe nghiên cứu trên volume nghiên cứu và live (\code{universe.py}).
+  \item Dựng ma trận giờ cắt tại giờ đóng gần nhất (theo giờ sàn, không theo đồng hồ máy) và tính trọng số mục tiêu bằng chính hàm của \code{quantcards.allocation} (\code{signals.py}). Trọng số lưu dạng chỉ-thêm \term{append-only}.
+  \item Định giá mọi shadow book.
+  \item Gộp mục tiêu của các executed book thành một tập lệnh cho tài khoản testnet duy nhất, chạy kiểm tra rủi ro trước lệnh và gửi (\code{execution.py}, \code{risk.py}, \code{broker.py}).
+  \item Chia khớp lệnh và phí cho các book trong ledger, đối soát với vị thế trên sàn, ghi báo cáo và dựng lại dashboard (\code{ledger.py}, \code{state.py}, \code{dashboard.py}).
+\end{enumerate}
+
+\subsection{Một tài khoản, nhiều book}
+Các executed book dùng chung một tài khoản testnet. \code{paper_trading/ledger.py} giữ vị thế ảo, tiền mặt, phí và funding cho từng book. Nhu cầu ngược chiều giữa các book được khớp nội bộ tại giá mark không phí; khớp và phí thật được chia theo tỷ lệ cho các book cần chúng; phần dư thuộc tài khoản \emph{house} có mục tiêu bằng 0. Mỗi chu kỳ, tổng các book cộng house được đối soát với vị thế thật trên sàn.
+
+\subsection{An toàn và độ bền}
+\begin{table}[H]
+\caption{Quy tắc an toàn của tầng paper trading (\capcode{paper_trading/config.py::PaperConfig}).}
+\small
+\begin{tabularx}{\textwidth}{P{3.3cm}L}
+\toprule\hdr \thead{Quy tắc} & \thead{Hiệu lực} \\ \midrule
+Broker chỉ testnet & \code{broker.py} chỉ chấp nhận host testnet và ném \code{NotTestnetError} với host khác; không có thiết lập nào trỏ tới sàn thật (C6) \\
+Giới hạn trước lệnh & Từ chối mục tiêu có gross $>1{,}05$ hoặc vốn $>4\times$ số dư ký quỹ; cắt lệnh trên 2.500 USDT; dừng nếu số dư giảm 25\% từ đỉnh \\
+Đủ dữ liệu & Cần nến mới nhất cho ít nhất 90\% số mã; universe còn thành viên đang tải bị bỏ qua chu kỳ này và bù ở chu kỳ sau \\
+Công tắc dừng & Tệp \code{<runtime>/state/KILL} chặn mọi lệnh \\
+Giới hạn tốc độ & Mọi yêu cầu dữ liệu dùng chung một ngân sách trọng số; lệnh cấm của sàn được ghi lại và mọi tiến trình ngừng yêu cầu tới khi hết hạn \\
+Kiểm tra parity & \code{paper_trade.py parity} phải tái tạo chính xác trọng số test-period đã lưu (16/16 book, \code{max_abs_diff = 0.0}) (C9) \\
+Cách ly & Mã live chỉ ghi vào \code{artifacts/paper_trading/} (hoặc \code{PAPER_TRADING_DIR}); khóa API không bao giờ ghi log; ghi tệp nguyên tử và khóa tiến trình (\code{state.py}) \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Triển khai}
+Phiên bản live chạy trên máy chủ Linux của nhóm dưới dạng systemd user unit (\code{paper_trading/deploy/systemd/}): một timer khởi động chu kỳ giờ (\code{run-once --live}), sau đó là bộ dựng báo cáo và dashboard; một service thứ hai phục vụ dashboard tĩnh chỉ trong mạng riêng. Các lệnh: \code{bootstrap}, \code{parity}, \code{run-once}, \code{loop}, \code{report}, \code{dashboard}, \code{flatten}; không có \code{--live} thì lệnh chỉ được lập kế hoạch và ghi log. Chỉ một máy được chạy \code{--live} với tài khoản testnet tại một thời điểm.
+
+% ================================================================ 6
+\chapter{Tương ứng}\label{ch:corr}
+
+\section{Thành phần – mã nguồn – artefact}
+\begin{table}[H]
+\caption{Tương ứng giữa thành phần trong phạm vi, mã và artefact.}
+\small
+\begin{tabularx}{\textwidth}{P{2.6cm}P{4.4cm}L}
+\toprule\hdr \thead{Thành phần} & \thead{Mã và điểm vào} & \thead{Artefact} \\ \midrule
+(1) Nền tảng dữ liệu & \code{shared/}; \code{scripts/data/*} & \code{research_data/} \\
+(2) Data mining & \code{quantcards/}; \code{scripts/quantcards/*} & \code{artifacts/quantcards/} \\
+(3) Paper trading & \code{paper_trading/}; \code{scripts/paper_trading/paper_trade.py} & \code{artifacts/paper_trading/} \\
+(4) H\&S + CNN v2 & \code{pattcards/}; \code{scripts/pattcards/*} & \code{artifacts/pattcards/}, \code{configs/pattcards/} \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Mối quan tâm – khung nhìn – cơ chế bảo đảm}
+\begin{table}[H]
+\caption{Mỗi mối quan tâm được trả lời ở đâu và được kiểm chứng thế nào.}
+\small
+\begin{tabularx}{\textwidth}{P{1.0cm}P{1.9cm}LP{4.6cm}}
+\toprule\hdr \thead{Mã} & \thead{Khung nhìn} & \thead{Cơ chế kiến trúc} & \thead{Kiểm chứng (test)} \\ \midrule
+C1 & \ref{sec:v-data}, \ref{sec:v-mining}, \ref{sec:v-hs} & Cửa sổ căn phải; resample nhãn trái; một độ trễ trong \code{_pnl_from_weights}; cửa sổ CNN kết thúc tại nến phá vỡ & \code{operators/test_no_lookahead.py}; \code{test_backtest.py}; \code{pattcards/test_leakage_and_causality.py} \\
+C2 & \ref{sec:v-data} & Universe gồm mã đã hủy niêm yết; NaN = chưa biết & \code{test_high05_historical_survivorship.py}; \code{test_raw_price_universe_separation.py} \\
+C3 & \ref{sec:v-data}, \ref{sec:v-hs} & Biểu thức chính tắc tuần tự hóa; checksum SHA-256 của pool; $\tau^*$ khóa; trọng số append-only & \code{test_audit_verification.py}; \code{pattcards/test_split_utils.py}; lệnh \code{parity} \\
+C4 & \ref{sec:v-mining} & Một thư viện \code{shared/evaluation/metrics.py} & \code{test_metrics_standard.py}; \code{pattcards/test_evaluation_utils.py} \\
+C5 & \ref{sec:v-mining} & Chi phí ở cấp danh mục; mô hình chi phí thực tế & \code{test_costs.py}; \code{test_four_portfolio_cost_eval.py} \\
+C6 & \ref{sec:v-paper} & Broker chỉ testnet; \code{risk.py}; tệp KILL & \code{paper_trading/test_risk_state_broker.py} \\
+C7 & \ref{sec:v-module} & Quy tắc phụ thuộc gói; artefact là giao diện giữa tầng & \code{tests/test_project_layout.py} \\
+C8 & \ref{sec:v-data}, \ref{sec:v-mining} & Cache ma trận; cache biểu thức con; nhân NumPy & \code{test_high01_numerical_stability.py}; \code{scripts/quantcards/bench_operators.py} \\
+C9 & \ref{sec:v-paper} & \code{signals.py} gọi lại hàm nghiên cứu & \code{paper_trading/test_testnet_books.py}; lệnh \code{parity} \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+Bộ kiểm thử có 1.001 test (thu thập ngày 04/12/2026): 912 trong \code{tests/quantcards/} (697 trong số đó cho thư viện toán tử), 56 trong \code{tests/paper_trading/}, 22 trong \code{tests/pattcards/} và 11 test bố cục dự án. Mọi cảnh báo NumPy về chia cho 0 hay giá trị không hợp lệ làm test thất bại.
+
+\section{Thành phần – sản phẩm cam kết}
+\begin{table}[H]
+\caption{Thành phần trong phạm vi hiện thực các sản phẩm cam kết nào.}
+\small
+\begin{tabularx}{\textwidth}{P{4.2cm}L}
+\toprule\hdr \thead{Thành phần} & \thead{Sản phẩm (Mục 15 thuyết minh)} \\ \midrule
+(1) Nền tảng dữ liệu & D10 pipeline thu thập, làm sạch, chuẩn hóa dữ liệu; D11 bộ dữ liệu nghiên cứu; D4 pipeline đặc trưng; D8 module đánh giá hiệu suất \\
+(2) Data mining & D5 (a) mô hình AutoAlpha; D6 đánh giá chất lượng tín hiệu tích hợp backtest; D2 phân bổ vốn, quản trị rủi ro; D7 (a) backtest \\
+(3) Paper trading & Hỗ trợ D2 và D7 (kiểm định tiến về phía trước) \\
+(4) H\&S + CNN v2 & D9 module H\&S + CNN; D5 (b) mô hình CNN; D7 (b) mô phỏng giao dịch \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+% ================================================================ 7
+\chapter{Lý do kiến trúc}\label{ch:rationale}
+{\small
+\begin{xltabular}{\textwidth}{P{0.9cm}P{4.2cm}LP{1.4cm}}
+\caption{Quyết định kiến trúc và lý do.}\\
+\toprule\hdr \thead{Mã} & \thead{Quyết định} & \thead{Lý do và đánh đổi} & \thead{Mối quan tâm} \\ \midrule
+\endfirsthead
+\toprule\hdr \thead{Mã} & \thead{Quyết định} & \thead{Lý do và đánh đổi} & \thead{Mối quan tâm} \\ \midrule
+\endhead
+AD1 & Độ trễ thực thi áp dụng đúng một nơi (\code{_pnl_from_weights}) & Quy tắc bị lặp lại sẽ lệch nhau; một quy tắc duy nhất không thể lệch. Không thêm shift ở nơi khác. & C1 \\
+AD2 & Một thư viện chỉ số duy nhất cho (2) và (3) & Cùng tên chỉ số có cùng ý nghĩa ở mọi báo cáo; công thức đã được kiểm toán. & C4 \\
+AD3 & NaN nghĩa là chưa biết; không lấp 0 hay forward-fill & Lấp giả biến “ngoài universe” thành tín hiệu hoặc lợi suất 0 giả. Đánh đổi: phần lớn ô ma trận là NaN. & C1, C2 \\
+AD4 & Toán tử chỉ theo một trục, cửa sổ căn phải & Loại bỏ thiên lệch nhìn trước theo cấu trúc, không chỉ theo kiểm tra. & C1 \\
+AD5 & Cache ma trận giờ dạng rộng & Đọc nhanh hơn khoảng 280 lần so với pivot lại; đổi lại 18 GB đĩa. & C8 \\
+AD6 & Biểu thức chính tắc là danh tính alpha; pool có checksum & Khử trùng lặp, cache, chạy lại trên dữ liệu live; phát hiện artefact bị sửa. & C3, C9 \\
+AD7 & Tách tìm kiếm và sàng lọc & Cho phép so sánh tương đương Alpha Pool với Qualified Alphas và chỉnh phễu không cần tìm lại. & C3 \\
+AD8 & IC âm được đảo dấu, không loại & Tín hiệu dự báo ngược vẫn chứa thông tin. & — \\
+AD9 & Chi phí tính trên danh mục gộp & Lệnh ngược chiều giữa alpha bù trừ trước, phản ánh giao dịch thật. & C5 \\
+AD10 & Bộ phát hiện upstream giữ nguyên byte, chỉ viết adapter & Tôn trọng giấy phép MIT, tách rõ phần kế thừa và phần của nhóm. & C3, C7 \\
+AD11 & $\tau^*$ chọn trên validation và khóa trước khi mở holdout & Ngăn chọn ngưỡng theo kết quả ngoài mẫu. & C1, C3 \\
+AD12 & CNN nhỏ (40.545 tham số) & Tập huấn luyện 1.119 mẫu; mạng lớn sẽ học thuộc. & — \\
+AD13 & \code{pattcards} giữ loader ma trận và chỉ số holdout riêng & Thay bằng \code{MatrixStore}/thư viện chung sẽ đổi đường tính của số liệu đã công bố. Đánh đổi: drawdown holdout là \% equity lãi kép. & C3 \\
+AD14 & Broker chỉ testnet, không có đường mainnet & Loại bỏ rủi ro đặt lệnh tiền thật do cấu hình sai. & C6 \\
+AD15 & Paper trading gọi lại hàm nghiên cứu, trọng số append-only, \code{live_start} cố định & Bảo đảm parity và không viết lại lịch sử mục tiêu. & C9, C3 \\
+AD16 & Thư viện không import scripts; mọi đường dẫn qua \code{shared/paths.py} & Chạy được trên máy bất kỳ; ghi đè bằng biến môi trường cho lần chạy tái lập. & C7, C3 \\ \bottomrule
+\end{xltabular}}
+
+% ================================================================ 8
+\chapter{Vấn đề đã biết}\label{ch:issues}
+{\small
+\begin{xltabular}{\textwidth}{P{1.1cm}LLL}
+\caption{Hạn chế của hệ thống đã xây dựng (trong phạm vi).}\\
+\toprule\hdr \thead{Thành phần} & \thead{Hạn chế} & \thead{Hệ quả} & \thead{Hướng xử lý} \\ \midrule
+\endfirsthead
+\toprule\hdr \thead{Thành phần} & \thead{Hạn chế} & \thead{Hệ quả} & \thead{Hướng xử lý} \\ \midrule
+\endhead
+(2) & Turnover giờ của danh mục cao (khoảng 75\% gross mỗi giờ) & Dưới chi phí taker thực tế, không cấu hình nào trong 16 cấu hình công bố có lãi & Tín hiệu chậm hơn, thực thi maker, phân bổ có xét turnover \\
+(2) & Một giai đoạn test sáu tháng; chưa có deflated Sharpe & Kết quả có thể một phần do kiểm định bội & Walk-forward trên nhiều giai đoạn \\
+(4) & Cải thiện của bộ lọc CNN so với bộ phát hiện không lọc không có ý nghĩa thống kê; bộ lọc đơn giản cho kết quả tương đương; huấn luyện lại với seed khác không ổn định & Báo cáo như kết quả âm; về kiến trúc, thành phần đầy đủ để cắm mô hình hoặc dữ liệu tốt hơn & Thêm dữ liệu, mô hình khác qua cùng giao diện \code{pattcards/cnn/} \\
+(4) & Chỉ số holdout dùng drawdown \% equity lãi kép, khác thư viện chung & Phải ghi rõ đơn vị khi so sánh với (2) & Giữ nguyên để bảo toàn số liệu công bố (AD13) \\
+(3) & Chỉ nhánh data mining chạy paper trading & Chưa có kiểm định tiến cho bộ lọc CNN & Thêm book mẫu hình vào tầng live \\
+(3) & Sổ lệnh testnet mỏng & Khớp lệnh testnet không phản ánh chi phí thật & Đánh giá chi phí từ shadow book và spread mainnet ghi lại \\
+(1) & Dữ liệu chỉ gồm nến và funding & Không có đặc trưng sổ lệnh hay on-chain & Mở rộng pipeline dữ liệu \\
+(1) & Bộ dữ liệu ≈ 68 GB nằm ngoài git & Tái lập đầy đủ cần bản sao dữ liệu hoặc tải lại (nhiều giờ, cần mạng) & Phân phối bản lưu trữ \code{research_data/} \\ \bottomrule
+\end{xltabular}}
+
+% ================================================================ PHỤ LỤC
+\appendix
+
+\chapter{Thuật ngữ}
+\begin{table}[H]
+\caption{Thuật ngữ.}
+\small
+\begin{tabularx}{\textwidth}{P{3.2cm}L}
+\toprule\hdr \thead{Thuật ngữ} & \thead{Ý nghĩa} \\ \midrule
+ADV30 & Dollar volume ngày trung bình trong 30 ngày trước \\
+Alpha Pool & Mọi alpha được giữ lại, tương quan thấp với nhau, của một universe \\
+AST & Cây cú pháp trừu tượng — dạng cây của một công thức \\
+CNN & Mạng nơ-ron tích chập \\
+Dollar-neutral & Vị thế mua và bán có quy mô bằng nhau \\
+Gross exposure & Tổng trị tuyệt đối quy mô mọi vị thế \\
+H\&S & Mẫu hình Vai–Đầu–Vai \term{Head \& Shoulders} \\
+IC & Hệ số thông tin: tương quan hạng giữa tín hiệu và lợi suất kế tiếp \\
+Ledoit–Wolf & Phương pháp ổn định ước lượng hiệp phương sai bằng cách co về một đích đơn giản \\
+MVO & Tối ưu trung bình–phương sai \\
+PCA-QD & Cổng chất lượng–đa dạng dựa trên thành phần chính, loại alpha gần trùng \\
+PR-AUC & Diện tích dưới đường precision–recall \\
+Qualified Alphas & 15 alpha mỗi universe vượt qua phễu đủ điều kiện \\
+Shadow book & Danh mục giấy định giá theo giá live mà không gửi lệnh \\
+Testnet & Sàn thử nghiệm của Binance với tiền giả lập \\
+Turnover & Tổng thay đổi trọng số tuyệt đối giữa hai nến liên tiếp \\
+Viewpoint / View & Góc nhìn (quy ước để xây khung nhìn) / khung nhìn (mô tả hệ thống theo một góc nhìn) — ISO/IEC/IEEE 42010 \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\chapter{Bản đồ thư mục}
+\begin{table}[H]
+\caption{Thư mục chính của kho hợp nhất (chỉ các thành phần trong phạm vi).}
+\small
+\begin{tabularx}{\textwidth}{P{6.0cm}L}
+\toprule\hdr \thead{Thư mục} & \thead{Nội dung} \\ \midrule
+\code{shared/data/crypto_universe/} & Client Binance, downloader, universe, export, pipeline \\
+\code{shared/features/} & Sinh đặc trưng 5 phút \\
+\code{shared/data/} & \code{MatrixStore}, validation, returns \\
+\code{shared/evaluation/} & Thư viện chỉ số \\
+\code{quantcards/operators/} & 52 toán tử, registry, tiện ích \\
+\code{quantcards/autoalpha/} & Cây biểu thức, executor, không gian tìm kiếm, PCA-QD, động cơ tìm kiếm \\
+\code{quantcards/qualification/} & Bộ lọc, gộp pool, I/O pool \\
+\code{quantcards/allocation/} & Equal Weight, MVO walk-forward \\
+\code{quantcards/backtest/} & Động cơ backtest, mô hình chi phí \\
+\code{pattcards/detector/} & Bộ phát hiện upstream (MIT) và adapter \\
+\code{pattcards/{simulator,dataset,cnn,evaluation}/} & Mô phỏng, dataset, CNN, đánh giá \\
+\code{paper_trading/}, \code{paper_trading/deploy/} & Tầng live và đơn vị triển khai systemd \\
+\code{scripts/{data,quantcards,pattcards,paper_trading}/} & Điểm vào dòng lệnh \\
+\code{configs/pattcards/}, \code{configs/paper_trading/} & Cấu hình huấn luyện, ngưỡng khóa, cấu hình mẫu paper trading \\
+\code{artifacts/{quantcards,pattcards,paper_trading}/} & Artefact công bố và trạng thái thời gian chạy \\
+\code{research_data/} & Dữ liệu thô, feature store, cache ma trận (ngoài git) \\
+\code{tests/{quantcards,pattcards,paper_trading}/} & Bộ kiểm thử \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

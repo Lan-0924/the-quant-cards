@@ -1,0 +1,25 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+86ac8d5182676739,"zscore(mul(signed_rank(buy_sell_ratio:min), signed_rank(average_trade_size:min)))",-1.0,3,0.02043,-0.02043,-0.134,-25.92,37194,"['average_trade_size', 'buy_sell_ratio']"
+7d1631cf9fc72cb7,"ts_decay_linear(zscore(buy_quote_ratio:min), window=3)",-1.0,2,0.02026,-0.02026,-0.152,-29.23,37182,['buy_quote_ratio']
+211e80e1adb70f50,"rank(ts_mean(rank(buy_quote_ratio:min), window=5))",-1.0,3,0.01987,-0.01987,-0.143,-27.65,37196,['buy_quote_ratio']
+4adbafb6d7420934,"ts_mean(scale_l2(buy_quote_ratio:min), window=8)",-1.0,2,0.01977,-0.01977,-0.138,-26.67,37152,['buy_quote_ratio']
+cc83ec1ce68b64f6,"ts_decay_linear(sqrt(scale_l2(buy_quote_ratio:min)), window=2)",-1.0,3,0.01966,-0.01966,-0.15,-29.0,37188,['buy_quote_ratio']
+a5f445b30c136c5b,"sub(add(scale_maxabs(low:min), signed_rank(buy_sell_ratio:min)), winsorize(zscore(buy_quote_ratio:min)))",1.0,3,0.01903,0.01903,0.15,29.01,37194,"['buy_quote_ratio', 'buy_sell_ratio', 'low']"
+1021bf721a23f993,"add(signed_sqrt(zscore(buy_quote_ratio:min)), sub(rank(buy_quote_ratio:min), log(buy_sell_ratio:std)))",-1.0,3,0.0186,-0.0186,-0.144,-27.71,37194,"['buy_quote_ratio', 'buy_sell_ratio']"
+9f7e274dc608173a,"mul(zscore(buy_quote_ratio:min), signed_rank(average_trade_size:min))",-1.0,2,0.01848,-0.01848,-0.148,-28.58,37194,"['average_trade_size', 'buy_quote_ratio']"
+8a77a0c79800a386,rank(buy_quote_ratio:min),-1.0,1,0.01814,-0.01814,-0.145,-27.92,37194,['buy_quote_ratio']
+280f37d58eb1071d,demean(buy_quote_ratio:min),-1.0,1,0.01814,-0.01814,-0.145,-27.92,37194,['buy_quote_ratio']
+ddc6a6b7231d2dfb,demean(buy_sell_ratio:min),-1.0,1,0.01813,-0.01813,-0.145,-27.91,37194,['buy_sell_ratio']
+5627584e11cbf51b,"ts_max(sub(rank(buy_quote_ratio:min), log(buy_sell_ratio:std)), window=5)",-1.0,3,0.01799,-0.01799,-0.134,-25.87,37196,"['buy_quote_ratio', 'buy_sell_ratio']"
+a706ec8fb4fc4187,rank(sell_quote_ratio:std),1.0,1,0.01785,0.01785,0.136,26.14,37200,['sell_quote_ratio']
+d8acc697ff384b1b,demean(sell_quote_ratio:std),1.0,1,0.01785,0.01785,0.136,26.14,37200,['sell_quote_ratio']
+117ab88fbb42f68c,"ts_decay_linear(signed_sqrt(rank(buy_quote_ratio:min)), window=120)",-1.0,3,0.01511,-0.01511,-0.098,-18.94,37081,['buy_quote_ratio']
+147eb6c320cda22b,signed_log1p(sqrt(zscore(buy_quote_ratio:min))),-1.0,3,0.01429,-0.01429,-0.091,-17.6,37194,['buy_quote_ratio']
+7a4ef4d7a065ff55,"add(demean(average_trade_quote:std), ts_median(low:mean, window=3))",1.0,2,0.01328,0.01328,0.072,13.97,37198,"['average_trade_quote', 'low']"
+44f4145bb5cac358,signed_rank(zscore(buy_sell_ratio:std)),1.0,2,0.01269,0.01269,0.099,19.13,37200,['buy_sell_ratio']
+71b2d1399d7c2058,"ts_median(scale_l1(average_trade_quote:std), window=2)",1.0,2,0.01236,0.01236,0.072,13.94,37199,['average_trade_quote']
+8d06d30bc764049a,"add(winsorize(sell_quote_ratio:last), scale_l2(buy_quote_ratio:min))",1.0,2,0.01212,0.01212,0.107,20.63,37194,"['buy_quote_ratio', 'sell_quote_ratio']"
+726c25b158b2011f,"add(scale_maxabs(low:min), scale_l1(buy_quote_ratio:min))",-1.0,2,0.01181,-0.01181,-0.088,-16.96,37194,"['buy_quote_ratio', 'low']"
+5e812317bdb4dd39,"ts_min(zscore(average_trade_quote:std), window=2)",1.0,2,0.0117,0.0117,0.07,13.49,37199,['average_trade_quote']
+11e1a7b9ae9ad90b,signed_log1p(signed_rank(average_trade_quote:std)),1.0,2,0.01136,0.01136,0.069,13.3,37200,['average_trade_quote']
+f0680c115a30ef18,"ts_median(signed_sqrt(scale_l2(close:min)), window=5)",1.0,3,0.00836,0.00836,0.051,9.76,37196,['close']

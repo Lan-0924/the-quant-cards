@@ -1,0 +1,8 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+93ff9780a802da46,sqrt(winsorize(simple_return:mean)),-1.0,2,-0.05836,1.99,3.005,1.586,0.437,2.455,0.05429,0.0
+1eb54154582d1969,rank(simple_return:max),-1.0,1,-0.03965,1.278,1.277,0.946,0.464,1.753,0.0411,0.487
+8b87d8b84daee03c,signed_sqrt(zscore(body_ratio:last)),-1.0,2,-0.03332,6.459,10.59,1.239,0.127,6.166,0.02963,0.098
+69a8aba4bd1d0eee,"mul(signed_rank(simple_return:sum), winsorize(lower_shadow_ratio:last))",-1.0,2,-0.02567,1.982,2.155,1.476,0.382,1.943,0.02778,0.515
+c07e9065dea447ee,"add(scale_l2(quote_imbalance:min), sign(body_ratio:mean))",-1.0,2,-0.0224,1.064,0.958,1.375,0.343,4.035,0.02506,0.431
+c0b7a31b4e749e0e,"mul(scale_maxabs(upper_shadow_ratio:last), scale_l2(quote_imbalance:min))",-1.0,2,-0.01913,6.732,11.116,1.325,0.084,5.062,0.01283,0.094
+50b542c79c3d9afd,"ts_std(zscore(sign(body_ratio:mean)), window=5)",-1.0,3,-0.01115,1.124,1.467,0.489,0.204,0.224,0.0133,0.087

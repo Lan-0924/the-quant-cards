@@ -1,0 +1,17 @@
+Universe,Portfolio,Alpha Count,Cost (bps),Net Sharpe,Net Return,CAGR,Max Drawdown,Turnover,Margin
+Universe20,Alpha Pool,87,0.0,1.063,0.5013,1.2688,0.6276,0.7908,1.46
+Universe20,Qualified Alphas,15,0.0,1.624,0.4465,1.1048,0.298,1.0441,0.98
+Universe20,Alpha Pool,87,6.0,-1.123,-0.5295,-0.7813,1.0431,0.7908,-1.54
+Universe20,Qualified Alphas,15,6.0,-3.327,-0.9145,-0.993,1.0166,1.0441,-2.02
+Universe50,Alpha Pool,121,0.0,4.674,1.7015,6.416,0.2656,0.7522,5.21
+Universe50,Qualified Alphas,15,0.0,8.345,1.3873,4.7795,0.1389,1.2582,2.54
+Universe50,Alpha Pool,121,6.0,1.98,0.721,1.9878,0.3174,0.7522,2.21
+Universe50,Qualified Alphas,15,6.0,-1.52,-0.2528,-0.4444,0.3324,1.2582,-0.46
+Universe80,Alpha Pool,134,0.0,2.428,0.913,2.6979,0.4469,0.7522,2.79
+Universe80,Qualified Alphas,15,0.0,7.373,1.0546,3.2705,0.1155,1.2558,1.93
+Universe80,Alpha Pool,134,6.0,-0.18,-0.0676,-0.1316,0.8347,0.7522,-0.21
+Universe80,Qualified Alphas,15,6.0,-4.071,-0.5823,-0.828,0.5948,1.2558,-1.07
+Universe100,Alpha Pool,137,0.0,2.841,1.0465,3.2367,0.3299,0.8034,3.0
+Universe100,Qualified Alphas,15,0.0,8.653,1.0422,3.2188,0.0942,1.3706,1.75
+Universe100,Alpha Pool,137,6.0,-0.002,-0.0007,-0.0014,0.536,0.8034,-0.0
+Universe100,Qualified Alphas,15,6.0,-6.18,-0.7444,-0.9361,0.752,1.3706,-1.25

@@ -1,0 +1,5 @@
+universe,status,runtime_s,proposed,evaluated,pool_size,qualified,pool_oos_sharpe,pool_oos_cagr,pool_oos_max_dd,mean_is_sharpe,mean_oos_sharpe,top_alpha
+Universe20_2021-2026,SUCCESS,618.5,1576,1460,22,0,-0.781,-0.207,0.263,,,
+Universe50_2021-2026,SUCCESS,1037.1,1574,1460,22,1,-0.01,-0.003,0.172,2.62,0.86,rank(taker_buy_ratio:last)
+Universe80_2021-2026,SUCCESS,2260.3,1584,1466,33,0,0.768,0.329,0.199,,,
+Universe100_2021-2026,SUCCESS,2356.6,1578,1462,31,0,1.467,0.763,0.231,,,

@@ -1,0 +1,4 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,-0.04097,2.09,2.363,1.326,0.452,4.28,0.04117,0.0
+d560937adfa716a0,scale_l2(winsorize(body_ratio:last)),-1.0,2,-0.02841,3.649,5.273,1.388,0.498,7.112,0.0307,0.183
+67e057b6996dd831,"sub(signed_rank(lower_shadow_ratio:last), signed_rank(quote_imbalance:std))",-1.0,2,-0.01844,3.844,5.376,1.24,0.173,3.722,0.01591,0.027

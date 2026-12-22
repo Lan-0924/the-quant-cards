@@ -1,0 +1,1531 @@
+{
+  "universe": "Universe50_2021-2026",
+  "seed": 314,
+  "train_start": "2022-01-01",
+  "train_end": "2026-03-31",
+  "test_start": "2026-04-01",
+  "test_end": "2026-09-29",
+  "count": 37,
+  "by_depth": {
+    "1": 9,
+    "2": 15,
+    "3": 13
+  },
+  "alphas": [
+    {
+      "alpha_id": "a2e31e2f038f8504",
+      "expression": "add(scale_l2(average_trade_quote:std), scale_l2(sell_quote_ratio:std))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.02338,
+      "ic": 0.02338,
+      "ic_ir": 0.121,
+      "t_stat": 23.38,
+      "observations": 37200,
+      "features": [
+        "average_trade_quote",
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "sell_quote_ratio",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "34b59161ca1c4156",
+      "expression": "rank(mul(scale_l2(sell_quote_ratio:std), scale_l1(average_trade_quote:std)))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.02246,
+      "ic": 0.02246,
+      "ic_ir": 0.113,
+      "t_stat": 21.79,
+      "observations": 37200,
+      "features": [
+        "average_trade_quote",
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "mul",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_l2",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "sell_quote_ratio",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "scale_l1",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "f427460128fe822e",
+      "expression": "add(scale_maxabs(open:min), scale_l1(sell_quote_ratio:std))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.02184,
+      "ic": 0.02184,
+      "ic_ir": 0.12,
+      "t_stat": 23.19,
+      "observations": 37200,
+      "features": [
+        "open",
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_maxabs",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "open",
+                "aggregation": "min"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "scale_l1",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "sell_quote_ratio",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "cf0b017314ee2cb7",
+      "expression": "ts_decay_linear(demean(zscore(sell_quote_ratio:std)), window=8)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.0195,
+      "ic": 0.0195,
+      "ic_ir": 0.113,
+      "t_stat": 21.74,
+      "observations": 37193,
+      "features": [
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_decay_linear",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "demean",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "sell_quote_ratio",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "2c8ab647644352ef",
+      "expression": "zscore(ts_decay_linear(rank(sell_quote_ratio:std), window=8))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.01934,
+      "ic": 0.01934,
+      "ic_ir": 0.112,
+      "t_stat": 21.61,
+      "observations": 37193,
+      "features": [
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "zscore",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_decay_linear",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "sell_quote_ratio",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 8
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "387e29602fc8b9a1",
+      "expression": "ts_median(rank(sell_quote_ratio:std), window=2)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01873,
+      "ic": 0.01873,
+      "ic_ir": 0.114,
+      "t_stat": 22.0,
+      "observations": 37199,
+      "features": [
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_median",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "sell_quote_ratio",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 2
+        }
+      }
+    },
+    {
+      "alpha_id": "45ea3a9505d47410",
+      "expression": "add(scale_maxabs(sell_quote_ratio:std), scale_l1(average_trade_quote:std))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01867,
+      "ic": 0.01867,
+      "ic_ir": 0.114,
+      "t_stat": 22.0,
+      "observations": 37200,
+      "features": [
+        "average_trade_quote",
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_maxabs",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "sell_quote_ratio",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "scale_l1",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "16afe18655d1406e",
+      "expression": "ts_median(less(rank(sell_quote_ratio:std), signed_rank(average_trade_size:min)), window=12)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01849,
+      "ic": -0.01849,
+      "ic_ir": -0.101,
+      "t_stat": -19.46,
+      "observations": 37189,
+      "features": [
+        "average_trade_size",
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_median",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "less",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "sell_quote_ratio",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_size",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 12
+        }
+      }
+    },
+    {
+      "alpha_id": "eabf1393105ad529",
+      "expression": "ts_max(less(rank(sell_quote_ratio:std), signed_rank(average_trade_size:min)), window=2)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01819,
+      "ic": -0.01819,
+      "ic_ir": -0.104,
+      "t_stat": -20.05,
+      "observations": 37198,
+      "features": [
+        "average_trade_size",
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "less",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "sell_quote_ratio",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_size",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 2
+        }
+      }
+    },
+    {
+      "alpha_id": "7a4ef4d7a065ff55",
+      "expression": "add(demean(average_trade_quote:std), ts_median(low:mean, window=3))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01813,
+      "ic": 0.01813,
+      "ic_ir": 0.083,
+      "t_stat": 15.95,
+      "observations": 37198,
+      "features": [
+        "average_trade_quote",
+        "low"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "demean",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "ts_median",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "low",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {
+              "window": 3
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "607e15cfe397507c",
+      "expression": "scale_maxabs(add(demean(average_trade_quote:std), ts_median(low:mean, window=3)))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.01813,
+      "ic": 0.01813,
+      "ic_ir": 0.083,
+      "t_stat": 15.95,
+      "observations": 37198,
+      "features": [
+        "average_trade_quote",
+        "low"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "scale_maxabs",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "add",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "demean",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "ts_median",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "low",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {
+                  "window": 3
+                }
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "e16f853725c213e5",
+      "expression": "rank(add(demean(average_trade_quote:std), ts_median(low:mean, window=3)))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.01813,
+      "ic": 0.01813,
+      "ic_ir": 0.083,
+      "t_stat": 15.95,
+      "observations": 37198,
+      "features": [
+        "average_trade_quote",
+        "low"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "add",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "demean",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "ts_median",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "low",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {
+                  "window": 3
+                }
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "42c11bc58b029ecb",
+      "expression": "less(rank(sell_quote_ratio:std), signed_rank(average_trade_size:min))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.018,
+      "ic": -0.018,
+      "ic_ir": -0.105,
+      "t_stat": -20.26,
+      "observations": 37194,
+      "features": [
+        "average_trade_size",
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "less",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "sell_quote_ratio",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_size",
+                "aggregation": "min"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "c82e436b2a43dd20",
+      "expression": "ts_decay_linear(scale_l1(average_trade_quote:std), window=3)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.018,
+      "ic": 0.018,
+      "ic_ir": 0.087,
+      "t_stat": 16.82,
+      "observations": 37198,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_decay_linear",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l1",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 3
+        }
+      }
+    },
+    {
+      "alpha_id": "8d65f445332610cc",
+      "expression": "ts_mean(scale_l2(average_trade_quote:std), window=72)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01784,
+      "ic": 0.01784,
+      "ic_ir": 0.082,
+      "t_stat": 15.74,
+      "observations": 37129,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_mean",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 72
+        }
+      }
+    },
+    {
+      "alpha_id": "6c7b1e826a5ebfee",
+      "expression": "ts_decay_linear(scale_maxabs(average_trade_quote:std), window=120)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01762,
+      "ic": 0.01762,
+      "ic_ir": 0.08,
+      "t_stat": 15.43,
+      "observations": 37081,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_decay_linear",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_maxabs",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 120
+        }
+      }
+    },
+    {
+      "alpha_id": "ab743c2e67e7691d",
+      "expression": "ts_cov(scale_l2(average_trade_quote:std), zscore(average_trade_quote:max), window=24)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01761,
+      "ic": 0.01761,
+      "ic_ir": 0.085,
+      "t_stat": 16.32,
+      "observations": 37177,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_cov",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "max"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 24
+        }
+      }
+    },
+    {
+      "alpha_id": "a92d20107013a161",
+      "expression": "ts_decay_linear(log(average_trade_quote:std), window=120)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01759,
+      "ic": 0.01759,
+      "ic_ir": 0.08,
+      "t_stat": 15.48,
+      "observations": 37081,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_decay_linear",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "log",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 120
+        }
+      }
+    },
+    {
+      "alpha_id": "2ca5bf0d573c2935",
+      "expression": "ts_median(mul(scale_l2(sell_quote_ratio:std), zscore(sell_quote_ratio:std)), window=24)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.0174,
+      "ic": 0.0174,
+      "ic_ir": 0.098,
+      "t_stat": 18.96,
+      "observations": 37177,
+      "features": [
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_median",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "mul",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_l2",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "sell_quote_ratio",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "sell_quote_ratio",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 24
+        }
+      }
+    },
+    {
+      "alpha_id": "b8964a040bf32582",
+      "expression": "ts_decay_linear(rank(sell_quote_ratio:std), window=48)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01738,
+      "ic": 0.01738,
+      "ic_ir": 0.097,
+      "t_stat": 18.71,
+      "observations": 37153,
+      "features": [
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_decay_linear",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "sell_quote_ratio",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 48
+        }
+      }
+    },
+    {
+      "alpha_id": "1b930ebe75616de8",
+      "expression": "sub(demean(scale_l1(average_trade_quote:std)), rank(log(buy_quote_ratio:min)))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.01734,
+      "ic": 0.01734,
+      "ic_ir": 0.113,
+      "t_stat": 21.74,
+      "observations": 37194,
+      "features": [
+        "average_trade_quote",
+        "buy_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "sub",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "demean",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_l1",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "log",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "buy_quote_ratio",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "5e812317bdb4dd39",
+      "expression": "ts_min(zscore(average_trade_quote:std), window=2)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01696,
+      "ic": 0.01696,
+      "ic_ir": 0.085,
+      "t_stat": 16.35,
+      "observations": 37199,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_min",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 2
+        }
+      }
+    },
+    {
+      "alpha_id": "a706ec8fb4fc4187",
+      "expression": "rank(sell_quote_ratio:std)",
+      "sign": 1.0,
+      "depth": 1,
+      "fitness": 0.0167,
+      "ic": 0.0167,
+      "ic_ir": 0.105,
+      "t_stat": 20.32,
+      "observations": 37200,
+      "features": [
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "sell_quote_ratio",
+            "aggregation": "std"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "3504f1444cf2cfef",
+      "expression": "zscore(sell_quote_ratio:std)",
+      "sign": 1.0,
+      "depth": 1,
+      "fitness": 0.0167,
+      "ic": 0.0167,
+      "ic_ir": 0.105,
+      "t_stat": 20.32,
+      "observations": 37200,
+      "features": [
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "zscore",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "sell_quote_ratio",
+            "aggregation": "std"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "d8acc697ff384b1b",
+      "expression": "demean(sell_quote_ratio:std)",
+      "sign": 1.0,
+      "depth": 1,
+      "fitness": 0.0167,
+      "ic": 0.0167,
+      "ic_ir": 0.105,
+      "t_stat": 20.32,
+      "observations": 37200,
+      "features": [
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "demean",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "sell_quote_ratio",
+            "aggregation": "std"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "ed56c831b4dfe6ac",
+      "expression": "mul(scale_l2(sell_quote_ratio:std), zscore(sell_quote_ratio:std))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01662,
+      "ic": 0.01662,
+      "ic_ir": 0.105,
+      "t_stat": 20.26,
+      "observations": 37200,
+      "features": [
+        "sell_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "mul",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "sell_quote_ratio",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "sell_quote_ratio",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "8a77a0c79800a386",
+      "expression": "rank(buy_quote_ratio:min)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.01645,
+      "ic": -0.01645,
+      "ic_ir": -0.108,
+      "t_stat": -20.87,
+      "observations": 37194,
+      "features": [
+        "buy_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "buy_quote_ratio",
+            "aggregation": "min"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "ad3849b711fb1bea",
+      "expression": "zscore(buy_quote_ratio:min)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.01645,
+      "ic": -0.01645,
+      "ic_ir": -0.108,
+      "t_stat": -20.87,
+      "observations": 37194,
+      "features": [
+        "buy_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "zscore",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "buy_quote_ratio",
+            "aggregation": "min"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "16ba8ecdc4635036",
+      "expression": "scale_l1(buy_quote_ratio:min)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.01645,
+      "ic": -0.01645,
+      "ic_ir": -0.108,
+      "t_stat": -20.87,
+      "observations": 37194,
+      "features": [
+        "buy_quote_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "scale_l1",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "buy_quote_ratio",
+            "aggregation": "min"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "322d214cc6341a5a",
+      "expression": "rank(average_trade_quote:std)",
+      "sign": 1.0,
+      "depth": 1,
+      "fitness": 0.01645,
+      "ic": 0.01645,
+      "ic_ir": 0.083,
+      "t_stat": 16.08,
+      "observations": 37200,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "average_trade_quote",
+            "aggregation": "std"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "23a401f038297ad4",
+      "expression": "zscore(average_trade_quote:std)",
+      "sign": 1.0,
+      "depth": 1,
+      "fitness": 0.01645,
+      "ic": 0.01645,
+      "ic_ir": 0.083,
+      "t_stat": 16.08,
+      "observations": 37200,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "zscore",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "average_trade_quote",
+            "aggregation": "std"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "2e6fa4eee629ee62",
+      "expression": "demean(average_trade_quote:std)",
+      "sign": 1.0,
+      "depth": 1,
+      "fitness": 0.01645,
+      "ic": 0.01645,
+      "ic_ir": 0.083,
+      "t_stat": 16.08,
+      "observations": 37200,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "demean",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "average_trade_quote",
+            "aggregation": "std"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "d6ec557936b00a7d",
+      "expression": "scale_maxabs(zscore(average_trade_quote:std))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01645,
+      "ic": 0.01645,
+      "ic_ir": 0.083,
+      "t_stat": 16.08,
+      "observations": 37200,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "scale_maxabs",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "e8e61d55fdc07ce3",
+      "expression": "abs(rank(ts_argmax(low:last, window=48)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.0143,
+      "ic": -0.0143,
+      "ic_ir": -0.086,
+      "t_stat": -16.52,
+      "observations": 37143,
+      "features": [
+        "low"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "abs",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_argmax",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "low",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {
+                  "window": 48
+                }
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "f3791c4d4e4c707e",
+      "expression": "add(ts_decay_linear(scale_maxabs(average_trade_quote:std), window=120), winsorize(zscore(average_trade_size:sum)))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.00893,
+      "ic": 0.00893,
+      "ic_ir": 0.052,
+      "t_stat": 9.95,
+      "observations": 37081,
+      "features": [
+        "average_trade_quote",
+        "average_trade_size"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_decay_linear",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_maxabs",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 120
+            }
+          },
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_size",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "fdd1e9be7c83b25a",
+      "expression": "scale_maxabs(mul(scale_l2(average_trade_size:std), zscore(average_trade_size:std)))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.00746,
+      "ic": 0.00746,
+      "ic_ir": 0.046,
+      "t_stat": 8.96,
+      "observations": 37200,
+      "features": [
+        "average_trade_size"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "scale_maxabs",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "mul",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_l2",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_size",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_size",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "677d722a492f767e",
+      "expression": "zscore(mul(scale_l2(average_trade_quote:mean), zscore(average_trade_quote:mean)))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.00508,
+      "ic": 0.00508,
+      "ic_ir": 0.028,
+      "t_stat": 5.46,
+      "observations": 37200,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "zscore",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "mul",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_l2",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    }
+  ]
+}

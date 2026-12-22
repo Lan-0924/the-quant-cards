@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Dynamic Cryptocurrency Universe Specifications (2021-2026)}
+\label{tab:universe_specs}
+\begin{tabular}{lccccr}
+\toprule
+\textbf{Universe Identifier} & \textbf{Target Assets} & \textbf{Entry Rank} & \textbf{Exit Rank} & \textbf{Active Tokens (IS)} & \textbf{Min Listing Age} \\
+\midrule
+\texttt{Universe20\_2021-2026} & 20 & 20 & 25 & 27 & 180 days \\
+\texttt{Universe50\_2021-2026} & 50 & 50 & 60 & 64 & 180 days \\
+\texttt{Universe80\_2021-2026} & 80 & 80 & 95 & 121 & 180 days \\
+\texttt{Universe100\_2021-2026} & 100 & 100 & 120 & $\sim$150 & 180 days \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\footnotesize
+\textit{Note:} Universes are reconstructed monthly from Binance 5-minute spot USDT pairs based on 30-day average daily dollar volume ($\text{ADV}_{30} = \frac{1}{30}\sum_{d=1}^{30} \text{Close}_d \times \text{Volume}_d$). The rolling average requires at least 15 daily observations, so newly listed assets, or assets with missing or discontinuous daily data, may enter on a 15-29 day average even when the 180-day listing-age screen is met. Rank hysteresis is intended to reduce turnover at universe boundaries. The four universes are separate portfolios and are not combined into a single unified pool. Their entry and exit rank windows are nested, and the monthly membership panels satisfy Universe20 $\subseteq$ Universe50 $\subseteq$ Universe80 $\subseteq$ Universe100 at every rebalance snapshot from July 2021 through September 2026; they overlap and are not independent replications.
+\end{table}

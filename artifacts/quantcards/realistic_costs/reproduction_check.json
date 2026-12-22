@@ -1,0 +1,258 @@
+{
+  "Universe20|Alpha Pool|Equal Weight": {
+    "0bps": {
+      "sharpe": 1.0631149568957026,
+      "expected_sharpe": 1.063,
+      "net_return": 0.5013324480369621,
+      "expected_return": 0.5013,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -1.1228505538152544,
+      "expected_sharpe": -1.123,
+      "net_return": -0.5294693360783328,
+      "expected_return": -0.5295,
+      "match": true
+    }
+  },
+  "Universe20|Qualified Alphas|Equal Weight": {
+    "0bps": {
+      "sharpe": 1.623954500244027,
+      "expected_sharpe": 1.624,
+      "net_return": 0.44650128917656623,
+      "expected_return": 0.4465,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -3.326562114653317,
+      "expected_sharpe": -3.327,
+      "net_return": -0.9145317439745279,
+      "expected_return": -0.9145,
+      "match": true
+    }
+  },
+  "Universe20|Alpha Pool|MVO": {
+    "0bps": {
+      "sharpe": 1.4510467844529802,
+      "expected_sharpe": 1.451,
+      "net_return": 0.42335369363804687,
+      "expected_return": 0.4234,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -2.6431142471970763,
+      "expected_sharpe": -2.643,
+      "net_return": -0.7712406358765558,
+      "expected_return": -0.7712,
+      "match": true
+    }
+  },
+  "Universe20|Qualified Alphas|MVO": {
+    "0bps": {
+      "sharpe": 1.0953511689585513,
+      "expected_sharpe": 1.095,
+      "net_return": 0.24952981807626448,
+      "expected_return": 0.2495,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -4.824473317726599,
+      "expected_sharpe": -4.824,
+      "net_return": -1.0991111324127272,
+      "expected_return": -1.0991,
+      "match": true
+    }
+  },
+  "Universe50|Alpha Pool|Equal Weight": {
+    "0bps": {
+      "sharpe": 4.674063222608191,
+      "expected_sharpe": 4.674,
+      "net_return": 1.7015268521242333,
+      "expected_return": 1.7015,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": 1.9804621802210136,
+      "expected_sharpe": 1.98,
+      "net_return": 0.7209846350944791,
+      "expected_return": 0.721,
+      "match": true
+    }
+  },
+  "Universe50|Qualified Alphas|Equal Weight": {
+    "0bps": {
+      "sharpe": 8.345357335597397,
+      "expected_sharpe": 8.345,
+      "net_return": 1.3872632355408943,
+      "expected_return": 1.3873,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -1.5204897616452286,
+      "expected_sharpe": -1.52,
+      "net_return": -0.2528288702483639,
+      "expected_return": -0.2528,
+      "match": true
+    }
+  },
+  "Universe50|Alpha Pool|MVO": {
+    "0bps": {
+      "sharpe": 5.658465029109349,
+      "expected_sharpe": 5.658,
+      "net_return": 1.2448182978498448,
+      "expected_return": 1.2448,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -1.3077961881800542,
+      "expected_sharpe": -1.308,
+      "net_return": -0.287718685171545,
+      "expected_return": -0.2877,
+      "match": true
+    }
+  },
+  "Universe50|Qualified Alphas|MVO": {
+    "0bps": {
+      "sharpe": 8.43486541958281,
+      "expected_sharpe": 8.435,
+      "net_return": 1.2860000774772924,
+      "expected_return": 1.286,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -2.653260220018748,
+      "expected_sharpe": -2.653,
+      "net_return": -0.4047153468236122,
+      "expected_return": -0.4047,
+      "match": true
+    }
+  },
+  "Universe80|Alpha Pool|Equal Weight": {
+    "0bps": {
+      "sharpe": 2.4281774876522277,
+      "expected_sharpe": 2.428,
+      "net_return": 0.9129640576273043,
+      "expected_return": 0.913,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -0.1797358628479704,
+      "expected_sharpe": -0.18,
+      "net_return": -0.06757762155549951,
+      "expected_return": -0.0676,
+      "match": true
+    }
+  },
+  "Universe80|Qualified Alphas|Equal Weight": {
+    "0bps": {
+      "sharpe": 7.372856569043326,
+      "expected_sharpe": 7.373,
+      "net_return": 1.0545729605874263,
+      "expected_return": 1.0546,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -4.071072473131886,
+      "expected_sharpe": -4.071,
+      "net_return": -0.5823015250040302,
+      "expected_return": -0.5823,
+      "match": true
+    }
+  },
+  "Universe80|Alpha Pool|MVO": {
+    "0bps": {
+      "sharpe": 5.398574956264863,
+      "expected_sharpe": 5.399,
+      "net_return": 0.8492170349797584,
+      "expected_return": 0.8492,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -3.5663316502200066,
+      "expected_sharpe": -3.566,
+      "net_return": -0.5610657717956744,
+      "expected_return": -0.5611,
+      "match": true
+    }
+  },
+  "Universe80|Qualified Alphas|MVO": {
+    "0bps": {
+      "sharpe": 8.39906355364008,
+      "expected_sharpe": 8.399,
+      "net_return": 1.071085832254247,
+      "expected_return": 1.0711,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -5.005169558127668,
+      "expected_sharpe": -5.005,
+      "net_return": -0.638359944230976,
+      "expected_return": -0.6384,
+      "match": true
+    }
+  },
+  "Universe100|Alpha Pool|Equal Weight": {
+    "0bps": {
+      "sharpe": 2.8414359588524123,
+      "expected_sharpe": 2.841,
+      "net_return": 1.046476396725531,
+      "expected_return": 1.0465,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -0.0018940102165166783,
+      "expected_sharpe": -0.002,
+      "net_return": -0.0006975076087637477,
+      "expected_return": -0.0007,
+      "match": true
+    }
+  },
+  "Universe100|Qualified Alphas|Equal Weight": {
+    "0bps": {
+      "sharpe": 8.652740043587702,
+      "expected_sharpe": 8.653,
+      "net_return": 1.0421964356368705,
+      "expected_return": 1.0422,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -6.17953867677046,
+      "expected_sharpe": -6.18,
+      "net_return": -0.7444238937540986,
+      "expected_return": -0.7444,
+      "match": true
+    }
+  },
+  "Universe100|Alpha Pool|MVO": {
+    "0bps": {
+      "sharpe": 7.420039437125007,
+      "expected_sharpe": 7.42,
+      "net_return": 1.1856513310062984,
+      "expected_return": 1.1857,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -2.5245179738788748,
+      "expected_sharpe": -2.525,
+      "net_return": -0.4035112880345796,
+      "expected_return": -0.4035,
+      "match": true
+    }
+  },
+  "Universe100|Qualified Alphas|MVO": {
+    "0bps": {
+      "sharpe": 10.377535451604018,
+      "expected_sharpe": 10.378,
+      "net_return": 1.1032688633601933,
+      "expected_return": 1.1033,
+      "match": true
+    },
+    "6bps": {
+      "sharpe": -6.273907910485182,
+      "expected_sharpe": -6.274,
+      "net_return": -0.6673650570193203,
+      "expected_return": -0.6674,
+      "match": true
+    }
+  }
+}

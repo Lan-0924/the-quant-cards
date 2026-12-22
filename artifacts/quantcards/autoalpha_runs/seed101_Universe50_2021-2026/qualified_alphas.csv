@@ -1,0 +1,2 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+2c88f8960287b07a,rank(taker_buy_ratio:last),-1.0,1,-0.01566,2.624,2.856,1.309,0.493,0.861,0.01029,0.0

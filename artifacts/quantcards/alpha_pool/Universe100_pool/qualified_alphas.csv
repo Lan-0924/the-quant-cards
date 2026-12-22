@@ -1,0 +1,16 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+703facbc422773ee,"sub(signed_rank(upper_shadow_ratio:last), winsorize(body_ratio:last))",1.0,2,0.03583,10.229,20.402,1.37,0.053,8.835,0.03018,0.0
+34fa29c39374815d,rank(body_ratio:last),-1.0,1,-0.03595,9.144,16.441,1.315,0.068,7.685,0.02949,0.668
+2ba62423704bfa9d,"mul(scale_l2(upper_shadow_ratio:last), scale_l1(quote_imbalance:min))",-1.0,2,-0.02005,7.694,13.083,1.322,0.088,6.22,0.01287,0.508
+5c700f3d39b04040,"mul(rank(demean(lower_shadow_ratio:std)), ts_zscore(scale_maxabs(body_ratio:last), window=12))",-1.0,3,-0.02652,7.54,12.365,1.436,0.087,5.711,0.02367,0.669
+5828ff86cd16248e,"greater(signed_rank(simple_return:sum), zscore(upper_shadow_ratio:last))",-1.0,2,-0.0224,6.694,9.938,1.159,0.063,4.871,0.01946,0.591
+f908217076f67115,"rank(ts_delta(signed_rank(simple_return:last), window=48))",-1.0,3,-0.02739,5.962,8.902,1.312,0.085,3.25,0.01796,0.575
+99e58ddfd4b6892c,"ts_delta(zscore(body_ratio:last), window=12)",-1.0,2,-0.02505,5.692,8.682,1.406,0.102,5.775,0.02006,0.663
+95fb8cfa40ca525e,"greater(ts_zscore(zscore(simple_return:sum), window=24), less(signed_rank(body_ratio:last), scale_l1(taker_buy_ratio:mean)))",-1.0,3,-0.03757,4.797,7.626,1.14,0.195,5.072,0.03411,0.324
+8eebf35ae8c52490,"add(ts_rank(sub(body_ratio:last, quote_imbalance:mean), window=3), mul(scale_maxabs(simple_return:sum), signed_rank(lower_shadow_ratio:last)))",-1.0,3,-0.02964,4.691,7.176,1.447,0.167,4.646,0.03007,0.496
+ab9f3954c81bc966,rank(winsorize(sell_quote_ratio:last)),1.0,2,0.01642,4.288,4.684,1.302,0.182,1.586,0.01026,0.396
+d3dafd20ba9034ee,"sub(rank(log_return:sum), scale_maxabs(vwap:min))",-1.0,2,-0.04268,4.013,5.693,1.286,0.312,4.703,0.03966,0.646
+1b1518736cc43dc8,"scale_maxabs(ts_max(rank(simple_return:mean), window=2))",-1.0,3,-0.04703,3.914,6.597,0.861,0.18,3.618,0.04061,0.534
+f0db0fed231085d3,"less(ts_log_return(volume_per_trade:sum, window=8), signed_rank(body_ratio:last))",-1.0,2,-0.02245,3.767,5.346,1.259,0.223,6.999,0.02363,0.66
+bcbb400ede8a7462,"greater(demean(quote_imbalance:min), signed_rank(body_ratio:last))",1.0,2,0.02008,3.698,5.086,1.284,0.184,5.3,0.0197,0.667
+d00f4297ff9fadb9,"ts_delta(signed_rank(log_return:sum), window=3)",-1.0,2,-0.02663,3.513,4.644,1.422,0.323,4.244,0.02434,0.639

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Alpha Pool Multi-Universe Aggregation and Correlation-Check Summary}
+\label{tab:aggregation_summary}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccr}
+\toprule
+\textbf{Universe} & \shortstack{\textbf{Raw}\\\textbf{Entries}} & \shortstack{\textbf{Unique}\\\textbf{Entries}} & \shortstack{\textbf{Retained}\\\textbf{Memberships}} & \textbf{Rejection \%} & \textbf{Max $|\rho|$} & \textbf{Pairs $\ge 0.70$} & \shortstack{\textbf{Qualified}\\\textbf{Instances}} \\
+\midrule
+\textbf{Universe20} & 461 & 407 & \textbf{87} & 78.6\% & 0.6975 & \textbf{0} & 15 \\
+\textbf{Universe50} & 492 & 440 & \textbf{121} & 72.5\% & 0.6972 & \textbf{0} & 15 \\
+\textbf{Universe80} & 503 & 439 & \textbf{134} & 69.5\% & 0.6987 & \textbf{0} & 15 \\
+\textbf{Universe100} & 536 & 471 & \textbf{137} & 70.9\% & 0.6998 & \textbf{0} & 15 \\
+\midrule
+\textbf{Total} & \textbf{1,992} & \textbf{1,757} & \textbf{479} & \textbf{72.7\%} & \textbf{$< 0.7000$} & \textbf{0 / 29,228} & \textbf{60} \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\footnotesize
+\textit{Source:} \texttt{pool\_aggregate\_execution\_report.md} and \texttt{alpha\_pool/aggregation\_summary.json}. The 29,228 correlation checks cover intra-universe pairs only. Retained: 479 alpha memberships (439 unique expressions); qualified: 60 instances (57 unique expressions). No tested intra-universe pair violated the 0.70 bound.
+\end{table}

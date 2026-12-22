@@ -1,0 +1,28 @@
+{
+  "dataset_name": "branch_a_universe20",
+  "universe": "Universe20",
+  "lookback": 64,
+  "feature_channels": [
+    "open_norm",
+    "high_norm",
+    "low_norm",
+    "close_norm",
+    "body_norm",
+    "range_norm",
+    "volume_norm"
+  ],
+  "num_channels": 7,
+  "split_counts": {
+    "train": 1119,
+    "val": 464,
+    "holdout": 176,
+    "warmup": 169
+  },
+  "purged_count": 0,
+  "class_balance": {
+    "train": 0.43699731903485256,
+    "val": 0.4245689655172414,
+    "holdout": 0.44886363636363635
+  },
+  "created_at": "2026-10-16 02:41:29 UTC"
+}

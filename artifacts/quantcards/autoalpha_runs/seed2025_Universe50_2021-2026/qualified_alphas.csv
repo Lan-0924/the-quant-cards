@@ -1,0 +1,7 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,-0.04097,2.09,2.363,1.326,0.452,4.28,0.04117,0.0
+c19dfd6071c01726,"greater(scale_maxabs(quote_imbalance:std), signed_rank(simple_return:sum))",1.0,2,0.03926,1.115,1.374,1.117,0.482,5.713,0.04121,0.631
+8c573d6aedb43507,"ts_delta(add(signed_rank(simple_return:sum), scale_l2(body_ratio:last)), window=24)",-1.0,3,-0.03225,2.443,2.94,1.428,0.234,3.628,0.02926,0.655
+7a626b4d171fddfc,winsorize(zscore(body_ratio:last)),-1.0,2,-0.02841,3.649,5.273,1.388,0.498,7.112,0.0307,0.257
+4187b3ec7b30062b,"ts_delta(greater(scale_maxabs(quote_imbalance:std), signed_rank(simple_return:sum)), window=72)",1.0,3,0.02367,1.591,1.599,1.48,0.451,3.992,0.02405,0.677
+60b5f76ad4895cf9,"add(scale_l2(body_ratio:last), winsorize(lower_shadow_ratio:last))",-1.0,2,-0.02278,5.446,9.024,1.403,0.229,6.421,0.02389,0.433

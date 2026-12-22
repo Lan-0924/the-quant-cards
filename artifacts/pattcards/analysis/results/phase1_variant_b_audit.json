@@ -1,0 +1,212 @@
+{
+  "decomposition_samples": [
+    {
+      "symbol": "SIRENUSDT",
+      "type": "HS",
+      "break_close": 0.51596,
+      "open_t1": 0.5429,
+      "exit_price": 0.5826,
+      "gap_ret_bps": -522.1334987208326,
+      "model_b_net_bps": -1297.5729901542763,
+      "variant_b_net_bps": -737.2580585743223,
+      "exit_reason": "stop_loss",
+      "duration": 3
+    },
+    {
+      "symbol": "SIRENUSDT",
+      "type": "HS",
+      "break_close": 0.59157,
+      "open_t1": 0.58027,
+      "exit_price": 0.55903,
+      "gap_ret_bps": 191.01712392447362,
+      "model_b_net_bps": 544.0617002214448,
+      "variant_b_net_bps": 360.0365002498824,
+      "exit_reason": "timeout",
+      "duration": 24
+    },
+    {
+      "symbol": "SIRENUSDT",
+      "type": "IHS",
+      "break_close": 0.61127,
+      "open_t1": 0.60032,
+      "exit_price": 0.6581456617712412,
+      "gap_ret_bps": -179.13524301863362,
+      "model_b_net_bps": 760.8569007352112,
+      "variant_b_net_bps": 957.2472976286192,
+      "exit_reason": "take_profit",
+      "duration": 4
+    },
+    {
+      "symbol": "PIPPINUSDT",
+      "type": "HS",
+      "break_close": 0.02954,
+      "open_t1": 0.02993,
+      "exit_price": 0.02993,
+      "gap_ret_bps": -132.0243737305342,
+      "model_b_net_bps": -138.0243737305342,
+      "variant_b_net_bps": -5.999999999999999,
+      "exit_reason": "take_profit",
+      "duration": 1
+    },
+    {
+      "symbol": "TAOUSDT",
+      "type": "IHS",
+      "break_close": 263.82,
+      "open_t1": 267.49,
+      "exit_price": 273.11,
+      "gap_ret_bps": 139.10999924190796,
+      "model_b_net_bps": 346.13403077856185,
+      "variant_b_net_bps": 204.101312198587,
+      "exit_reason": "take_profit",
+      "duration": 9
+    }
+  ],
+  "results_table": [
+    {
+      "cohort": "Accepted (N=76)",
+      "model_a": {
+        "trade_mean_net_bps": 5.855056563722475,
+        "trade_wr": 47.368421052631575,
+        "profit_factor": 1.054640531622778,
+        "port_total_return": 22.484839363031604,
+        "port_sharpe": 1.1736812331173219,
+        "port_max_dd": 25.50336424406768,
+        "be_trade_bps": 11.85505656372248,
+        "be_port_bps": 33.85829985141754
+      },
+      "model_b": {
+        "trade_mean_net_bps": 5.855056563722475,
+        "trade_wr": 47.368421052631575,
+        "profit_factor": 1.054640531622778,
+        "port_total_return": 6.876267673556469,
+        "port_sharpe": 0.5228466414875945,
+        "port_max_dd": 27.0069049696329,
+        "be_trade_bps": 11.85505656372248,
+        "be_port_bps": 15.13874351978302
+      },
+      "variant_b": {
+        "trade_mean_net_bps": 20.57016606139965,
+        "trade_wr": 43.42105263157895,
+        "profit_factor": 1.2196350183637683,
+        "port_total_return": 13.409257436647781,
+        "port_sharpe": 0.8527655433579114,
+        "port_max_dd": 23.242980518835225,
+        "be_trade_bps": 26.57016606139967,
+        "be_port_bps": 23.28070819377899
+      }
+    },
+    {
+      "cohort": "Rejected (N=100)",
+      "model_a": {
+        "trade_mean_net_bps": -19.811915619178027,
+        "trade_wr": 43.0,
+        "profit_factor": 0.8139917892741001,
+        "port_total_return": -13.610870866438574,
+        "port_sharpe": -0.7026136385001012,
+        "port_max_dd": 18.073357442959548,
+        "be_trade_bps": -13.811915619178022,
+        "be_port_bps": 5.960464477539062e-07
+      },
+      "model_b": {
+        "trade_mean_net_bps": -19.811915619178027,
+        "trade_wr": 43.0,
+        "profit_factor": 0.8139917892741001,
+        "port_total_return": -15.773088942167124,
+        "port_sharpe": -0.8202242295312623,
+        "port_max_dd": 19.587723242294167,
+        "be_trade_bps": -13.811915619178022,
+        "be_port_bps": 5.960464477539062e-07
+      },
+      "variant_b": {
+        "trade_mean_net_bps": -30.299384474741178,
+        "trade_wr": 41.0,
+        "profit_factor": 0.7038903201180826,
+        "port_total_return": -24.2072330849981,
+        "port_sharpe": -1.5458424481340485,
+        "port_max_dd": 25.235354588682924,
+        "be_trade_bps": -24.29938447474117,
+        "be_port_bps": 5.960464477539062e-07
+      }
+    },
+    {
+      "cohort": "Baseline (N=176)",
+      "model_a": {
+        "trade_mean_net_bps": -8.728450358380083,
+        "trade_wr": 44.88636363636363,
+        "profit_factor": 0.9182648812089335,
+        "port_total_return": 0.38294312609234993,
+        "port_sharpe": 0.272398371441077,
+        "port_max_dd": 30.404903917560468,
+        "be_trade_bps": -2.7284503583800817,
+        "be_port_bps": 6.24967634677887
+      },
+      "model_b": {
+        "trade_mean_net_bps": -8.728450358380083,
+        "trade_wr": 44.88636363636363,
+        "profit_factor": 0.9182648812089335,
+        "port_total_return": -12.928269855678332,
+        "port_sharpe": -0.25347485882341,
+        "port_max_dd": 29.43039172522926,
+        "be_trade_bps": -2.7284503583800817,
+        "be_port_bps": 5.960464477539062e-07
+      },
+      "variant_b": {
+        "trade_mean_net_bps": -8.332987652316728,
+        "trade_wr": 42.04545454545455,
+        "profit_factor": 0.915471124364716,
+        "port_total_return": -15.444903552162215,
+        "port_sharpe": -0.4663748594769412,
+        "port_max_dd": 34.31171638101538,
+        "be_trade_bps": -2.3329876523167172,
+        "be_port_bps": 5.960464477539062e-07
+      }
+    },
+    {
+      "cohort": "Volume Heuristic (N=113)",
+      "model_a": {
+        "trade_mean_net_bps": 6.109039335880907,
+        "trade_wr": 51.32743362831859,
+        "profit_factor": 1.067837671485377,
+        "port_total_return": 9.12091081308648,
+        "port_sharpe": 0.661697767501738,
+        "port_max_dd": 23.30843838592071,
+        "be_trade_bps": 12.109039335880905,
+        "be_port_bps": 15.06305992603302
+      },
+      "model_b": {
+        "trade_mean_net_bps": 6.109039335880907,
+        "trade_wr": 51.32743362831859,
+        "profit_factor": 1.067837671485377,
+        "port_total_return": 7.908762656097168,
+        "port_sharpe": 0.5923730788520932,
+        "port_max_dd": 21.80263028991323,
+        "be_trade_bps": 12.109039335880905,
+        "be_port_bps": 13.924692273139954
+      },
+      "variant_b": {
+        "trade_mean_net_bps": 1.3727111499801294,
+        "trade_wr": 46.902654867256636,
+        "profit_factor": 1.0165652796969553,
+        "port_total_return": 2.792931011284594,
+        "port_sharpe": 0.3312608647481477,
+        "port_max_dd": 18.711382643742194,
+        "be_trade_bps": 7.372711149980136,
+        "be_port_bps": 8.859758973121643
+      }
+    }
+  ],
+  "random_baseline": {
+    "model_b": {
+      "median_bps": -9.416846978283528,
+      "p5_bps": -50.705613563593616,
+      "p95_bps": 30.809591485531218,
+      "p_val": 0.279
+    },
+    "variant_b": {
+      "median_bps": -9.462939357720494,
+      "p5_bps": -47.635058544744034,
+      "p95_bps": 29.01894546455644,
+      "p_val": 0.105
+    }
+  }
+}

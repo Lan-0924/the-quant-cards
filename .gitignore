@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------------------
+# QuantCards + PattCards research system
+# Patterns that should only match a top-level folder are anchored with "/".
+# ---------------------------------------------------------------------------
+
+# --- Virtual environments -----------------------------------------------------
+.venv/
+.venv-*/
+venv/
+env/
+
+# --- Research dataset (~68 GB): raw klines, feature store, matrix cache --------
+# Rebuild with scripts/data/*. Only the README and the small detector sample are tracked.
+/research_data/*
+!/research_data/README.md
+!/research_data/samples/
+
+# --- Paper-trading runtime output (klines, state, logs, fills) -----------------
+/artifacts/paper_trading/
+
+# --- Credentials ---------------------------------------------------------------
+/secret/
+
+# --- Python build / bytecode artifacts -----------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+
+# --- Tool caches ------------------------------------------------------------------
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+.claude/settings.local.json
+
+# --- LaTeX build byproducts (PDFs and .tex sources stay tracked) -------------------
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+*.toc
+texput.log
+# AutoAlpha run logs are research records and stay tracked.
+!/artifacts/quantcards/autoalpha_runs/**/*.log
+
+# --- Editor / OS / Office -------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Node dependencies of the D1 report build
+node_modules/

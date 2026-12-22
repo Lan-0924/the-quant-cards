@@ -1,0 +1,4 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+087cc2735cf99526,"ts_median(scale_l1(buy_sell_ratio:min), window=5)",-1.0,2,-0.01901,1.354,2.125,0.359,0.172,2.805,0.01574,0.0
+2ec8bbb7d0f47d04,winsorize(scale_l2(buy_sell_ratio:min)),-1.0,2,-0.0187,1.972,1.941,1.102,0.211,2.855,0.01658,0.635
+7378e172ab48d5fb,"signed_rank(sub(zscore(volume_per_trade:std), scale_maxabs(buy_sell_ratio:min)))",1.0,3,0.01421,1.838,1.922,0.815,0.133,2.222,0.01246,0.695

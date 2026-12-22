@@ -1,0 +1,30 @@
+# TEMPLATE - review before installing. Not installed automatically.
+[Unit]
+Description=QuantCard Alpha Research Studio simulation worker
+After=network-online.target studio-api.service
+
+[Service]
+Type=simple
+User=studio
+Group=studio
+WorkingDirectory=/srv/quantcard/alpha_research_studio/backend
+EnvironmentFile=/etc/quantcard-studio/backend.env
+# Concurrency comes from STUDIO_WORKER_CONCURRENCY (set it from the benchmark on this host).
+ExecStart=/srv/quantcard/alpha_research_studio/backend/.venv/bin/python -m studio.jobs.worker
+# SIGTERM: stop claiming, let running jobs finish (bounded by STUDIO_JOB_TIMEOUT_S).
+KillSignal=SIGTERM
+# Signal only the supervisor; it stops the children itself after their current job.
+KillMode=mixed
+TimeoutStopSec=330
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/quantcard-studio-data
+# Optional hard cap for the whole worker (children included); see CAPACITY_AND_LIMITS.md.
+# MemoryMax=12G
+
+[Install]
+WantedBy=multi-user.target

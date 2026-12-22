@@ -1,0 +1,136 @@
+{
+  "locked_config": {
+    "model_name": "Model A2 (lr=3e-4)",
+    "checkpoint_path": "experiments/cnn_research/branch_a_v2/checkpoints/branch_a_v2_lr3e-4_best.pt",
+    "locked_tau": 0.525939404964447,
+    "operating_tier": "best_tier2_50pct",
+    "validation_coverage_pct": 50.0,
+    "validation_trades": 232,
+    "validation_mean_net_ret_bps": 1.6584909342334067,
+    "validation_profit_factor": 1.013505211547826,
+    "validation_sharpe": -1.3014408704014604,
+    "locked_timestamp_utc": "2026-10-17 18:44:28 UTC"
+  },
+  "score_distribution": {
+    "min": 0.45695438981056213,
+    "max": 0.6963386535644531,
+    "mean": 0.5265985131263733,
+    "std": 0.0366002582013607
+  },
+  "baseline": {
+    "trade_metrics": {
+      "trades": 176,
+      "long_trades": 85,
+      "short_trades": 91,
+      "win_rate_6bps": 0.44886363636363635,
+      "profit_factor_6bps": 0.9182648812089335,
+      "mean_net_ret_bps": -8.728450358380083,
+      "total_trade_return": -0.15362072630748946,
+      "avg_duration_bars": 11.210227272727273,
+      "tp_pct": 26.704545454545453,
+      "sl_pct": 38.63636363636363,
+      "timeout_pct": 34.659090909090914
+    },
+    "portfolio_metrics": {
+      "sharpe": 0.272398371441077,
+      "cagr": 0.007694689083319384,
+      "volatility": 0.51640297075836,
+      "max_pct_dd": 0.30404903917560444,
+      "total_return": 0.0038294312609241654,
+      "mean_turnover": 0.07010073260073262,
+      "mean_exposure": 0.31387362637362637
+    }
+  },
+  "accepted_cohort": {
+    "count": 76,
+    "coverage_pct": 43.18181818181818,
+    "trade_metrics": {
+      "trades": 76,
+      "long_trades": 35,
+      "short_trades": 41,
+      "win_rate_6bps": 0.47368421052631576,
+      "profit_factor_6bps": 1.054640531622778,
+      "mean_net_ret_bps": 5.855056563722475,
+      "total_trade_return": 0.04449842988429081,
+      "avg_duration_bars": 11.657894736842104,
+      "tp_pct": 32.89473684210527,
+      "sl_pct": 35.526315789473685,
+      "timeout_pct": 31.57894736842105
+    },
+    "portfolio_metrics": {
+      "sharpe": 1.1736812331173219,
+      "cagr": 0.501926371164241,
+      "volatility": 0.42226186318653874,
+      "max_pct_dd": 0.2550336424406768,
+      "total_return": 0.22484839363031606,
+      "mean_turnover": 0.03331043956043956,
+      "mean_exposure": 0.16094322344322345
+    }
+  },
+  "rejected_cohort": {
+    "count": 100,
+    "rejection_pct": 56.81818181818182,
+    "trade_metrics": {
+      "trades": 100,
+      "long_trades": 50,
+      "short_trades": 50,
+      "win_rate_6bps": 0.43,
+      "profit_factor_6bps": 0.8139917892741001,
+      "mean_net_ret_bps": -19.811915619178027,
+      "total_trade_return": -0.1981191561917803,
+      "avg_duration_bars": 10.87,
+      "tp_pct": 22.0,
+      "sl_pct": 41.0,
+      "timeout_pct": 37.0
+    },
+    "portfolio_metrics": {
+      "sharpe": -0.7026136385001012,
+      "cagr": -0.25429154680976507,
+      "volatility": 0.337017966936857,
+      "max_pct_dd": 0.18073357442959548,
+      "total_return": -0.13610870866438574,
+      "mean_turnover": 0.04017857142857143,
+      "mean_exposure": 0.1842948717948718
+    }
+  },
+  "pattern_breakdown": {
+    "HS": {
+      "total_baseline": 91,
+      "accepted_count": 41,
+      "rejected_count": 50,
+      "accepted_wr": 53.65853658536586,
+      "rejected_wr": 44.0,
+      "accepted_net_bps": 17.68911919662455,
+      "rejected_net_bps": -9.167382373924019
+    },
+    "IHS": {
+      "total_baseline": 85,
+      "accepted_count": 35,
+      "rejected_count": 50,
+      "accepted_wr": 40.0,
+      "rejected_wr": 42.0,
+      "accepted_net_bps": -8.007702520534245,
+      "rejected_net_bps": -30.456448864432033
+    }
+  },
+  "exit_breakdown": {
+    "take_profit": {
+      "baseline_count": 47,
+      "accepted_count": 25,
+      "rejected_count": 22,
+      "retention_rate_pct": 53.191489361702125
+    },
+    "stop_loss": {
+      "baseline_count": 68,
+      "accepted_count": 27,
+      "rejected_count": 41,
+      "retention_rate_pct": 39.705882352941174
+    },
+    "timeout": {
+      "baseline_count": 61,
+      "accepted_count": 24,
+      "rejected_count": 37,
+      "retention_rate_pct": 39.34426229508197
+    }
+  }
+}

@@ -1,0 +1,48 @@
+# Alpha Research Studio – local ignores (scoped to this folder only)
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+.next/
+out/
+dist/
+build/
+.vercel/
+.turbo/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Studio-local data: keep only the README
+/data/*
+!/data/README.md
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Next.js generated
+next-env.d.ts
+
+# Monaco copied from node_modules at build time (scripts/copy-monaco.mjs)
+/frontend/public/monaco/
+
+# Agent hints written by `next dev` (Next.js 16); generated, not project content
+/frontend/AGENTS.md

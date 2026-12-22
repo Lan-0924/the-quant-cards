@@ -1,0 +1,16 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+591f5098d2749883,"ts_max(zscore(simple_return:sum), window=3)",-1.0,2,-0.04635,1.566,3.253,0.578,0.479,1.773,0.04029,0.0
+b9325d7881ba99f7,"greater(sub(zscore(simple_return:sum), rank(upper_shadow_ratio:last)), less(signed_rank(body_ratio:last), scale_l1(taker_buy_ratio:mean)))",-1.0,3,-0.04603,3.386,6.712,1.048,0.32,3.385,0.03878,0.38
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,-0.0428,3.943,5.538,1.326,0.338,4.714,0.03929,0.546
+3043bd4b6c4903ad,winsorize(simple_return:last),-1.0,1,-0.03921,4.667,8.612,1.42,0.292,4.755,0.03175,0.296
+95fb8cfa40ca525e,"greater(ts_zscore(zscore(simple_return:sum), window=24), less(signed_rank(body_ratio:last), scale_l1(taker_buy_ratio:mean)))",-1.0,3,-0.03757,4.797,7.626,1.14,0.195,5.072,0.03411,0.684
+2f656c57d6b2ea6d,log(rank(body_ratio:last)),-1.0,2,-0.03595,8.177,14.899,1.332,0.087,8.03,0.02949,0.695
+17c5450350cafe8e,"ts_delta(sub(zscore(simple_return:sum), rank(upper_shadow_ratio:last)), window=24)",-1.0,3,-0.03572,2.902,4.56,1.443,0.357,2.407,0.02937,0.573
+f0cb0e0ebf80ee58,"ts_delta(signed_rank(simple_return:mean), window=5)",-1.0,2,-0.02745,3.314,4.2,1.426,0.293,3.968,0.02468,0.675
+f908217076f67115,"rank(ts_delta(signed_rank(simple_return:last), window=48))",-1.0,3,-0.02739,5.962,8.902,1.312,0.085,3.25,0.01796,0.617
+5c700f3d39b04040,"mul(rank(demean(lower_shadow_ratio:std)), ts_zscore(scale_maxabs(body_ratio:last), window=12))",-1.0,3,-0.02652,7.54,12.365,1.436,0.087,5.711,0.02367,0.63
+f3b1adc102bd6a61,sign(signed_rank(body_ratio:last)),-1.0,2,-0.02651,2.17,2.911,1.334,0.37,5.95,0.02489,0.641
+d24780d45eabfb3b,"ts_rank(scale_l2(body_ratio:sum), window=72)",-1.0,2,-0.02484,2.333,2.347,1.385,0.245,5.344,0.03011,0.689
+6da382815ab0dd94,"ts_return(rank(body_ratio:last), window=72)",-1.0,2,-0.02326,2.519,3.378,1.279,0.276,2.597,0.01758,0.205
+7a2378064af6aaa4,sign(signed_rank(simple_return:mean)),-1.0,2,-0.02323,1.887,2.438,1.375,0.386,4.937,0.02751,0.607
+5828ff86cd16248e,"greater(signed_rank(simple_return:sum), zscore(upper_shadow_ratio:last))",-1.0,2,-0.0224,6.694,9.938,1.159,0.063,4.871,0.01946,0.333

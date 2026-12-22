@@ -1,0 +1,41 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+f9943c5b08a517c9,"ts_sum(sqrt(sqrt(intrabar_volatility:sum)), window=3)",-1.0,3,0.04148,-0.04148,-0.11,-21.26,37198,['intrabar_volatility']
+8e416abf2f9d243b,"ts_decay_linear(signed_log1p(zscore(intrabar_volatility:mean)), window=8)",-1.0,3,0.04086,-0.04086,-0.108,-20.83,37193,['intrabar_volatility']
+1b27288f09ad3836,rank(intrabar_volatility:mean),-1.0,1,0.04078,-0.04078,-0.11,-21.16,37200,['intrabar_volatility']
+c3f55a2d5f46c5d6,zscore(intrabar_volatility:mean),-1.0,1,0.04078,-0.04078,-0.11,-21.16,37200,['intrabar_volatility']
+99993399a5ec87f2,demean(intrabar_volatility:mean),-1.0,1,0.04078,-0.04078,-0.11,-21.16,37200,['intrabar_volatility']
+c51674be8dd45f1a,scale_l1(intrabar_volatility:mean),-1.0,1,0.04078,-0.04078,-0.11,-21.16,37200,['intrabar_volatility']
+0dda05f116f2c9aa,scale_l2(intrabar_volatility:mean),-1.0,1,0.04078,-0.04078,-0.11,-21.16,37200,['intrabar_volatility']
+0046fe71605e0231,scale_maxabs(intrabar_volatility:mean),-1.0,1,0.04078,-0.04078,-0.11,-21.16,37200,['intrabar_volatility']
+fc61006ebfacc197,sqrt(intrabar_volatility:mean),-1.0,1,0.04078,-0.04078,-0.11,-21.16,37200,['intrabar_volatility']
+e3df79716c6c0180,scale_maxabs(scale_l2(zscore(intrabar_volatility:mean))),-1.0,3,0.04078,-0.04078,-0.11,-21.16,37200,['intrabar_volatility']
+34406d13590a18ab,"mul(ts_min(sqrt(intrabar_volatility:mean), window=5), scale_l2(zscore(intrabar_volatility:mean)))",-1.0,3,0.04023,-0.04023,-0.109,-20.99,37196,['intrabar_volatility']
+dc01043a188a92ae,"ts_max(mul(signed_rank(trades_per_volume:min), zscore(intrabar_volatility:sum)), window=2)",-1.0,3,0.04005,-0.04005,-0.113,-21.81,37198,"['intrabar_volatility', 'trades_per_volume']"
+f7fafbb90643b846,"rank(mul(signed_rank(trades_per_volume:min), zscore(intrabar_volatility:sum)))",-1.0,3,0.03986,-0.03986,-0.112,-21.53,37194,"['intrabar_volatility', 'trades_per_volume']"
+9b24ffd1cdcf5a1e,"ts_max(rank(sqrt(intrabar_volatility:mean)), window=12)",-1.0,3,0.03984,-0.03984,-0.113,-21.74,37189,['intrabar_volatility']
+1881c5c5e9d19df6,"ts_mean(sqrt(winsorize(intrabar_volatility:sum)), window=12)",-1.0,3,0.03947,-0.03947,-0.104,-20.09,37189,['intrabar_volatility']
+c570a1053560c9e9,"mul(signed_rank(average_trade_quote:std), zscore(intrabar_volatility:sum))",-1.0,2,0.03875,-0.03875,-0.107,-20.62,37200,"['average_trade_quote', 'intrabar_volatility']"
+be28c64622af546b,"add(neg(ts_max(trades_per_volume:max, window=240)), rank(sqrt(intrabar_volatility:mean)))",-1.0,3,0.03721,-0.03721,-0.099,-19.11,36961,"['intrabar_volatility', 'trades_per_volume']"
+2ae267ed1d5e6b80,rank(intrabar_volatility:min),-1.0,1,0.03714,-0.03714,-0.105,-20.27,37194,['intrabar_volatility']
+c7fc5eb49848331b,"ts_sum(mul(signed_rank(average_trade_quote:std), zscore(intrabar_volatility:sum)), window=48)",-1.0,3,0.03588,-0.03588,-0.096,-18.53,37153,"['average_trade_quote', 'intrabar_volatility']"
+0f45a99dd64bf108,neg(rank(intrabar_volatility:last)),1.0,2,0.03437,0.03437,0.103,19.89,37199,['intrabar_volatility']
+e9a4b83b47c427d9,"ts_std(scale_l2(zscore(intrabar_volatility:mean)), window=24)",-1.0,3,0.03418,-0.03418,-0.126,-24.35,37177,['intrabar_volatility']
+76ad103a8ef4077f,"sub(winsorize(buy_sell_ratio:last), zscore(intrabar_volatility:mean))",1.0,2,0.02876,0.02876,0.083,16.06,37200,"['buy_sell_ratio', 'intrabar_volatility']"
+72b80424a44019a3,"signed_log1p(sub(winsorize(buy_sell_ratio:last), zscore(intrabar_volatility:mean)))",1.0,3,0.02876,0.02876,0.083,16.06,37200,"['buy_sell_ratio', 'intrabar_volatility']"
+360887556b23f52d,"ts_median(scale_maxabs(average_trade_quote:std), window=5)",1.0,2,0.02718,0.02718,0.089,17.22,37196,['average_trade_quote']
+8668142bb32ac3ea,"sqrt(ts_median(scale_maxabs(average_trade_quote:std), window=5))",1.0,3,0.02718,0.02718,0.089,17.22,37196,['average_trade_quote']
+f661f7d53147554a,"ts_sum(ts_median(scale_maxabs(average_trade_quote:std), window=5), window=48)",1.0,3,0.02665,0.02665,0.084,16.18,37149,['average_trade_quote']
+8886fe902856a4d6,"ts_min(signed_sqrt(average_trade_quote:std), window=24)",1.0,2,0.0258,0.0258,0.085,16.43,37177,['average_trade_quote']
+2ad556971781faa4,"ts_max(winsorize(average_trade_quote:std), window=120)",1.0,2,0.02473,0.02473,0.079,15.15,37081,['average_trade_quote']
+89590dc57786ff0d,winsorize(signed_rank(average_trade_quote:std)),1.0,2,0.02437,0.02437,0.083,16.06,37200,['average_trade_quote']
+c91b604450778e3a,"sub(winsorize(trades_per_volume:std), winsorize(average_trade_quote:std))",-1.0,2,0.02434,-0.02434,-0.083,-16.05,37200,"['average_trade_quote', 'trades_per_volume']"
+19fb60f44328d50b,"ts_max(scale_l2(zscore(intrabar_volatility:std)), window=240)",-1.0,3,0.02423,-0.02423,-0.087,-16.78,36961,['intrabar_volatility']
+cddbdda5ca20f7a8,"ts_std(signed_sqrt(average_trade_quote:std), window=72)",1.0,2,0.02382,0.02382,0.077,14.8,37129,['average_trade_quote']
+5cad4e3a44cf9d14,zscore(scale_maxabs(trades_per_volume:std)),1.0,2,0.01984,0.01984,0.07,13.56,37200,['trades_per_volume']
+10f50b39fd8bd1b8,signed_log1p(signed_sqrt(trades_per_volume:std)),1.0,2,0.01984,0.01984,0.07,13.56,37200,['trades_per_volume']
+375a144fd7724b02,"neg(ts_max(trades_per_volume:max, window=24))",-1.0,2,0.01923,-0.01923,-0.068,-13.09,37177,['trades_per_volume']
+df444308c2c83d5a,abs(winsorize(trades_per_volume:last)),1.0,2,0.01882,0.01882,0.067,12.96,37199,['trades_per_volume']
+c45b8edf7949aaa8,"rank(rank(sub(buy_sell_ratio:mean, buy_sell_ratio:std)))",-1.0,3,0.0164,-0.0164,-0.069,-13.35,37200,['buy_sell_ratio']
+8b1f14a3a916e5cd,"mul(sqrt(volume_per_trade:min), add(average_trade_quote:mean, intrabar_volatility:max))",-1.0,2,0.01273,-0.01273,-0.049,-9.5,37194,"['average_trade_quote', 'intrabar_volatility', 'volume_per_trade']"
+6ec490df72524e28,"ts_min(signed_log1p(signed_log1p(buy_sell_ratio:last)), window=72)",-1.0,3,0.00872,-0.00872,-0.036,-6.89,37057,['buy_sell_ratio']
+7371e189db1ae10d,"less(winsorize(signed_rank(average_trade_quote:std)), ts_median(scale_maxabs(average_trade_quote:std), window=240))",1.0,3,0.00731,0.00731,0.034,6.54,36961,['average_trade_quote']

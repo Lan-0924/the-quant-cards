@@ -1,0 +1,14 @@
+# Core research stack (shared foundation + QuantCards)
+pandas>=2.0,<4.0
+numpy>=1.26,<3.0
+pyarrow>=14.0
+scipy>=1.11
+matplotlib>=3.8
+requests>=2.31
+# PattCards Branch A v2 (CNN)
+torch>=2.0
+scikit-learn>=1.3
+# Paper trading only (paper_trading/broker.py): official Binance USDS-M futures connector
+binance-sdk-derivatives-trading-usds-futures>=1.0
+# Tests
+pytest>=8.0

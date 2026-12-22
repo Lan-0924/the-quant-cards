@@ -1,0 +1,8 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+ec00b1d995582dc9,"ts_max(zscore(zscore(simple_return:sum)), window=8)",-1.0,3,-0.04286,1.46,4.308,0.219,0.349,1.233,0.03895,0.0
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,-0.0428,3.943,5.538,1.326,0.338,4.714,0.03929,0.061
+aefe13eca1c634ef,"less(zscore(log_return:sum), signed_rank(simple_return:sum))",1.0,2,0.02953,2.182,2.835,1.381,0.345,1.525,0.01042,0.477
+11dbed48e947c69a,"less(scale_l1(log_return:sum), scale_l2(vwap:min))",1.0,2,0.02813,2.216,3.159,1.309,0.339,5.206,0.03163,0.591
+1f7f683b635a67f6,"ts_sum(neg(signed_rank(simple_return:sum)), window=12)",1.0,3,0.02589,1.375,2.119,0.447,0.388,0.471,0.0147,0.28
+14723849cd69f22d,"ts_decay_linear(scale_maxabs(demean(taker_buy_ratio:min)), window=24)",-1.0,3,-0.01956,1.275,3.436,0.116,0.198,1.793,0.01375,0.276
+aa8ff2386db81982,"ts_zscore(signed_rank(log_return:sum), window=2)",-1.0,2,-0.01171,1.629,1.369,1.544,0.239,4.005,0.01482,0.49

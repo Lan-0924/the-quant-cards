@@ -1,0 +1,32 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+253aae26fd532324,sqrt(winsorize(simple_return:sum)),-1.0,2,0.05721,-0.05721,-0.183,-33.56,33481,['simple_return']
+dab3482798297a25,"mul(ts_rank(winsorize(simple_return:mean), window=120), ts_decay_linear(zscore(simple_return:sum), window=3))",-1.0,3,0.04607,-0.04607,-0.225,-43.34,37081,['simple_return']
+1ff40355510d28cd,"ts_median(winsorize(simple_return:sum), window=2)",-1.0,2,0.04413,-0.04413,-0.212,-40.95,37199,['simple_return']
+00856447bb352dab,"scale_l1(ts_median(winsorize(simple_return:sum), window=2))",-1.0,3,0.04413,-0.04413,-0.212,-40.95,37199,['simple_return']
+3dc975aae2f37bae,"ts_decay_linear(signed_rank(simple_return:sum), window=3)",-1.0,2,0.04232,-0.04232,-0.219,-42.2,37198,['simple_return']
+4e2456482d5159f5,"ts_decay_linear(winsorize(simple_return:sum), window=24)",-1.0,2,0.0416,-0.0416,-0.199,-38.28,37177,['simple_return']
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,0.04097,-0.04097,-0.199,-38.31,37200,['simple_return']
+6f52bcc36ba6b20c,demean(simple_return:mean),-1.0,1,0.04097,-0.04097,-0.199,-38.31,37200,['simple_return']
+c0555d69d85b1df9,scale_l1(simple_return:mean),-1.0,1,0.04097,-0.04097,-0.199,-38.31,37200,['simple_return']
+1eb54154582d1969,rank(simple_return:max),-1.0,1,0.04034,-0.04034,-0.168,-32.37,37200,['simple_return']
+f802f5a167f7a786,zscore(simple_return:max),-1.0,1,0.04034,-0.04034,-0.168,-32.37,37200,['simple_return']
+551eee761389d51f,demean(simple_return:max),-1.0,1,0.04034,-0.04034,-0.168,-32.37,37200,['simple_return']
+113f5ee50c719cdd,scale_l1(simple_return:max),-1.0,1,0.04034,-0.04034,-0.168,-32.37,37200,['simple_return']
+8c08531cbbccb3e4,scale_l2(simple_return:max),-1.0,1,0.04034,-0.04034,-0.168,-32.37,37200,['simple_return']
+eb78ee973ecfc422,"mul(ts_rank(winsorize(simple_return:mean), window=120), ts_decay_linear(signed_rank(simple_return:sum), window=3))",-1.0,3,0.03814,-0.03814,-0.2,-38.46,37081,['simple_return']
+fef706f5a9e19430,"ts_zscore(signed_rank(simple_return:sum), window=120)",-1.0,2,0.03663,-0.03663,-0.193,-37.12,37081,['simple_return']
+f210f0d265e8aa09,"mul(signed_rank(simple_return:sum), demean(volume_per_range:min))",1.0,2,0.0334,0.0334,0.176,33.91,37194,"['simple_return', 'volume_per_range']"
+eec7912b02c4c157,"ts_rank(winsorize(simple_return:mean), window=120)",-1.0,2,0.0323,-0.0323,-0.18,-34.62,37071,['simple_return']
+f56cf5ae3619ebab,"ts_std(abs(winsorize(simple_return:sum)), window=120)",-1.0,3,0.03029,-0.03029,-0.106,-20.37,37081,['simple_return']
+8fc22dfe4d171aa9,"ts_delta(winsorize(simple_return:mean), window=12)",-1.0,2,0.02851,-0.02851,-0.142,-27.46,37188,['simple_return']
+d560937adfa716a0,scale_l2(winsorize(body_ratio:last)),-1.0,2,0.02841,-0.02841,-0.179,-34.52,37199,['body_ratio']
+e5bbe259a02d3e9d,"ts_zscore(mul(winsorize(simple_return:mean), demean(volume_per_range:min)), window=240)",1.0,3,0.02827,0.02827,0.16,30.78,36961,"['simple_return', 'volume_per_range']"
+574d3b59a316254a,"ts_min(zscore(simple_return:sum), window=48)",1.0,2,0.02462,0.02462,0.131,25.3,37153,['simple_return']
+79be1a4531513db8,"less(winsorize(simple_return:last), zscore(body_ratio:last))",-1.0,2,0.02339,-0.02339,-0.154,-29.78,37199,"['body_ratio', 'simple_return']"
+448f7802b26b5dec,"less(winsorize(simple_return:last), winsorize(body_ratio:last))",-1.0,2,0.02036,-0.02036,-0.13,-24.24,34978,"['body_ratio', 'simple_return']"
+67e057b6996dd831,"sub(signed_rank(lower_shadow_ratio:last), signed_rank(quote_imbalance:std))",-1.0,2,0.01844,-0.01844,-0.121,-23.37,37200,"['lower_shadow_ratio', 'quote_imbalance']"
+6a455131ff064788,abs(winsorize(simple_return:sum)),-1.0,2,0.01842,-0.01842,-0.091,-17.51,37200,['simple_return']
+9427d512a51fb095,"abs(ts_min(volume_per_range:mean, window=2))",-1.0,2,0.01211,-0.01211,-0.065,-12.57,37199,['volume_per_range']
+043c9db587c05627,"ts_min(winsorize(quote_imbalance:last), window=48)",-1.0,2,0.0115,-0.0115,-0.072,-13.87,37153,['quote_imbalance']
+2f0e7ea82d632d01,abs(zscore(body_ratio:last)),-1.0,2,0.00851,-0.00851,-0.059,-11.47,37199,['body_ratio']
+db95d13de3f6bea1,signed_log1p(scale_l2(signed_rank(lower_shadow_ratio:min))),-1.0,3,0.00721,-0.00721,-0.048,-9.22,37021,['lower_shadow_ratio']

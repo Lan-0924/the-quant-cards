@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantcard-alpha-research-studio"
+version = "0.1.0"
+description = "QuantCard Alpha Research Studio backend: expression validation, simulation and research management on QuantCard's crypto dataset"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "uvicorn>=0.30,<1.0",
+    "sqlalchemy>=2.0.30,<2.1",
+    "alembic>=1.13,<2.0",
+    "pydantic>=2.7,<3.0",
+    "pydantic-settings>=2.3,<3.0",
+    "pyjwt>=2.8,<3.0",
+    "psutil>=5.9",
+    # Pinned to the exact versions of the QuantCard research environment (root .venv):
+    # operator numerics (rank, rolling skew/kurt, quantiles) depend on them, and
+    # simulations must reproduce the published research values.
+    "pandas==3.0.5",
+    "numpy==2.5.1",
+    "pyarrow==25.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+postgres = ["psycopg[binary]>=3.1"]
+
+[tool.setuptools.packages.find]
+include = ["studio*"]
+
+[tool.setuptools.package-data]
+studio = ["registry/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "data: requires the QuantCard research dataset (QUANT_DATA_DIR / research_data)",
+    "slow: long-running test",
+]

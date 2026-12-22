@@ -1,0 +1,26 @@
+# TEMPLATE - review paths/user/port before installing. Not installed automatically.
+[Unit]
+Description=QuantCard Alpha Research Studio API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=studio
+Group=studio
+WorkingDirectory=/srv/quantcard/alpha_research_studio/backend
+EnvironmentFile=/etc/quantcard-studio/backend.env
+# One process only: the rate limiter is in-process. No --proxy-headers: the client IP comes
+# from X-Studio-Client-IP on key-authenticated requests.
+ExecStart=/srv/quantcard/alpha_research_studio/backend/.venv/bin/uvicorn studio.main:app --host 127.0.0.1 --port 8800 --workers 1 --no-server-header
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# Writable: studio storage only. The research data and repository stay read-only.
+ReadWritePaths=/srv/quantcard-studio-data
+
+[Install]
+WantedBy=multi-user.target

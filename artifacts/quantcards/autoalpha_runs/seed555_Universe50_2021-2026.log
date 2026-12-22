@@ -1,0 +1,129 @@
+2026-10-05 00:59:22,465 INFO ============================================================
+2026-10-05 00:59:22,465 INFO FEATURE VOCABULARY (5 features across 5 families):
+2026-10-05 00:59:22,465 INFO   base_trade_size: ['volume_per_trade']
+2026-10-05 00:59:22,465 INFO   dollar_trade_size: ['average_trade_quote']
+2026-10-05 00:59:22,465 INFO   flow           : ['buy_sell_ratio']
+2026-10-05 00:59:22,465 INFO   trade_frequency: ['trades_per_volume']
+2026-10-05 00:59:22,465 INFO   volatility     : ['intrabar_volatility']
+2026-10-05 00:59:22,465 INFO AGGREGATIONS: ['last', 'max', 'min', 'mean', 'std', 'sum']
+2026-10-05 00:59:22,465 INFO ============================================================
+2026-10-05 00:59:22,465 INFO loading features for Universe50_2021-2026
+2026-10-05 00:59:48,430 INFO train (37201, 216), test (4345, 125)
+2026-10-05 00:59:49,588 INFO ============================================================
+2026-10-05 00:59:49,588 INFO SEARCH SPACE:
+2026-10-05 00:59:49,588 INFO   features: 5
+2026-10-05 00:59:49,589 INFO   aggregations: 6 ('last', 'max', 'min', 'mean', 'std', 'sum')
+2026-10-05 00:59:49,589 INFO   operators: 41 (32 unary, 9 binary)
+2026-10-05 00:59:49,589 INFO ============================================================
+2026-10-05 00:59:49,608 INFO depth 1: evaluating 400 enumerated expressions
+2026-10-05 01:06:42,247 INFO   depth 1 progress 200/400, 200 usable
+2026-10-05 01:12:35,218 INFO   depth 1 progress 400/400, 370 usable
+2026-10-05 01:12:36,075 INFO accepted depth=1 ic=-0.0407 ir=-0.143 rank(intrabar_volatility:mean)
+2026-10-05 01:12:39,899 INFO accepted depth=1 ic=-0.0407 ir=-0.143 zscore(intrabar_volatility:mean)
+2026-10-05 01:12:40,998 INFO accepted depth=1 ic=-0.0407 ir=-0.143 demean(intrabar_volatility:mean)
+2026-10-05 01:12:41,942 INFO accepted depth=1 ic=-0.0407 ir=-0.143 scale_l1(intrabar_volatility:mean)
+2026-10-05 01:12:49,775 INFO accepted depth=1 ic=-0.0407 ir=-0.143 sqrt(intrabar_volatility:mean)
+2026-10-05 01:12:51,616 INFO accepted depth=1 ic=-0.0360 ir=-0.138 rank(intrabar_volatility:max)
+2026-10-05 01:12:51,616 INFO depth 1 evaluated feature usage: {'average_trade_quote': 72, 'buy_sell_ratio': 72, 'intrabar_volatility': 72, 'trades_per_volume': 78, 'volume_per_trade': 76}
+2026-10-05 01:12:51,616 INFO depth 1 evaluated family usage: {'base_trade_size': 76, 'dollar_trade_size': 72, 'flow': 72, 'trade_frequency': 78, 'volatility': 72}
+2026-10-05 01:12:51,618 INFO gene pool composition (30 genes): {'base_trade_size': 6, 'dollar_trade_size': 6, 'flow': 6, 'trade_frequency': 6, 'volatility': 6}
+2026-10-05 01:12:51,618 INFO depth 1 done: 370 evaluated, 6 accepted, gene pool 30
+2026-10-05 01:12:51,662 INFO depth 2: warm start
+2026-10-05 01:21:34,158 INFO accepted depth=2 ic=0.0180 ir=0.086 ts_median(signed_sqrt(average_trade_quote:std), window=5)
+2026-10-05 01:21:38,635 INFO accepted depth=2 ic=-0.0407 ir=-0.143 signed_sqrt(scale_l2(intrabar_volatility:sum))
+2026-10-05 01:21:46,955 INFO accepted depth=2 ic=-0.0360 ir=-0.138 winsorize(winsorize(intrabar_volatility:max))
+2026-10-05 01:24:19,634 INFO accepted depth=2 ic=0.0336 ir=0.138 neg(rank(intrabar_volatility:last))
+2026-10-05 01:24:20,526 INFO accepted depth=2 ic=-0.0269 ir=-0.123 sub(zscore(intrabar_volatility:sum), ts_zscore(trades_per_volume:mean, window=72))
+2026-10-05 01:24:21,100 INFO accepted depth=2 ic=-0.0191 ir=-0.113 ts_sum(scale_maxabs(buy_sell_ratio:min), window=8)
+2026-10-05 01:24:21,910 INFO accepted depth=2 ic=0.0174 ir=0.081 ts_max(sqrt(average_trade_quote:std), window=120)
+2026-10-05 01:24:23,897 INFO accepted depth=2 ic=0.0164 ir=0.083 signed_rank(zscore(average_trade_quote:std))
+2026-10-05 01:24:24,450 INFO accepted depth=2 ic=-0.0164 ir=-0.083 neg(signed_sqrt(average_trade_quote:std))
+2026-10-05 01:24:25,858 INFO accepted depth=2 ic=0.0164 ir=0.083 sqrt(signed_rank(average_trade_quote:std))
+2026-10-05 01:24:26,570 INFO accepted depth=2 ic=-0.0164 ir=-0.108 signed_log1p(scale_maxabs(buy_sell_ratio:min))
+2026-10-05 01:24:31,327 INFO accepted depth=2 ic=0.0163 ir=0.079 ts_std(scale_maxabs(average_trade_quote:std), window=72)
+2026-10-05 01:24:31,327 INFO gene pool composition (24 genes): {'dollar_trade_size': 6, 'flow': 6, 'volatility': 12}
+2026-10-05 01:24:31,329 INFO depth 2 done: 18 accepted total, gene pool 24
+2026-10-05 01:24:31,374 INFO depth 3: warm start
+2026-10-05 01:32:34,766 INFO accepted depth=3 ic=-0.0407 ir=-0.141 ts_sum(winsorize(winsorize(intrabar_volatility:sum)), window=3)
+2026-10-05 01:34:11,687 INFO accepted depth=3 ic=-0.0362 ir=-0.149 ts_max(scale_l2(zscore(intrabar_volatility:sum)), window=48)
+2026-10-05 01:37:57,894 INFO accepted depth=3 ic=-0.0411 ir=-0.151 ts_max(scale_l2(zscore(intrabar_volatility:sum)), window=5)
+2026-10-05 01:39:16,868 INFO accepted depth=3 ic=-0.0407 ir=-0.143 scale_maxabs(scale_l2(zscore(intrabar_volatility:sum)))
+2026-10-05 01:39:19,692 INFO accepted depth=3 ic=-0.0375 ir=-0.137 signed_log1p(ts_sum(signed_log1p(intrabar_volatility:min), window=2))
+2026-10-05 01:39:20,791 INFO accepted depth=3 ic=0.0374 ir=0.153 ts_min(neg(rank(intrabar_volatility:last)), window=3)
+2026-10-05 01:39:28,827 INFO accepted depth=3 ic=-0.0356 ir=-0.121 ts_min(scale_l2(winsorize(intrabar_volatility:sum)), window=8)
+2026-10-05 01:39:39,731 INFO accepted depth=3 ic=0.0329 ir=0.139 greater(ts_corr(ts_var(average_trade_quote:mean, window=72), winsorize(average_trade_quote:std), window=24), ts_max(zscore(intrabar_volatility:mean), window=2))
+2026-10-05 01:39:55,853 INFO accepted depth=3 ic=-0.0315 ir=-0.151 ts_beta(scale_l2(zscore(intrabar_volatility:sum)), sqrt(winsorize(intrabar_volatility:sum)), window=48)
+2026-10-05 01:39:56,369 INFO accepted depth=3 ic=0.0293 ir=0.099 ts_sum(neg(rank(intrabar_volatility:last)), window=240)
+2026-10-05 01:39:56,371 INFO gene pool composition (24 genes): {'dollar_trade_size': 1, 'flow': 1, 'volatility': 22}
+2026-10-05 01:39:56,374 INFO depth 3 done: 28 accepted total, gene pool 24
+2026-10-05 01:39:56,374 INFO search done in 2434s: {"proposed": 760, "evaluated": 711, "accepted": 28, "rejected": {"unhealthy:constant_cross_section": 44, "redundant": 55, "unhealthy:all_nan": 3, "unhealthy:too_many_nan": 2, "low_fitness": 1}, "by_depth": {"1": 6, "2": 12, "3": 10}}
+
+=== ALPHA POOL (28 accepted alphas) ===
+ depth  fitness       ic  ic_ir  t_stat                                                                                                                                                       expression
+     3  0.04106 -0.04106 -0.151  -29.03                                                                                                      ts_max(scale_l2(zscore(intrabar_volatility:sum)), window=5)
+     3  0.04075 -0.04075 -0.141  -27.27                                                                                                  ts_sum(winsorize(winsorize(intrabar_volatility:sum)), window=3)
+     1  0.04069 -0.04069 -0.143  -27.66                                                                                                                                   rank(intrabar_volatility:mean)
+     1  0.04069 -0.04069 -0.143  -27.66                                                                                                                                 zscore(intrabar_volatility:mean)
+     1  0.04069 -0.04069 -0.143  -27.66                                                                                                                                 demean(intrabar_volatility:mean)
+     1  0.04069 -0.04069 -0.143  -27.66                                                                                                                               scale_l1(intrabar_volatility:mean)
+     1  0.04069 -0.04069 -0.143  -27.66                                                                                                                                   sqrt(intrabar_volatility:mean)
+     2  0.04069 -0.04069 -0.143  -27.66                                                                                                                   signed_sqrt(scale_l2(intrabar_volatility:sum))
+     3  0.04069 -0.04069 -0.143  -27.66                                                                                                          scale_maxabs(scale_l2(zscore(intrabar_volatility:sum)))
+     3  0.03747 -0.03747 -0.137  -26.38                                                                                            signed_log1p(ts_sum(signed_log1p(intrabar_volatility:min), window=2))
+     3  0.03736  0.03736  0.153   29.59                                                                                                            ts_min(neg(rank(intrabar_volatility:last)), window=3)
+     3  0.03617 -0.03617 -0.149  -28.79                                                                                                     ts_max(scale_l2(zscore(intrabar_volatility:sum)), window=48)
+     1  0.03596 -0.03596 -0.138  -26.59                                                                                                                                    rank(intrabar_volatility:max)
+     2  0.03596 -0.03596 -0.138  -26.59                                                                                                                    winsorize(winsorize(intrabar_volatility:max))
+     3  0.03562 -0.03562 -0.121  -23.34                                                                                                   ts_min(scale_l2(winsorize(intrabar_volatility:sum)), window=8)
+     2  0.03357  0.03357  0.138   26.56                                                                                                                              neg(rank(intrabar_volatility:last))
+     3  0.03292  0.03292  0.139   26.72 greater(ts_corr(ts_var(average_trade_quote:mean, window=72), winsorize(average_trade_quote:std), window=24), ts_max(zscore(intrabar_volatility:mean), window=2))
+     3  0.03146 -0.03146 -0.151  -29.09                                                          ts_beta(scale_l2(zscore(intrabar_volatility:sum)), sqrt(winsorize(intrabar_volatility:sum)), window=48)
+     3  0.02932  0.02932  0.099   18.97                                                                                                          ts_sum(neg(rank(intrabar_volatility:last)), window=240)
+     2  0.02692 -0.02692 -0.123  -23.72                                                                               sub(zscore(intrabar_volatility:sum), ts_zscore(trades_per_volume:mean, window=72))
+... and 8 more accepted alphas in Alpha Pool
+
+Mean fitness: 0.0313  |  Mean |IC|: 0.0313
+Alphas by depth: {1: 6, 2: 12, 3: 10}
+
+funnel: {"proposed": 760, "evaluated": 711, "accepted": 28, "rejected": {"unhealthy:constant_cross_section": 44, "redundant": 55, "unhealthy:all_nan": 3, "unhealthy:too_many_nan": 2, "low_fitness": 1}, "by_depth": {"1": 6, "2": 12, "3": 10}}
+Alpha Pool saved -> storage\runs_multi_universe\seed555_Universe50_2021-2026\alpha_pool.csv and storage\runs_multi_universe\seed555_Universe50_2021-2026\alpha_pool.json
+artifacts -> storage\runs_multi_universe\seed555_Universe50_2021-2026
+total 2434s
+2026-10-05 01:39:59,213 INFO Evaluating Alpha Pool with 28 alphas
+2026-10-05 01:39:59,213 INFO Universe: Universe50_2021-2026 | Freq: 1h
+2026-10-05 01:39:59,213 INFO IS: 2022-01-01 -> 2026-03-31 | OOS: 2026-04-01 -> 2026-09-29
+2026-10-05 01:40:09,128 INFO Evaluating individual alpha panels and backtests across Alpha Pool...
+2026-10-05 01:42:16,238 INFO Running downstream qualification funnel...
+2026-10-05 01:43:12,473 INFO Saved Qualified Alphas (2) -> storage\runs_multi_universe\seed555_Universe50_2021-2026\qualified_alphas.csv
+2026-10-05 01:43:12,475 INFO Executing comparative evaluation (Alpha Pool vs. Qualified Alphas)...
+2026-10-05 01:43:13,767 INFO Saved comparison metrics -> storage\runs_multi_universe\seed555_Universe50_2021-2026\comparison_metrics.csv
+2026-10-05 01:43:14,511 INFO Saved comparative equity plot -> storage\runs_multi_universe\seed555_Universe50_2021-2026\comparison_equity.png
+
+======================================================================
+EVALUATION SUMMARY: Universe50_2021-2026
+======================================================================
+Alpha Pool Size:      28
+Passed IC Filter:     28
+Passed Metric Filter: 2
+Qualified Alphas:     2
+
+=== COMPARATIVE METRICS (Alpha Pool vs. Qualified Alphas) ===
+          metric  alpha_pool_mean  alpha_pool_median  qualified_mean  qualified_median  alpha_pool_portfolio_oos  qualified_portfolio_oos
+     alpha_count          28.0000            28.0000          2.0000            2.0000                   28.0000                   2.0000
+      oos_sharpe           2.3900             2.2320          2.6370            2.6370                    2.3310                   2.8030
+      oos_abs_ic           0.0351             0.0370          0.0367            0.0367                       NaN                      NaN
+oos_total_return              NaN                NaN             NaN               NaN                    1.1290                   0.5200
+        oos_cagr              NaN                NaN             NaN               NaN                    3.5881                   1.3260
+oos_max_drawdown           0.5181             0.3322          0.2486            0.2486                    0.6815                   0.2675
+  oos_volatility              NaN                NaN             NaN               NaN                    0.9767                   0.3740
+    oos_turnover           0.3380             0.3555          0.2515            0.2515                    0.2338                   0.2586
+       is_sharpe           0.5850             0.5450          1.1090            1.1090                       NaN                      NaN
+       is_abs_ic           0.0313             0.0358          0.0240            0.0240                       NaN                      NaN
+
+=== TOP QUALIFIED ALPHAS ===
+ depth    is_ic  is_sharpe  oos_sharpe  oos_ic  turnover                                                                                              expression
+     3 -0.03146      1.138       1.954 0.03713      0.07 ts_beta(scale_l2(zscore(intrabar_volatility:sum)), sqrt(winsorize(intrabar_volatility:sum)), window=48)
+     2  0.01645      1.080       3.320 0.03623      0.65                                                            signed_rank(zscore(average_trade_quote:std))
+
+Evaluation completed in 195.3s
+Artifacts saved to storage\runs_multi_universe\seed555_Universe50_2021-2026

@@ -1,0 +1,5 @@
+Universe,Portfolio,Alpha Count,Cost (bps),Net Sharpe,Net Return,CAGR,Max Drawdown,Turnover,Margin
+Universe80,Alpha Pool,134,0.0,2.428,0.913,2.6979,0.4469,0.7522,2.79
+Universe80,Qualified Alphas,15,0.0,7.373,1.0546,3.2705,0.1155,1.2558,1.93
+Universe80,Alpha Pool,134,6.0,-0.18,-0.0676,-0.1316,0.8347,0.7522,-0.21
+Universe80,Qualified Alphas,15,6.0,-4.071,-0.5823,-0.828,0.5948,1.2558,-1.07

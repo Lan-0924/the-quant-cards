@@ -1,0 +1,16 @@
+{
+  "source": "shared/data/crypto_universe/config.py, shared/data/crypto_universe/universe.py",
+  "market": "Binance USDT-M perpetual futures",
+  "ranking": "Point-in-time monthly ranking by 30-day average daily dollar (quote) volume, using only data before the month start.",
+  "adv_window_days": 30,
+  "min_listing_age_days": 180,
+  "survivorship": "Inactive, settled and delisted symbols are included, so historical universes contain assets that later disappeared.",
+  "hysteresis": "A symbol enters when its rank is at or better than the entry rank and an incumbent stays until its rank is worse than the exit rank, so a universe can hold more or fewer names than its nominal size.",
+  "rebalance": "Membership is fixed for each calendar month (UTC) and applied to every hourly bar of that month; data of non-members is masked out (NaN).",
+  "universes": {
+    "U20": {"stem": "Universe20", "entry_rank": 20, "exit_rank": 25},
+    "U50": {"stem": "Universe50", "entry_rank": 50, "exit_rank": 60},
+    "U80": {"stem": "Universe80", "entry_rank": 80, "exit_rank": 95},
+    "U100": {"stem": "Universe100", "entry_rank": 100, "exit_rank": 120}
+  }
+}

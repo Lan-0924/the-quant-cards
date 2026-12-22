@@ -1,0 +1,8 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+4adbafb6d7420934,"ts_mean(scale_l2(buy_quote_ratio:min), window=8)",-1.0,2,-0.01972,1.394,2.771,0.228,0.195,2.013,0.01498,0.0
+9f7e274dc608173a,"mul(zscore(buy_quote_ratio:min), signed_rank(average_trade_size:min))",-1.0,2,-0.01921,1.855,1.901,1.103,0.249,2.839,0.01747,0.547
+a706ec8fb4fc4187,rank(sell_quote_ratio:std),1.0,1,0.01783,2.21,2.438,0.874,0.11,1.764,0.01326,0.661
+ab9f3954c81bc966,rank(winsorize(sell_quote_ratio:last)),1.0,2,0.01642,4.288,4.684,1.302,0.182,1.586,0.01026,0.116
+3503f4e6d93359f8,"add(scale_l1(average_trade_quote:std), scale_l2(buy_quote_ratio:max))",1.0,2,0.01342,1.488,1.478,0.986,0.202,0.948,0.0183,0.454
+18fbd91275e4366c,"ts_rank(signed_rank(buy_quote_ratio:min), window=72)",-1.0,2,-0.01147,1.911,1.513,1.238,0.177,3.327,0.01072,0.692
+7aa50e9026620ba1,"ts_corr(scale_l2(average_trade_size:min), scale_l1(low:min), window=24)",-1.0,2,-0.01042,1.424,2.565,0.261,0.135,-0.742,-0.00121,0.081

@@ -1,0 +1,16 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+c6a8e6ff6b644721,"ts_rank(zscore(body_ratio:last), window=72)",-1.0,2,-0.02385,3.26,4.605,1.336,0.232,3.1,0.0272,0.0
+b34982edffef6344,log(signed_sqrt(taker_buy_ratio:last)),-1.0,2,-0.01524,2.395,2.745,1.393,0.296,-0.622,0.00927,0.419
+f785b9fa038d5425,"less(winsorize(true_range:max), zscore(taker_buy_ratio:last))",-1.0,2,-0.02141,2.276,2.969,0.944,0.297,2.122,0.01622,0.665
+4e9776f55544bbe7,"greater(zscore(zscore(body_ratio:last)), rank(scale_l2(body_ratio:last)))",-1.0,3,-0.02227,2.112,2.912,1.07,0.398,-0.169,0.02301,0.697
+f5906e9406d0bde0,"ts_max(rank(zscore(log_return:sum)), window=3)",-1.0,3,-0.04847,2.061,3.526,0.692,0.399,2.598,0.04377,0.091
+346a9f09c5790cbd,"sub(rank(simple_return:sum), scale_l2(vwap:mean))",-1.0,2,-0.0432,2.036,2.66,1.171,0.371,1.628,0.04535,0.31
+3d6662bdb6024337,"ts_delta(scale_maxabs(body_ratio:last), window=24)",-1.0,2,-0.0185,1.982,2.309,1.4,0.236,1.847,0.02097,0.668
+17e6ee262088c443,"ts_median(signed_log1p(order_imbalance:last), window=2)",-1.0,2,-0.01109,1.902,2.281,0.986,0.418,0.649,0.00362,0.691
+452ae85cd2aaa629,"ts_decay_linear(add(winsorize(sell_quote_ratio:last), scale_l2(average_trade_quote:std)), window=2)",1.0,3,0.02771,1.626,2.7,0.601,0.264,0.028,0.02604,0.475
+71fb83a7a8d6b622,"add(neg(signed_rank(quote_imbalance:max)), scale_l2(zscore(simple_return:mean)))",-1.0,3,-0.02737,1.471,1.739,1.243,0.313,0.897,0.01787,0.393
+0e73f1c3c7f5760b,"ts_sum(zscore(zscore(body_ratio:last)), window=3)",-1.0,3,-0.01591,1.462,1.913,0.814,0.364,1.09,0.00981,0.534
+d517ab5971194b84,"ts_delta(zscore(zscore(simple_return:sum)), window=12)",-1.0,3,-0.02974,1.347,1.677,1.431,0.479,0.299,0.03113,0.514
+89590dc57786ff0d,winsorize(signed_rank(average_trade_quote:std)),1.0,2,0.02437,1.146,1.539,0.613,0.198,0.3,0.03469,0.612
+71b25007bee9c7e5,"less(ts_log_return(volume_per_trade:sum, window=8), zscore(average_trade_quote:std))",1.0,2,0.0203,1.103,1.441,0.534,0.255,-1.145,0.02172,0.686
+9cea1bf8cfc3ca9d,"add(signed_rank(ts_median(close:sum, window=48)), scale_maxabs(signed_log1p(volume:last)))",1.0,3,0.01519,1.022,2.119,0.208,0.259,-0.167,0.02488,0.465

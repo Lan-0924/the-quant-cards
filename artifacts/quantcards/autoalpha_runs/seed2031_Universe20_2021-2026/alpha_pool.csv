@@ -1,0 +1,32 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+5351cdb5cac1d03f,"sqrt(ts_median(winsorize(simple_return:sum), window=2))",-1.0,3,0.05672,-0.05672,-0.145,-24.81,29267,['simple_return']
+0a099109503ae7ed,"mul(log(winsorize(simple_return:mean)), demean(winsorize(simple_return:sum)))",1.0,3,0.05669,0.05669,0.145,24.77,29316,['simple_return']
+e1c202f9eb3ff894,log(signed_rank(simple_return:sum)),-1.0,2,0.0563,-0.0563,-0.143,-24.56,29316,['simple_return']
+5ce946469732bacc,log(winsorize(simple_return:mean)),-1.0,2,0.05624,-0.05624,-0.143,-24.53,29316,['simple_return']
+24668a98f38beb8f,"sqrt(add(signed_rank(volume_per_range:last), zscore(simple_return:mean)))",-1.0,3,0.04726,-0.04726,-0.158,-30.52,37200,"['simple_return', 'volume_per_range']"
+1ff40355510d28cd,"ts_median(winsorize(simple_return:sum), window=2)",-1.0,2,0.04646,-0.04646,-0.163,-31.44,37199,['simple_return']
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+e34461d0ee7c47f8,signed_rank(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+6f52bcc36ba6b20c,demean(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+c0555d69d85b1df9,scale_l1(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+1eb54154582d1969,rank(simple_return:max),-1.0,1,0.03951,-0.03951,-0.121,-23.28,37200,['simple_return']
+f802f5a167f7a786,zscore(simple_return:max),-1.0,1,0.03951,-0.03951,-0.121,-23.28,37200,['simple_return']
+551eee761389d51f,demean(simple_return:max),-1.0,1,0.03951,-0.03951,-0.121,-23.28,37200,['simple_return']
+113f5ee50c719cdd,scale_l1(simple_return:max),-1.0,1,0.03951,-0.03951,-0.121,-23.28,37200,['simple_return']
+8c08531cbbccb3e4,scale_l2(simple_return:max),-1.0,1,0.03951,-0.03951,-0.121,-23.28,37200,['simple_return']
+61bc9ab8d539afd8,signed_rank(signed_log1p(zscore(simple_return:std))),-1.0,3,0.03694,-0.03694,-0.104,-20.03,37200,['simple_return']
+3e62ec04e440723d,"ts_std(zscore(winsorize(simple_return:mean)), window=24)",-1.0,3,0.03521,-0.03521,-0.13,-24.98,37177,['simple_return']
+396d945d74f419ef,"ts_corr(demean(winsorize(simple_return:sum)), add(signed_rank(volume_per_range:last), sign(body_ratio:mean)), window=240)",-1.0,3,0.03023,-0.03023,-0.08,-15.29,36961,"['body_ratio', 'simple_return', 'volume_per_range']"
+71fb83a7a8d6b622,"add(neg(signed_rank(quote_imbalance:max)), scale_l2(zscore(simple_return:mean)))",-1.0,3,0.02737,-0.02737,-0.114,-21.97,37200,"['quote_imbalance', 'simple_return']"
+8ca9ec87adfc678a,"ts_sum(scale_l2(zscore(simple_return:mean)), window=24)",-1.0,3,0.02562,-0.02562,-0.092,-17.82,37177,['simple_return']
+8b87d8b84daee03c,signed_sqrt(zscore(body_ratio:last)),-1.0,2,0.02417,-0.02417,-0.102,-19.64,37199,['body_ratio']
+af296e0e6126d5d1,"ts_rank(scale_maxabs(body_ratio:last), window=24)",-1.0,2,0.02313,-0.02313,-0.098,-18.84,37153,['body_ratio']
+fb18dda5a8bb562e,"add(signed_rank(volume_per_range:last), sign(body_ratio:mean))",-1.0,2,0.02243,-0.02243,-0.087,-16.8,37200,"['body_ratio', 'volume_per_range']"
+334ff7195a2f9450,"less(winsorize(lower_shadow_ratio:mean), zscore(body_ratio:last))",-1.0,2,0.02121,-0.02121,-0.092,-17.69,37199,"['body_ratio', 'lower_shadow_ratio']"
+18e1adbfd798eadc,sqrt(scale_l2(volume_per_range:last)),-1.0,2,0.01912,-0.01912,-0.069,-13.26,37199,['volume_per_range']
+4bd12bb20e0b1d29,rank(scale_l2(volume_per_range:last)),-1.0,2,0.01912,-0.01912,-0.069,-13.26,37199,['volume_per_range']
+864b234845d7f069,neg(winsorize(volume_per_range:last)),1.0,2,0.01912,0.01912,0.069,13.26,37199,['volume_per_range']
+d40f2af4b05e412a,"ts_min(scale_l2(volume_per_range:last), window=48)",-1.0,2,0.01835,-0.01835,-0.065,-12.61,37105,['volume_per_range']
+f9ab45c8b075df70,"mul(winsorize(volume_per_range:last), winsorize(body_ratio:last))",-1.0,2,0.01578,-0.01578,-0.061,-11.85,37199,"['body_ratio', 'volume_per_range']"
+c5ac0285bccc7577,neg(scale_l2(signed_rank(order_imbalance:mean))),1.0,3,0.0104,0.0104,0.046,8.87,37200,['order_imbalance']
+134c5d3c5424e4cc,abs(signed_rank(quote_imbalance:last)),1.0,2,0.00521,0.00521,0.024,4.63,37199,['quote_imbalance']

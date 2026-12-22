@@ -1,0 +1,33 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+81f6a5437761750e,"log(mul(winsorize(simple_return:sum), signed_rank(quote_per_range:min)))",-1.0,3,0.05725,-0.05725,-0.143,-24.52,29312,"['quote_per_range', 'simple_return']"
+99ca818f47b6e427,rank(log(sqrt(simple_return:sum))),-1.0,3,0.0563,-0.0563,-0.143,-24.56,29316,['simple_return']
+93ff9780a802da46,sqrt(winsorize(simple_return:mean)),-1.0,2,0.05624,-0.05624,-0.143,-24.53,29316,['simple_return']
+cf000f668a37f796,log(winsorize(simple_return:sum)),-1.0,2,0.05624,-0.05624,-0.143,-24.53,29316,['simple_return']
+e026eae6fc84106c,"ts_decay_linear(zscore(winsorize(simple_return:mean)), window=8)",-1.0,3,0.04806,-0.04806,-0.173,-33.41,37193,['simple_return']
+a54a0e3cdfc23e6b,"winsorize(ts_mean(winsorize(simple_return:mean), window=2))",-1.0,3,0.04646,-0.04646,-0.163,-31.44,37199,['simple_return']
+db36278678071331,"ts_max(winsorize(simple_return:mean), window=3)",-1.0,2,0.04633,-0.04633,-0.162,-31.2,37198,['simple_return']
+be07562df16132b2,"add(scale_maxabs(zscore(log_return:max)), scale_maxabs(signed_rank(simple_return:sum)))",-1.0,3,0.04503,-0.04503,-0.164,-31.63,37200,"['log_return', 'simple_return']"
+fb7c614e19a0a51c,"ts_mean(scale_l2(simple_return:sum), window=2)",-1.0,2,0.04355,-0.04355,-0.16,-30.89,37199,['simple_return']
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+e34461d0ee7c47f8,signed_rank(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+6f52bcc36ba6b20c,demean(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+c0555d69d85b1df9,scale_l1(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+338b5d1eec2c9c8c,demean(log_return:mean),-1.0,1,0.04224,-0.04224,-0.149,-28.66,37200,['log_return']
+120503cfd111a703,"ts_mean(zscore(log_return:max), window=8)",-1.0,2,0.042,-0.042,-0.115,-22.25,37193,['log_return']
+ad33eace85231267,"add(signed_rank(simple_return:sum), signed_rank(adv:std))",-1.0,2,0.04181,-0.04181,-0.159,-30.72,37200,"['adv', 'simple_return']"
+cc99c0e094697595,"signed_rank(add(signed_rank(simple_return:sum), signed_rank(adv:std)))",-1.0,3,0.04181,-0.04181,-0.159,-30.72,37200,"['adv', 'simple_return']"
+18c0dd324864f84a,"mul(signed_rank(simple_return:sum), signed_log1p(adv:std))",-1.0,2,0.04155,-0.04155,-0.145,-27.94,37200,"['adv', 'simple_return']"
+9f130eb75ead9e4a,neg(signed_sqrt(zscore(log_return:max))),1.0,3,0.03951,0.03951,0.121,23.28,37200,['log_return']
+7d366e7e3ce17b1c,"mul(winsorize(simple_return:sum), signed_rank(quote_per_range:min))",-1.0,2,0.0381,-0.0381,-0.134,-25.85,37194,"['quote_per_range', 'simple_return']"
+169c365d8e323924,"add(signed_rank(simple_return:sum), zscore(adv:std))",-1.0,2,0.03689,-0.03689,-0.139,-26.88,37200,"['adv', 'simple_return']"
+e3600aa68f324453,"ts_mean(zscore(log_return:sum), window=8)",-1.0,2,0.03652,-0.03652,-0.133,-25.7,37193,['log_return']
+1e398cd30e49dc26,"mul(scale_maxabs(adv:mean), zscore(log_return:sum))",-1.0,2,0.0353,-0.0353,-0.139,-26.8,37200,"['adv', 'log_return']"
+616a70791d8202cf,"scale_l1(mul(scale_maxabs(adv:mean), zscore(log_return:sum)))",-1.0,3,0.0353,-0.0353,-0.139,-26.8,37200,"['adv', 'log_return']"
+3e62ec04e440723d,"ts_std(zscore(winsorize(simple_return:mean)), window=24)",-1.0,3,0.03521,-0.03521,-0.13,-24.98,37177,['simple_return']
+5f6b0e66dc870a39,"ts_max(scale_l1(zscore(log_return:last)), window=8)",-1.0,3,0.03255,-0.03255,-0.129,-24.89,37185,['log_return']
+05c14a9766c01bba,"ts_zscore(winsorize(simple_return:sum), window=12)",-1.0,2,0.02523,-0.02523,-0.1,-19.2,37189,['simple_return']
+89aaf6b330cf74ec,"ts_var(scale_l2(adv:std), window=48)",-1.0,2,0.02071,-0.02071,-0.075,-14.43,37153,['adv']
+d047eaf859747bb7,signed_rank(signed_rank(adv:std)),-1.0,2,0.02066,-0.02066,-0.075,-14.39,37200,['adv']
+af13262879c6564e,"sub(sign(vwap:last), winsorize(adv:std))",1.0,2,0.02066,0.02066,0.075,14.39,37200,"['adv', 'vwap']"
+95bc6307b6b2bdb5,"ts_mean(signed_rank(quote_per_range:std), window=8)",-1.0,2,0.0162,-0.0162,-0.061,-11.7,37193,['quote_per_range']
+0ba337c5db25c82c,"scale_l1(ts_mean(zscore(dollar_volume:std), window=8))",1.0,3,0.00523,0.00523,0.021,4.03,37193,['dollar_volume']

@@ -1,0 +1,4 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+6b87eba256198557,"mul(signed_log1p(winsorize(volume:sum)), scale_l2(winsorize(taker_buy_ratio:last)))",-1.0,3,-0.02214,1.49,1.461,1.016,0.456,0.947,0.01756,0.0
+e0872ab75728610c,"ts_corr(signed_sqrt(signed_rank(volume:last)), scale_l1(signed_rank(num_trades:last)), window=72)",-1.0,3,-0.01773,1.144,3.899,0.07,0.286,1.634,0.01963,0.063
+4667dab3d3725742,"ts_rank(zscore(taker_buy_ratio:last), window=12)",-1.0,2,-0.01351,2.085,1.876,1.33,0.453,0.772,0.009,0.648

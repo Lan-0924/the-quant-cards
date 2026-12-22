@@ -1,0 +1,66 @@
+{
+  "dataset": "qc_binance_usdm_pv_1h",
+  "source": "shared/features/price_volume.py (features on 5-minute Binance USDT-M klines) + shared/data/matrix.py (5m -> 1h aggregation)",
+  "eps": "EPS = 1e-12, added to denominators in shared/features/price_volume.py",
+  "computation_note": "Every datafield is computed on 5-minute klines and then aggregated to the 1-hour research grid. A value stamped t aggregates the 5-minute bars in [t, t+1h) (closed='left', label='left'). For example simple_return:last is the return of the last 5-minute bar of the hour, not the hourly return.",
+  "aggregations": {
+    "last": "Last valid 5-minute value inside [t, t+1h). Default when no aggregation is written (close == close:last).",
+    "first": "First valid 5-minute value inside [t, t+1h). Available for open only.",
+    "mean": "Mean of the valid 5-minute values inside the hour.",
+    "min": "Minimum of the valid 5-minute values inside the hour.",
+    "max": "Maximum of the valid 5-minute values inside the hour.",
+    "std": "Sample standard deviation (pandas default, ddof=1) of the valid 5-minute values inside the hour; NaN with fewer than two values.",
+    "sum": "Sum of the valid 5-minute values inside the hour; NaN when the hour has no valid value."
+  },
+  "categories": {
+    "raw": "Binance kline columns",
+    "price": "Candle geometry",
+    "returns": "Bar-over-bar returns",
+    "volume": "Volume and liquidity",
+    "order_flow": "Taker buy/sell order flow",
+    "activity": "Trade-count activity",
+    "volatility": "Range and volatility"
+  },
+  "fields": [
+    {"name": "open", "category": "raw", "unit": "price (quote currency, USDT)", "formula": "open", "inputs": ["open"], "description": "Opening price of the 5-minute kline.", "aggregations": ["first", "last", "max", "mean", "min", "std", "sum"]},
+    {"name": "high", "category": "raw", "unit": "price (quote currency, USDT)", "formula": "high", "inputs": ["high"], "description": "Highest traded price of the 5-minute kline. high:max is the hourly high.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "low", "category": "raw", "unit": "price (quote currency, USDT)", "formula": "low", "inputs": ["low"], "description": "Lowest traded price of the 5-minute kline. low:min is the hourly low.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "close", "category": "raw", "unit": "price (quote currency, USDT)", "formula": "close", "inputs": ["close"], "description": "Closing price of the 5-minute kline. close:last is the hourly close (the series simulation PnL is computed from).", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "volume", "category": "raw", "unit": "base-asset units", "formula": "volume", "inputs": ["volume"], "description": "Traded volume of the 5-minute kline in base-asset units. volume:sum is the hourly volume.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "quote_volume", "category": "raw", "unit": "quote currency (USDT)", "formula": "quote_volume", "inputs": ["quote_volume"], "description": "Traded volume of the 5-minute kline in quote currency. quote_volume:sum is the hourly quote volume.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "num_trades", "category": "raw", "unit": "trades", "formula": "num_trades", "inputs": ["num_trades"], "description": "Number of trades in the 5-minute kline. num_trades:sum is the hourly trade count.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+
+    {"name": "typical_price", "category": "price", "unit": "price (quote currency, USDT)", "formula": "(high + low + close) / 3", "inputs": ["high", "low", "close"], "description": "Typical price of the 5-minute kline.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "weighted_close", "category": "price", "unit": "price (quote currency, USDT)", "formula": "(high + low + 2 * close) / 4", "inputs": ["high", "low", "close"], "description": "Close-weighted price of the 5-minute kline.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "body_ratio", "category": "price", "unit": "dimensionless, in [-1, 1]", "formula": "(close - open) / (high - low + EPS)", "inputs": ["open", "high", "low", "close"], "description": "Signed candle body as a fraction of the candle range. Positive for up-candles.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "upper_shadow_ratio", "category": "price", "unit": "dimensionless, in [0, 1]", "formula": "(high - max(open, close)) / (high - low + EPS)", "inputs": ["open", "high", "low", "close"], "description": "Upper wick as a fraction of the candle range.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "lower_shadow_ratio", "category": "price", "unit": "dimensionless, in [0, 1]", "formula": "(min(open, close) - low) / (high - low + EPS)", "inputs": ["open", "high", "low", "close"], "description": "Lower wick as a fraction of the candle range.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+
+    {"name": "simple_return", "category": "returns", "unit": "fraction", "formula": "(close - prev_close) / (prev_close + EPS)", "inputs": ["close"], "description": "Simple return of one 5-minute bar (prev_close is the previous 5-minute close of the same symbol). simple_return:sum is the sum of the hour's 5-minute returns, an approximation of the hourly return.", "aggregations": ["last", "max", "mean", "min", "std", "sum"], "notes": "The first bar of each symbol's history has no previous close and is NaN."},
+    {"name": "log_return", "category": "returns", "unit": "log return", "formula": "log(max(close, EPS) / max(prev_close, EPS))", "inputs": ["close"], "description": "Log return of one 5-minute bar. When all twelve 5-minute bars of the hour are present, log_return:sum equals the hourly log return log(close_t / close_{t-1h}).", "aggregations": ["last", "max", "mean", "min", "std", "sum"], "notes": "The first bar of each symbol's history is NaN."},
+
+    {"name": "dollar_volume", "category": "volume", "unit": "quote currency (USDT)", "formula": "close * volume", "inputs": ["close", "volume"], "description": "Close price times base volume of the 5-minute bar.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "vwap", "category": "volume", "unit": "price (quote currency, USDT)", "formula": "sum_288(typical_price * volume) / (sum_288(volume) + EPS)", "inputs": ["high", "low", "close", "volume"], "description": "Rolling volume-weighted average of the typical price over the last 288 five-minute bars (1 day), including the current bar.", "aggregations": ["last", "max", "mean", "min", "std", "sum"], "notes": "Rolling window with min_periods = 288: NaN for the first day of each symbol's history."},
+    {"name": "adv", "category": "volume", "unit": "base-asset units per day", "formula": "sum_5760(volume) / 20", "inputs": ["volume"], "description": "Average daily base volume over the last 20 days (5760 five-minute bars), including the current bar.", "aggregations": ["last", "max", "mean", "min", "std", "sum"], "notes": "Rolling window with min_periods = 5760: NaN for the first 20 days of each symbol's history."},
+    {"name": "average_trade_size", "category": "volume", "unit": "base-asset units per trade", "formula": "volume / (num_trades + EPS)", "inputs": ["volume", "num_trades"], "description": "Average trade size in base units. Same formula as volume_per_trade.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "average_trade_quote", "category": "volume", "unit": "quote currency (USDT) per trade", "formula": "quote_volume / (num_trades + EPS)", "inputs": ["quote_volume", "num_trades"], "description": "Average trade size in quote currency. Same formula as quote_per_trade.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "volume_per_range", "category": "volume", "unit": "base-asset units per unit of price range", "formula": "volume / (high - low + EPS)", "inputs": ["volume", "high", "low"], "description": "Base volume traded per unit of the 5-minute price range.", "aggregations": ["last", "max", "mean", "min", "std", "sum"], "notes": "Very large when high == low (denominator is EPS)."},
+    {"name": "quote_per_range", "category": "volume", "unit": "quote currency per unit of price range", "formula": "quote_volume / (high - low + EPS)", "inputs": ["quote_volume", "high", "low"], "description": "Quote volume traded per unit of the 5-minute price range.", "aggregations": ["last", "max", "mean", "min", "std", "sum"], "notes": "Very large when high == low (denominator is EPS)."},
+
+    {"name": "taker_buy_ratio", "category": "order_flow", "unit": "dimensionless, in [0, 1]", "formula": "taker_buy_base / (volume + EPS)", "inputs": ["taker_buy_base", "volume"], "description": "Share of base volume bought by takers.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "taker_sell_ratio", "category": "order_flow", "unit": "dimensionless, in [0, 1]", "formula": "(volume - taker_buy_base) / (volume + EPS)", "inputs": ["taker_buy_base", "volume"], "description": "Share of base volume sold by takers.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "buy_quote_ratio", "category": "order_flow", "unit": "dimensionless, in [0, 1]", "formula": "taker_buy_quote / (quote_volume + EPS)", "inputs": ["taker_buy_quote", "quote_volume"], "description": "Share of quote volume bought by takers.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "sell_quote_ratio", "category": "order_flow", "unit": "dimensionless, in [0, 1]", "formula": "(quote_volume - taker_buy_quote) / (quote_volume + EPS)", "inputs": ["taker_buy_quote", "quote_volume"], "description": "Share of quote volume sold by takers.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "order_imbalance", "category": "order_flow", "unit": "dimensionless, in [-1, 1]", "formula": "(taker_buy_base - taker_sell_base) / (taker_buy_base + taker_sell_base + EPS), taker_sell_base = volume - taker_buy_base", "inputs": ["taker_buy_base", "volume"], "description": "Taker buy minus taker sell base volume, normalised by their total.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "quote_imbalance", "category": "order_flow", "unit": "dimensionless, in [-1, 1]", "formula": "(taker_buy_quote - taker_sell_quote) / (taker_buy_quote + taker_sell_quote + EPS), taker_sell_quote = quote_volume - taker_buy_quote", "inputs": ["taker_buy_quote", "quote_volume"], "description": "Taker buy minus taker sell quote volume, normalised by their total.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "buy_sell_ratio", "category": "order_flow", "unit": "dimensionless, >= 0", "formula": "taker_buy_base / (taker_sell_base + EPS), taker_sell_base = volume - taker_buy_base", "inputs": ["taker_buy_base", "volume"], "description": "Taker buy base volume divided by taker sell base volume.", "aggregations": ["last", "max", "mean", "min", "std", "sum"], "notes": "Very large when there is no taker selling in the bar (denominator is EPS)."},
+
+    {"name": "trades_per_volume", "category": "activity", "unit": "trades per base-asset unit", "formula": "num_trades / (volume + EPS)", "inputs": ["num_trades", "volume"], "description": "Number of trades per unit of base volume.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "volume_per_trade", "category": "activity", "unit": "base-asset units per trade", "formula": "volume / (num_trades + EPS)", "inputs": ["volume", "num_trades"], "description": "Base volume per trade. Same formula as average_trade_size.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "quote_per_trade", "category": "activity", "unit": "quote currency (USDT) per trade", "formula": "quote_volume / (num_trades + EPS)", "inputs": ["quote_volume", "num_trades"], "description": "Quote volume per trade. Same formula as average_trade_quote.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+
+    {"name": "true_range", "category": "volatility", "unit": "price (quote currency, USDT)", "formula": "max(high - low, |high - prev_close|, |low - prev_close|)", "inputs": ["high", "low", "close"], "description": "True range of the 5-minute bar.", "aggregations": ["last", "max", "mean", "min", "std", "sum"], "notes": "On the first bar of a symbol prev_close is missing; numpy's maximum then propagates NaN."},
+    {"name": "intrabar_volatility", "category": "volatility", "unit": "fraction of close", "formula": "(high - low) / (close + EPS)", "inputs": ["high", "low", "close"], "description": "5-minute range relative to the close.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]},
+    {"name": "body_volatility", "category": "volatility", "unit": "fraction of close", "formula": "|close - open| / (close + EPS)", "inputs": ["open", "close"], "description": "Absolute candle body relative to the close.", "aggregations": ["last", "max", "mean", "min", "std", "sum"]}
+  ]
+}

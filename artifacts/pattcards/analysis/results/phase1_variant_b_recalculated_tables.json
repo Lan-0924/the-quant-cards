@@ -1,0 +1,451 @@
+{
+  "table5": {
+    "Metric": [
+      "Executed Trades (N)",
+      "Long / Short Trades",
+      "Win Rate (net 6 bps)",
+      "Mean Net Return (bps)",
+      "Mean Gross Return (bps)",
+      "Profit Factor",
+      "Total Arithmetic Return Sum (%)",
+      "Average Duration (All bars)",
+      "Average Duration (Winners bars)",
+      "Average Duration (Losers bars)",
+      "Compounded Total Return (%)",
+      "Annualized Sharpe Ratio",
+      "Maximum Drawdown (%)",
+      "Annualized Volatility (%)",
+      "Mean Hourly Turnover",
+      "Mean Portfolio Exposure",
+      "Trade-Level Breakeven Fee (bps)",
+      "Portfolio-Level Breakeven Fee (bps)"
+    ],
+    "Baseline": [
+      "176 (100.0%)",
+      "85 / 91",
+      "42.05%",
+      "-8.33 bps",
+      "-2.33 bps",
+      "0.915",
+      "-14.67%",
+      "11.21",
+      "14.5",
+      "8.8",
+      "-15.44%",
+      "-0.466",
+      "34.31%",
+      "47.75%",
+      "0.0701",
+      "0.3139",
+      "< 0 bps (-2.33)",
+      "< 0 bps"
+    ],
+    "Accepted": [
+      "76 (43.18%)",
+      "35 / 41",
+      "43.42%",
+      "+20.57 bps",
+      "+26.57 bps",
+      "1.220",
+      "+15.63%",
+      "11.66",
+      "14.5",
+      "9.5",
+      "+13.41%",
+      "0.853",
+      "23.24%",
+      "38.06%",
+      "0.0333",
+      "0.1609",
+      "26.57 bps",
+      "23.28 bps"
+    ],
+    "Rejected": [
+      "100 (56.82%)",
+      "50 / 50",
+      "41.00%",
+      "-30.30 bps",
+      "-24.30 bps",
+      "0.704",
+      "-30.30%",
+      "10.87",
+      "14.5",
+      "8.4",
+      "-24.21%",
+      "-1.546",
+      "25.24%",
+      "32.54%",
+      "0.0402",
+      "0.1843",
+      "< 0 bps (-24.30)",
+      "< 0 bps"
+    ],
+    "Net Delta (Acc - Base)": [
+      "-100 trades",
+      "Balanced",
+      "+1.38 pp",
+      "+28.90 bps",
+      "+28.90 bps",
+      "+0.304",
+      "+30.30 pp",
+      "+0.45",
+      "-0.0",
+      "+0.7",
+      "+28.85 pp",
+      "+1.319",
+      "-11.07 pp",
+      "-9.69 pp",
+      "-52.5%",
+      "-48.7%",
+      "+26.57 bps",
+      "+23.28 bps"
+    ]
+  },
+  "table6": [
+    {
+      "Model / Benchmark": "Unfiltered Geometric Baseline",
+      "Selection Rule": "All Candidates",
+      "Trades (N)": "176 (100.0%)",
+      "Win Rate": "42.05%",
+      "Mean Net (bps)": "-8.33",
+      "Portfolio Ret (%)": "-15.44%",
+      "Sharpe": "-0.466"
+    },
+    {
+      "Model / Benchmark": "Random Filter N=76 (5th Pct)",
+      "Selection Rule": "Random N=76 Draw",
+      "Trades (N)": "76 (43.18%)",
+      "Win Rate": "35.53%",
+      "Mean Net (bps)": "-47.64",
+      "Portfolio Ret (%)": "-29.31%",
+      "Sharpe": "-2.042"
+    },
+    {
+      "Model / Benchmark": "Random Filter N=76 (Median)",
+      "Selection Rule": "Random N=76 Draw",
+      "Trades (N)": "76 (43.18%)",
+      "Win Rate": "42.11%",
+      "Mean Net (bps)": "-9.46",
+      "Portfolio Ret (%)": "-5.82%",
+      "Sharpe": "-0.219"
+    },
+    {
+      "Model / Benchmark": "Random Filter N=76 (95th Pct)",
+      "Selection Rule": "Random N=76 Draw",
+      "Trades (N)": "76 (43.18%)",
+      "Win Rate": "48.68%",
+      "Mean Net (bps)": "+29.02",
+      "Portfolio Ret (%)": "+21.91%",
+      "Sharpe": "1.481"
+    },
+    {
+      "Model / Benchmark": "1D CNN Confirmation Filter",
+      "Selection Rule": "tau >= 0.5259 (Seed 42)",
+      "Trades (N)": "76 (43.18%)",
+      "Win Rate": "43.42%",
+      "Mean Net (bps)": "+20.57",
+      "Portfolio Ret (%)": "+13.41%",
+      "Sharpe": "0.853"
+    },
+    {
+      "Model / Benchmark": "Classical Volume Heuristic",
+      "Selection Rule": "vol_z > 0.0 at Breakout",
+      "Trades (N)": "113 (64.20%)",
+      "Win Rate": "46.90%",
+      "Mean Net (bps)": "+1.37",
+      "Portfolio Ret (%)": "+2.79%",
+      "Sharpe": "0.331"
+    },
+    {
+      "Model / Benchmark": "Random Filter N=113 (Median)",
+      "Selection Rule": "Random N=113 Draw",
+      "Trades (N)": "113 (64.20%)",
+      "Win Rate": "41.59%",
+      "Mean Net (bps)": "-8.41",
+      "Portfolio Ret (%)": "-10.28%",
+      "Sharpe": "-0.330"
+    },
+    {
+      "Model / Benchmark": "Regular H&S (Shorts Only)",
+      "Selection Rule": "Pattern Type = HS",
+      "Trades (N)": "91 (51.70%)",
+      "Win Rate": "47.25%",
+      "Mean Net (bps)": "+4.56",
+      "Portfolio Ret (%)": "-6.08%",
+      "Sharpe": "-0.147"
+    },
+    {
+      "Model / Benchmark": "Inverse H&S (Longs Only)",
+      "Selection Rule": "Pattern Type = IHS",
+      "Trades (N)": "85 (48.30%)",
+      "Win Rate": "36.47%",
+      "Mean Net (bps)": "-22.14",
+      "Portfolio Ret (%)": "-12.21%",
+      "Sharpe": "-0.629"
+    }
+  ],
+  "table7_cost_sweep": [
+    {
+      "Fee (RT bps)": "0.00",
+      "Fee (Side bps)": "0.00",
+      "Mean Net (bps)": "+26.57",
+      "Profit Factor": "1.294",
+      "Portfolio Ret (%)": "+18.47%",
+      "Sharpe": "1.083",
+      "Max DD (%)": "22.14%"
+    },
+    {
+      "Fee (RT bps)": "2.00",
+      "Fee (Side bps)": "1.00",
+      "Mean Net (bps)": "+24.57",
+      "Profit Factor": "1.269",
+      "Portfolio Ret (%)": "+16.76%",
+      "Sharpe": "1.006",
+      "Max DD (%)": "22.51%"
+    },
+    {
+      "Fee (RT bps)": "4.00",
+      "Fee (Side bps)": "2.00",
+      "Mean Net (bps)": "+22.57",
+      "Profit Factor": "1.244",
+      "Portfolio Ret (%)": "+15.07%",
+      "Sharpe": "0.930",
+      "Max DD (%)": "22.88%"
+    },
+    {
+      "Fee (RT bps)": "6.00",
+      "Fee (Side bps)": "3.00",
+      "Mean Net (bps)": "+20.57",
+      "Profit Factor": "1.220",
+      "Portfolio Ret (%)": "+13.41%",
+      "Sharpe": "0.853",
+      "Max DD (%)": "23.24%"
+    },
+    {
+      "Fee (RT bps)": "8.00",
+      "Fee (Side bps)": "4.00",
+      "Mean Net (bps)": "+18.57",
+      "Profit Factor": "1.196",
+      "Portfolio Ret (%)": "+11.77%",
+      "Sharpe": "0.776",
+      "Max DD (%)": "23.61%"
+    },
+    {
+      "Fee (RT bps)": "10.00",
+      "Fee (Side bps)": "5.00",
+      "Mean Net (bps)": "+16.57",
+      "Profit Factor": "1.173",
+      "Portfolio Ret (%)": "+10.15%",
+      "Sharpe": "0.699",
+      "Max DD (%)": "23.97%"
+    },
+    {
+      "Fee (RT bps)": "12.00",
+      "Fee (Side bps)": "6.00",
+      "Mean Net (bps)": "+14.57",
+      "Profit Factor": "1.150",
+      "Portfolio Ret (%)": "+8.56%",
+      "Sharpe": "0.622",
+      "Max DD (%)": "24.33%"
+    },
+    {
+      "Fee (RT bps)": "14.00",
+      "Fee (Side bps)": "7.00",
+      "Mean Net (bps)": "+12.57",
+      "Profit Factor": "1.128",
+      "Portfolio Ret (%)": "+6.99%",
+      "Sharpe": "0.546",
+      "Max DD (%)": "24.68%"
+    },
+    {
+      "Fee (RT bps)": "16.00",
+      "Fee (Side bps)": "8.00",
+      "Mean Net (bps)": "+10.57",
+      "Profit Factor": "1.106",
+      "Portfolio Ret (%)": "+5.45%",
+      "Sharpe": "0.469",
+      "Max DD (%)": "25.04%"
+    },
+    {
+      "Fee (RT bps)": "18.00",
+      "Fee (Side bps)": "9.00",
+      "Mean Net (bps)": "+8.57",
+      "Profit Factor": "1.085",
+      "Portfolio Ret (%)": "+3.92%",
+      "Sharpe": "0.392",
+      "Max DD (%)": "25.39%"
+    },
+    {
+      "Fee (RT bps)": "20.00",
+      "Fee (Side bps)": "10.00",
+      "Mean Net (bps)": "+6.57",
+      "Profit Factor": "1.065",
+      "Portfolio Ret (%)": "+2.42%",
+      "Sharpe": "0.316",
+      "Max DD (%)": "25.75%"
+    },
+    {
+      "Fee (RT bps)": "23.28",
+      "Fee (Side bps)": "11.64",
+      "Mean Net (bps)": "+3.29",
+      "Profit Factor": "1.032",
+      "Portfolio Ret (%)": "+0.00%",
+      "Sharpe": "0.190",
+      "Max DD (%)": "26.32%"
+    },
+    {
+      "Fee (RT bps)": "26.57",
+      "Fee (Side bps)": "13.29",
+      "Mean Net (bps)": "+0.00",
+      "Profit Factor": "1.000",
+      "Portfolio Ret (%)": "-2.37%",
+      "Sharpe": "0.064",
+      "Max DD (%)": "26.90%"
+    },
+    {
+      "Fee (RT bps)": "30.00",
+      "Fee (Side bps)": "15.00",
+      "Mean Net (bps)": "-3.43",
+      "Profit Factor": "0.968",
+      "Portfolio Ret (%)": "-4.78%",
+      "Sharpe": "-0.067",
+      "Max DD (%)": "27.49%"
+    }
+  ],
+  "table7_margin_sweep": [
+    {
+      "Borrow APR": "0.0%",
+      "Portfolio Ret (%)": "+13.41%",
+      "Sharpe": "0.853",
+      "Max DD (%)": "23.24%"
+    },
+    {
+      "Borrow APR": "5.0%",
+      "Portfolio Ret (%)": "+13.13%",
+      "Sharpe": "0.840",
+      "Max DD (%)": "23.30%"
+    },
+    {
+      "Borrow APR": "10.0%",
+      "Portfolio Ret (%)": "+12.84%",
+      "Sharpe": "0.826",
+      "Max DD (%)": "23.37%"
+    },
+    {
+      "Borrow APR": "15.0%",
+      "Portfolio Ret (%)": "+12.56%",
+      "Sharpe": "0.813",
+      "Max DD (%)": "23.43%"
+    },
+    {
+      "Borrow APR": "20.0%",
+      "Portfolio Ret (%)": "+12.28%",
+      "Sharpe": "0.800",
+      "Max DD (%)": "23.49%"
+    }
+  ],
+  "table9_statistical_inference": [
+    {
+      "Estimator / Test": "Accepted Mean Return",
+      "Observed": "+20.57 bps",
+      "Sample Size": "76",
+      "95% CI": "[-43.84, 87.22] bps",
+      "p-value / Power": "---"
+    },
+    {
+      "Estimator / Test": "Rejected Mean Return",
+      "Observed": "-30.30 bps",
+      "Sample Size": "100",
+      "95% CI": "[-82.01, 19.22] bps",
+      "p-value / Power": "---"
+    },
+    {
+      "Estimator / Test": "Predictive Spread (Delta mu)",
+      "Observed": "+50.87 bps",
+      "Sample Size": "176",
+      "95% CI": "[-30.55, 133.49] bps",
+      "p-value / Power": "---"
+    },
+    {
+      "Estimator / Test": "Moving Block Bootstrap (L=5)",
+      "Observed": "+50.87 bps",
+      "Sample Size": "176",
+      "95% CI": "[-43.13, 141.65] bps",
+      "p-value / Power": "---"
+    },
+    {
+      "Estimator / Test": "Accepted Win Rate (Wilson)",
+      "Observed": "43.42%",
+      "Sample Size": "76",
+      "95% CI": "[32.86%, 54.61%]",
+      "p-value / Power": "---"
+    },
+    {
+      "Estimator / Test": "Welch's Two-Sample t-test",
+      "Observed": "t = 1.2004",
+      "Sample Size": "df = 149.55",
+      "95% CI": "---",
+      "p-value / Power": "p = 0.2319"
+    },
+    {
+      "Estimator / Test": "Two-Sample Permutation Test",
+      "Observed": "Delta mu = 50.87 bps",
+      "Sample Size": "10,000 resamples",
+      "95% CI": "---",
+      "p-value / Power": "p = 0.2160"
+    },
+    {
+      "Estimator / Test": "Mann-Whitney U Test (Ranks)",
+      "Observed": "U = 4045.0",
+      "Sample Size": "176",
+      "95% CI": "---",
+      "p-value / Power": "p = 0.4651"
+    },
+    {
+      "Estimator / Test": "Random Filter Permutation (N=76)",
+      "Observed": "Mean = +20.57 bps",
+      "Sample Size": "M = 1,000",
+      "95% CI": "---",
+      "p-value / Power": "p = 0.1050"
+    },
+    {
+      "Estimator / Test": "Paired Difference (CNN vs Volume)",
+      "Observed": "+19.20 bps",
+      "Sample Size": "10,000 resamples",
+      "95% CI": "[-33.28, 72.97] bps",
+      "p-value / Power": "p = 0.4820"
+    },
+    {
+      "Estimator / Test": "Cohen's d Effect Size",
+      "Observed": "d = 0.1860",
+      "Sample Size": "Pooled sigma = 273.52 bps",
+      "95% CI": "---",
+      "p-value / Power": "Small effect"
+    },
+    {
+      "Estimator / Test": "Post-Hoc Statistical Power",
+      "Observed": "---",
+      "Sample Size": "N1=76, N2=100",
+      "95% CI": "---",
+      "p-value / Power": "22.90% (two-sided)"
+    },
+    {
+      "Estimator / Test": "Required Sample Size (80% Power)",
+      "Observed": "---",
+      "Sample Size": "alpha = 0.05, two-sided",
+      "95% CI": "---",
+      "p-value / Power": "N = 454 / cohort"
+    }
+  ],
+  "s_acc": 293.52455974000117,
+  "s_rej": 257.33576358450927,
+  "s_pooled": 273.5221298968387,
+  "cohen_d": 0.18597965201326394,
+  "power_two_sided": 0.22901177397244055,
+  "p_val_welch": 0.23188626159190484,
+  "p_val_perm": 0.21597840215978403,
+  "p_val_mwu": 0.4651433517561985,
+  "p_val_rand76": 0.105,
+  "p_val_rand113": 0.263,
+  "p_val_paired_cnn_vol": 0.482
+}

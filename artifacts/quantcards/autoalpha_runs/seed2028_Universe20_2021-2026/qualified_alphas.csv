@@ -1,0 +1,2 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+55f73d9f1088bd32,"rank(mul(sqrt(body_ratio:last), signed_sqrt(intrabar_volatility:mean)))",-1.0,3,-0.04228,1.175,1.262,1.367,0.383,3.038,0.05042,0.0

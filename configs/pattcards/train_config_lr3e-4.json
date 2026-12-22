@@ -1,0 +1,18 @@
+{
+  "branch": "Branch A v2 (lr=3e-4)",
+  "dataset_path": "artifacts/pattcards/dataset/branch_a_universe20.npz",
+  "seed": 42,
+  "lookback": 64,
+  "in_channels": 7,
+  "num_filters": 32,
+  "dropout_rate": 0.25,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "batch_size": 64,
+  "epochs": 40,
+  "patience": 15,
+  "min_score_std": 0.015,
+  "device": "cpu",
+  "checkpoint_path": "artifacts/pattcards/cnn/checkpoints/branch_a_v2_lr3e-4_best.pt",
+  "log_path": "artifacts/pattcards/cnn/logs/training_lr3e-4.json"
+}

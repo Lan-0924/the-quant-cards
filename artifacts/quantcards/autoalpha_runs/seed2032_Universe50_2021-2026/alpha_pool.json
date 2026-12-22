@@ -1,0 +1,1092 @@
+{
+  "universe": "Universe50_2021-2026",
+  "seed": 2032,
+  "train_start": "2022-01-01",
+  "train_end": "2026-03-31",
+  "test_start": "2026-04-01",
+  "test_end": "2026-09-29",
+  "count": 27,
+  "by_depth": {
+    "1": 4,
+    "2": 13,
+    "3": 10
+  },
+  "alphas": [
+    {
+      "alpha_id": "079a2e4a81919ed0",
+      "expression": "ts_decay_linear(winsorize(log_return:mean), window=3)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.04786,
+      "ic": -0.04786,
+      "ic_ir": -0.228,
+      "t_stat": -44.05,
+      "observations": 37198,
+      "features": [
+        "log_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_decay_linear",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 3
+        }
+      }
+    },
+    {
+      "alpha_id": "0a686126b3f1be83",
+      "expression": "ts_max(rank(signed_rank(simple_return:sum)), window=5)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04523,
+      "ic": -0.04523,
+      "ic_ir": -0.269,
+      "t_stat": -51.95,
+      "observations": 37196,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 5
+        }
+      }
+    },
+    {
+      "alpha_id": "ab5889211a1253d4",
+      "expression": "ts_median(neg(winsorize(simple_return:sum)), window=2)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.04413,
+      "ic": 0.04413,
+      "ic_ir": 0.212,
+      "t_stat": 40.95,
+      "observations": 37199,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_median",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "neg",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 2
+        }
+      }
+    },
+    {
+      "alpha_id": "7dc32cb4866e05e9",
+      "expression": "ts_median(zscore(simple_return:sum), window=2)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.04336,
+      "ic": -0.04336,
+      "ic_ir": -0.214,
+      "t_stat": -41.25,
+      "observations": 37199,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_median",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 2
+        }
+      }
+    },
+    {
+      "alpha_id": "b8dcbdeb82bc796f",
+      "expression": "abs(ts_median(winsorize(simple_return:max), window=2))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04245,
+      "ic": -0.04245,
+      "ic_ir": -0.165,
+      "t_stat": -31.78,
+      "observations": 37199,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "abs",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_median",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "max"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 2
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "71ebea1a335cabc2",
+      "expression": "rank(simple_return:mean)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.04097,
+      "ic": -0.04097,
+      "ic_ir": -0.199,
+      "t_stat": -38.31,
+      "observations": 37200,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "simple_return",
+            "aggregation": "mean"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "6f52bcc36ba6b20c",
+      "expression": "demean(simple_return:mean)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.04097,
+      "ic": -0.04097,
+      "ic_ir": -0.199,
+      "t_stat": -38.31,
+      "observations": 37200,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "demean",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "simple_return",
+            "aggregation": "mean"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "c0555d69d85b1df9",
+      "expression": "scale_l1(simple_return:mean)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.04097,
+      "ic": -0.04097,
+      "ic_ir": -0.199,
+      "t_stat": -38.31,
+      "observations": 37200,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "scale_l1",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "simple_return",
+            "aggregation": "mean"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "201afcda6f9a6415",
+      "expression": "demean(log_return:sum)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.0408,
+      "ic": -0.0408,
+      "ic_ir": -0.198,
+      "t_stat": -38.13,
+      "observations": 37200,
+      "features": [
+        "log_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "demean",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "log_return",
+            "aggregation": "sum"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "1ce6b83f33a20b1a",
+      "expression": "abs(winsorize(simple_return:max))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.04034,
+      "ic": -0.04034,
+      "ic_ir": -0.168,
+      "t_stat": -32.37,
+      "observations": 37200,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "abs",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "max"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "78d60108760fa337",
+      "expression": "ts_decay_linear(less(zscore(log_return:sum), signed_rank(quote_volume:last)), window=2)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.03987,
+      "ic": 0.03987,
+      "ic_ir": 0.226,
+      "t_stat": 43.53,
+      "observations": 37199,
+      "features": [
+        "log_return",
+        "quote_volume"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_decay_linear",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "less",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "quote_volume",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 2
+        }
+      }
+    },
+    {
+      "alpha_id": "667b5de939b97c41",
+      "expression": "mul(signed_log1p(winsorize(log_return:sum)), ts_cov(ts_log_return(log_return:max, window=48), zscore(log_return:sum), window=240))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03823,
+      "ic": -0.03823,
+      "ic_ir": -0.166,
+      "t_stat": -31.94,
+      "observations": 36913,
+      "features": [
+        "log_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "mul",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_log1p",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "ts_cov",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_log_return",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "max"
+                  }
+                ],
+                "params": {
+                  "window": 48
+                }
+              },
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 240
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "14b734cdea3812fd",
+      "expression": "ts_max(zscore(simple_return:mean), window=24)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.03769,
+      "ic": -0.03769,
+      "ic_ir": -0.219,
+      "t_stat": -42.17,
+      "observations": 37177,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 24
+        }
+      }
+    },
+    {
+      "alpha_id": "2ded1b81c48bc1d0",
+      "expression": "ts_median(abs(simple_return:std), window=3)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.0376,
+      "ic": -0.0376,
+      "ic_ir": -0.137,
+      "t_stat": -26.33,
+      "observations": 37198,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_median",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "abs",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 3
+        }
+      }
+    },
+    {
+      "alpha_id": "ed9593300d10336c",
+      "expression": "less(zscore(log_return:sum), signed_rank(quote_volume:last))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.03737,
+      "ic": 0.03737,
+      "ic_ir": 0.208,
+      "t_stat": 40.08,
+      "observations": 37200,
+      "features": [
+        "log_return",
+        "quote_volume"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "less",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "quote_volume",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "d42737d4f61a5ccf",
+      "expression": "ts_cov(signed_rank(winsorize(simple_return:sum)), neg(zscore(simple_return:sum)), window=8)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.03642,
+      "ic": 0.03642,
+      "ic_ir": 0.165,
+      "t_stat": 31.74,
+      "observations": 37193,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_cov",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "neg",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "9de99879cb15c0d2",
+      "expression": "ts_std(neg(zscore(log_return:sum)), window=8)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03579,
+      "ic": -0.03579,
+      "ic_ir": -0.207,
+      "t_stat": -40.0,
+      "observations": 37193,
+      "features": [
+        "log_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_std",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "neg",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "e3600aa68f324453",
+      "expression": "ts_mean(zscore(log_return:sum), window=8)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.03548,
+      "ic": -0.03548,
+      "ic_ir": -0.18,
+      "t_stat": -34.68,
+      "observations": 37193,
+      "features": [
+        "log_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_mean",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "fadd73745090247e",
+      "expression": "mul(rank(quote_volume:last), signed_log1p(simple_return:mean))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.03327,
+      "ic": -0.03327,
+      "ic_ir": -0.184,
+      "t_stat": -35.43,
+      "observations": 37200,
+      "features": [
+        "quote_volume",
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "mul",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "quote_volume",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "signed_log1p",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "097806802fc3e144",
+      "expression": "ts_var(zscore(log_return:mean), window=72)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.03255,
+      "ic": -0.03255,
+      "ic_ir": -0.169,
+      "t_stat": -32.54,
+      "observations": 37129,
+      "features": [
+        "log_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_var",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 72
+        }
+      }
+    },
+    {
+      "alpha_id": "6dee94c0c73498ed",
+      "expression": "ts_std(signed_rank(simple_return:mean), window=120)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.03173,
+      "ic": -0.03173,
+      "ic_ir": -0.112,
+      "t_stat": -21.59,
+      "observations": 37081,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_std",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 120
+        }
+      }
+    },
+    {
+      "alpha_id": "f61435b258da411d",
+      "expression": "ts_zscore(winsorize(log_return:mean), window=48)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.0316,
+      "ic": -0.0316,
+      "ic_ir": -0.176,
+      "t_stat": -33.92,
+      "observations": 37153,
+      "features": [
+        "log_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_zscore",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 48
+        }
+      }
+    },
+    {
+      "alpha_id": "da248433fa362dfc",
+      "expression": "ts_rank(signed_rank(simple_return:sum), window=24)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.03098,
+      "ic": -0.03098,
+      "ic_ir": -0.175,
+      "t_stat": -33.79,
+      "observations": 37177,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 24
+        }
+      }
+    },
+    {
+      "alpha_id": "55b20ee7ecb2442b",
+      "expression": "ts_cov(ts_log_return(log_return:max, window=48), zscore(log_return:sum), window=240)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02997,
+      "ic": -0.02997,
+      "ic_ir": -0.121,
+      "t_stat": -23.31,
+      "observations": 36913,
+      "features": [
+        "log_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_cov",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_log_return",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "max"
+              }
+            ],
+            "params": {
+              "window": 48
+            }
+          },
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 240
+        }
+      }
+    },
+    {
+      "alpha_id": "48c5912604908418",
+      "expression": "ts_decay_linear(rank(zscore(simple_return:sum)), window=48)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.02485,
+      "ic": -0.02485,
+      "ic_ir": -0.124,
+      "t_stat": -23.81,
+      "observations": 37153,
+      "features": [
+        "simple_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_decay_linear",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 48
+        }
+      }
+    },
+    {
+      "alpha_id": "051fc59e7336481c",
+      "expression": "sqrt(abs(signed_rank(log_return:sum)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01973,
+      "ic": -0.01973,
+      "ic_ir": -0.101,
+      "t_stat": -19.42,
+      "observations": 37200,
+      "features": [
+        "log_return"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "sqrt",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "abs",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "b1398bfdaee01fcd",
+      "expression": "zscore(ts_mean(zscore(quote_imbalance:min), window=8))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01886,
+      "ic": -0.01886,
+      "ic_ir": -0.112,
+      "t_stat": -21.54,
+      "observations": 37193,
+      "features": [
+        "quote_imbalance"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "zscore",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_mean",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "quote_imbalance",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 8
+            }
+          }
+        ],
+        "params": {}
+      }
+    }
+  ]
+}

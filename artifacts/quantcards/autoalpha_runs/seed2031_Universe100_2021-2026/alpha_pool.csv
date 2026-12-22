@@ -1,0 +1,30 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+8a368da9b9222c09,sqrt(signed_rank(signed_rank(simple_return:sum))),-1.0,3,0.05826,-0.05826,-0.222,-41.69,35316,['simple_return']
+38f5d3e2c89b37eb,"mul(scale_l2(quote_imbalance:min), zscore(simple_return:mean))",1.0,2,0.04319,0.04319,0.261,50.28,37200,"['quote_imbalance', 'simple_return']"
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+6f52bcc36ba6b20c,demean(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+c0555d69d85b1df9,scale_l1(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+962e34c01c78bc8a,scale_l2(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+3043bd4b6c4903ad,winsorize(simple_return:last),-1.0,1,0.03921,-0.03921,-0.266,-51.34,37199,['simple_return']
+b6b95ffcd2772fd7,rank(simple_return:last),-1.0,1,0.03921,-0.03921,-0.266,-51.33,37199,['simple_return']
+56cae257fa7f5121,scale_l1(simple_return:last),-1.0,1,0.03921,-0.03921,-0.266,-51.33,37199,['simple_return']
+d05a5d06c1afc221,scale_l2(simple_return:last),-1.0,1,0.03921,-0.03921,-0.266,-51.33,37199,['simple_return']
+f733aadc2df6e606,"ts_median(signed_rank(simple_return:mean), window=2)",-1.0,2,0.03919,-0.03919,-0.251,-48.32,37199,['simple_return']
+8f539b75f01fae9e,"ts_rank(signed_rank(simple_return:mean), window=120)",-1.0,2,0.03852,-0.03852,-0.262,-50.41,37081,['simple_return']
+c969f90b38a92822,"mul(ts_rank(scale_l2(body_ratio:last), window=120), ts_std(signed_rank(upper_shadow_ratio:mean), window=240))",-1.0,3,0.03666,-0.03666,-0.3,-57.64,36841,"['body_ratio', 'upper_shadow_ratio']"
+07cb3c3414d14dc7,zscore(scale_l2(body_ratio:last)),-1.0,2,0.03595,-0.03595,-0.297,-57.31,37199,['body_ratio']
+a50eb56228d5a1d2,scale_maxabs(scale_maxabs(body_ratio:last)),-1.0,2,0.03595,-0.03595,-0.297,-57.31,37199,['body_ratio']
+a0049a80e092e9db,signed_log1p(signed_rank(body_ratio:last)),-1.0,2,0.03595,-0.03595,-0.297,-57.31,37199,['body_ratio']
+e3467bcf4928084a,"less(signed_rank(upper_shadow_ratio:last), zscore(body_ratio:last))",-1.0,2,0.03442,-0.03442,-0.301,-58.09,37199,"['body_ratio', 'upper_shadow_ratio']"
+689a0a9c4ba4b50e,sqrt(zscore(body_ratio:last)),-1.0,2,0.03113,-0.03113,-0.203,-39.15,37199,['body_ratio']
+8eebf35ae8c52490,"add(ts_rank(sub(body_ratio:last, quote_imbalance:mean), window=3), mul(scale_maxabs(simple_return:sum), signed_rank(lower_shadow_ratio:last)))",-1.0,3,0.02964,-0.02964,-0.242,-46.76,37198,"['body_ratio', 'lower_shadow_ratio', 'quote_imbalance', 'simple_return']"
+13d9a267fa3cbac3,"ts_var(scale_l2(signed_rank(simple_return:mean)), window=5)",-1.0,3,0.02522,-0.02522,-0.142,-27.37,37196,['simple_return']
+99e58ddfd4b6892c,"ts_delta(zscore(body_ratio:last), window=12)",-1.0,2,0.02505,-0.02505,-0.212,-40.96,37186,['body_ratio']
+2c7d468442ddc4a0,"ts_min(signed_rank(simple_return:mean), window=48)",1.0,2,0.0248,0.0248,0.154,29.74,37153,['simple_return']
+bbdefb25d785a2c6,"ts_decay_linear(zscore(simple_return:sum), window=240)",-1.0,2,0.02399,-0.02399,-0.135,-25.99,36961,['simple_return']
+c9057549ca871db1,"mul(scale_maxabs(simple_return:sum), signed_rank(lower_shadow_ratio:last))",-1.0,2,0.02365,-0.02365,-0.176,-33.9,37199,"['lower_shadow_ratio', 'simple_return']"
+eec8e09b0cb9391d,"add(scale_l1(quote_imbalance:min), sign(body_ratio:mean))",-1.0,2,0.02344,-0.02344,-0.196,-37.77,37200,"['body_ratio', 'quote_imbalance']"
+bcbb400ede8a7462,"greater(demean(quote_imbalance:min), signed_rank(body_ratio:last))",1.0,2,0.02008,0.02008,0.171,32.94,37199,"['body_ratio', 'quote_imbalance']"
+2ba62423704bfa9d,"mul(scale_l2(upper_shadow_ratio:last), scale_l1(quote_imbalance:min))",-1.0,2,0.02005,-0.02005,-0.181,-34.83,37199,"['quote_imbalance', 'upper_shadow_ratio']"
+46bc9ef0ed2968cc,abs(scale_l2(quote_imbalance:min)),1.0,2,0.01869,0.01869,0.158,30.45,37200,['quote_imbalance']
+3a5b7483ab833cb1,"ts_mean(neg(signed_rank(quote_imbalance:max)), window=8)",-1.0,3,0.01597,-0.01597,-0.119,-22.9,37193,['quote_imbalance']

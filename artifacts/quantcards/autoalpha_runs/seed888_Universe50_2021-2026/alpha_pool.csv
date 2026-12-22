@@ -1,0 +1,54 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+182f91c1b5615a9f,"scale_maxabs(sqrt(ts_log_return(close:last, window=3)))",-1.0,3,0.04908,-0.04908,-0.133,-23.3,30797,['close']
+2899a3cfdca059a2,"ts_regression_residual(ts_log_return(close:last, window=3), zscore(num_trades:last), window=48)",-1.0,2,0.0344,-0.0344,-0.134,-25.85,37102,"['close', 'num_trades']"
+665047cc3bd5117a,"add(ts_regression_residual(ts_log_return(close:last, window=3), zscore(order_imbalance:std), window=48), scale_l1(signed_log1p(volume:last)))",-1.0,3,0.03265,-0.03265,-0.139,-26.75,37149,"['close', 'order_imbalance', 'volume']"
+61671c1392a7e237,"demean(ts_return(signed_sqrt(close:min), window=2))",-1.0,3,0.03078,-0.03078,-0.119,-23.03,37198,['close']
+b8a81d10fd45d1af,"neg(ts_log_return(signed_log1p(close:min), window=8))",1.0,3,0.02641,0.02641,0.104,19.97,37192,['close']
+d5e9301350e744e5,"ts_zscore(sqrt(close:min), window=12)",-1.0,2,0.02513,-0.02513,-0.109,-20.93,37189,['close']
+1c0760055d519a47,"add(signed_rank(signed_sqrt(volume:last)), scale_l2(zscore(order_imbalance:last)))",-1.0,3,0.02141,-0.02141,-0.099,-19.09,37199,"['order_imbalance', 'volume']"
+3b193efb001058ad,"ts_var(ts_return(signed_sqrt(close:min), window=240), window=240)",-1.0,3,0.02124,-0.02124,-0.068,-13.0,36721,['close']
+38717ec784906bce,"ts_min(ts_regression_residual(ts_log_return(close:last, window=3), zscore(order_imbalance:std), window=48), window=240)",1.0,3,0.02026,0.02026,0.064,12.34,36911,"['close', 'order_imbalance']"
+6559489e592b841c,"ts_zscore(sqrt(close:min), window=120)",-1.0,2,0.02004,-0.02004,-0.085,-16.38,37081,['close']
+da5c022a9e1db81f,"ts_var(ts_return(signed_sqrt(close:min), window=2), window=3)",-1.0,3,0.01765,-0.01765,-0.064,-12.39,37196,['close']
+607a4952eb93a993,"less(zscore(close:min), winsorize(order_imbalance:last))",-1.0,2,0.01724,-0.01724,-0.086,-16.51,37198,"['close', 'order_imbalance']"
+fc11098b4dd1ceec,"ts_min(ts_log_return(signed_log1p(close:min), window=72), window=240)",1.0,3,0.01696,0.01696,0.061,11.73,36889,['close']
+6fd4c8cce218bbb3,"add(ts_regression_residual(ts_log_return(close:last, window=3), zscore(order_imbalance:std), window=48), sqrt(ts_argmin(true_range:min, window=3)))",-1.0,3,0.01623,-0.01623,-0.076,-14.66,37150,"['close', 'order_imbalance', 'true_range']"
+4b556e2ff4390e1a,"ts_zscore(signed_sqrt(taker_buy_ratio:last), window=120)",-1.0,2,0.01616,-0.01616,-0.081,-15.66,37081,['taker_buy_ratio']
+31389a85cd753623,"mul(demean(winsorize(order_imbalance:last)), signed_rank(signed_sqrt(volume:last)))",-1.0,3,0.01614,-0.01614,-0.081,-15.58,37199,"['order_imbalance', 'volume']"
+ca56cfb0225ea8dc,"ts_var(ts_return(signed_sqrt(close:min), window=240), window=3)",-1.0,3,0.01592,-0.01592,-0.06,-11.5,36958,['close']
+2c88f8960287b07a,rank(taker_buy_ratio:last),-1.0,1,0.01566,-0.01566,-0.08,-15.34,37199,['taker_buy_ratio']
+12194a02f772aa7c,signed_rank(order_imbalance:last),-1.0,1,0.01566,-0.01566,-0.08,-15.34,37199,['order_imbalance']
+a2c60ddec1bba198,zscore(taker_buy_ratio:last),-1.0,1,0.01566,-0.01566,-0.08,-15.34,37199,['taker_buy_ratio']
+1b4c001752ea3799,log(taker_buy_ratio:last),-1.0,1,0.01566,-0.01566,-0.08,-15.34,37199,['taker_buy_ratio']
+3816f1ab133f782a,"mul(demean(winsorize(order_imbalance:last)), sub(zscore(num_trades:last), signed_sqrt(volume:last)))",1.0,3,0.01547,0.01547,0.077,14.8,37199,"['num_trades', 'order_imbalance', 'volume']"
+caa6c98d1a883907,"mul(sub(num_trades:max, true_range:sum), winsorize(volume:last))",-1.0,2,0.01521,-0.01521,-0.067,-13.01,37199,"['num_trades', 'true_range', 'volume']"
+fba26d19c96562c7,"ts_log_return(signed_log1p(close:min), window=72)",-1.0,2,0.01502,-0.01502,-0.057,-11.02,37128,['close']
+c88ccfbba12c3ddf,"scale_maxabs(ts_log_return(signed_log1p(close:min), window=72))",-1.0,3,0.01502,-0.01502,-0.057,-11.02,37128,['close']
+c15488b13302b9f0,"ts_sum(log(signed_sqrt(order_imbalance:std)), window=24)",1.0,3,0.01502,0.01502,0.062,11.97,37177,['order_imbalance']
+181aea8603a09a57,"add(zscore(num_trades:last), winsorize(order_imbalance:last))",-1.0,2,0.01475,-0.01475,-0.07,-13.52,37199,"['num_trades', 'order_imbalance']"
+4798608651a870fb,"signed_sqrt(add(zscore(num_trades:last), winsorize(order_imbalance:last)))",-1.0,3,0.01475,-0.01475,-0.07,-13.52,37199,"['num_trades', 'order_imbalance']"
+6e7ac34291d6bd05,"sub(signed_log1p(num_trades:last), signed_sqrt(volume:last))",1.0,2,0.01462,0.01462,0.065,12.54,37199,"['num_trades', 'volume']"
+5407dc5b92de3a8f,rank(volume:last),-1.0,1,0.01459,-0.01459,-0.065,-12.52,37199,['volume']
+286aa0d403dc67c8,zscore(volume:last),-1.0,1,0.01459,-0.01459,-0.065,-12.52,37199,['volume']
+5ec7098381a5e6da,demean(volume:last),-1.0,1,0.01459,-0.01459,-0.065,-12.52,37199,['volume']
+977030efff58f997,scale_l1(signed_log1p(volume:last)),-1.0,2,0.01459,-0.01459,-0.065,-12.52,37199,['volume']
+82f1b52387fb60fb,log(signed_log1p(volume:last)),-1.0,2,0.01459,-0.01459,-0.065,-12.52,37199,['volume']
+50cb462822e22d1b,log(sqrt(volume:last)),-1.0,2,0.01459,-0.01459,-0.065,-12.52,37199,['volume']
+e694f25d928f3b59,scale_maxabs(sqrt(sqrt(volume:last))),-1.0,3,0.01459,-0.01459,-0.065,-12.52,37199,['volume']
+ec5744dffca7345a,"ts_decay_linear(winsorize(taker_buy_ratio:last), window=2)",-1.0,2,0.01447,-0.01447,-0.073,-14.16,37199,['taker_buy_ratio']
+8a9a087ec08d87d2,"ts_std(winsorize(volume:last), window=3)",-1.0,2,0.01404,-0.01404,-0.063,-12.12,37198,['volume']
+72d95e7e159fcde9,"add(ts_median(volume:sum, window=2), sqrt(close:min))",-1.0,2,0.01388,-0.01388,-0.062,-11.92,37199,"['close', 'volume']"
+1bdb99a1d520bdae,"add(ts_median(volume:sum, window=5), signed_sqrt(volume:last))",-1.0,2,0.01357,-0.01357,-0.06,-11.66,37196,['volume']
+c265c4bd44dc6dea,"ts_std(signed_sqrt(volume:last), window=3)",-1.0,2,0.01339,-0.01339,-0.061,-11.68,37198,['volume']
+6d5003d4b86b231b,"ts_var(winsorize(volume:last), window=24)",-1.0,2,0.01329,-0.01329,-0.06,-11.5,37177,['volume']
+1469f61fe49b0e75,"ts_var(signed_sqrt(volume:last), window=24)",-1.0,2,0.01325,-0.01325,-0.06,-11.48,37177,['volume']
+c85285f038c04492,"less(zscore(close:min), zscore(num_trades:last))",-1.0,2,0.01319,-0.01319,-0.061,-11.75,37199,"['close', 'num_trades']"
+dc4e6baedbe1bc79,"add(ts_median(volume:sum, window=24), signed_sqrt(taker_buy_ratio:last))",-1.0,2,0.01313,-0.01313,-0.059,-11.29,37177,"['taker_buy_ratio', 'volume']"
+bb6c3a12e9f44fef,"ts_return(signed_sqrt(close:min), window=240)",-1.0,2,0.01265,-0.01265,-0.047,-8.99,36960,['close']
+5327ef10e1e1314c,sign(winsorize(order_imbalance:last)),-1.0,2,0.01251,-0.01251,-0.063,-12.13,36992,['order_imbalance']
+6a128047c3c73256,"add(scale_l1(dollar_volume:last), ts_delta(true_range:mean, window=240))",-1.0,2,0.01227,-0.01227,-0.056,-10.75,36959,"['dollar_volume', 'true_range']"
+6a8c42ade0be594f,"ts_return(winsorize(true_range:min), window=120)",-1.0,2,0.01222,-0.01222,-0.056,-10.74,37068,['true_range']
+6d5cbbb64548227a,"ts_min(ts_regression_residual(sqrt(volume:last), zscore(order_imbalance:std), window=48), window=240)",1.0,3,0.01191,0.01191,0.053,10.18,36914,"['order_imbalance', 'volume']"
+8232f2000f9566f8,log(signed_sqrt(order_imbalance:std)),1.0,2,0.01168,0.01168,0.053,10.31,37200,['order_imbalance']
+efcceb3402d555b6,"abs(sub(num_trades:max, order_imbalance:max))",-1.0,2,0.0087,-0.0087,-0.04,-7.81,37200,"['num_trades', 'order_imbalance']"
+0e1122d2d942873a,sign(zscore(num_trades:last)),-1.0,2,0.00643,-0.00643,-0.03,-5.79,37199,['num_trades']

@@ -1,0 +1,11 @@
+[Unit]
+Description=QuantCard paper trading dashboard (static page)
+
+[Service]
+WorkingDirectory=%h/quantcard_paper/artifacts/paper_trading/dashboard
+ExecStart=%h/quantcard_paper/.venv/bin/python -m http.server 8730 --bind 127.0.0.1
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target

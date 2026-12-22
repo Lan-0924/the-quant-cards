@@ -1,0 +1,11 @@
+# TEMPLATE - review before installing.
+[Unit]
+Description=QuantCard Alpha Research Studio database backup
+
+[Service]
+Type=oneshot
+User=studio
+Group=studio
+WorkingDirectory=/srv/quantcard/alpha_research_studio/backend
+EnvironmentFile=/etc/quantcard-studio/backend.env
+ExecStart=/srv/quantcard/alpha_research_studio/backend/.venv/bin/python -m studio.ops.db_backup backup --keep 14

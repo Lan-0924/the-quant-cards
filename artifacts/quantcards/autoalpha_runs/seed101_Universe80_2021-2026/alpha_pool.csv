@@ -1,0 +1,34 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+0e1cbc2d4f885c94,"mul(signed_log1p(signed_sqrt(volume:last)), ts_argmax(ts_sum(close:mean, window=12), window=3))",-1.0,3,0.02107,-0.02107,-0.11,-20.78,35706,"['close', 'volume']"
+fcb3a9694dd99a5b,"sub(neg(signed_rank(volume:last)), zscore(ts_mean(taker_buy_ratio:min, window=5)))",1.0,3,0.01958,0.01958,0.104,20.09,37196,"['taker_buy_ratio', 'volume']"
+126a4eb8ebdbe9f0,"scale_l2(add(ts_mean(taker_buy_ratio:min, window=12), scale_maxabs(volume:last)))",-1.0,3,0.01745,-0.01745,-0.093,-18.02,37188,"['taker_buy_ratio', 'volume']"
+efbb27f0a4840084,"mul(zscore(ts_mean(taker_buy_ratio:min, window=5)), log(ts_mean(volume:std, window=2)))",-1.0,3,0.0172,-0.0172,-0.094,-18.12,37196,"['taker_buy_ratio', 'volume']"
+8a810dd3d69214df,"ts_mean(taker_buy_ratio:min, window=12)",-1.0,1,0.01654,-0.01654,-0.088,-16.92,37189,['taker_buy_ratio']
+85a3db91e9e454b3,"neg(scale_l1(ts_mean(taker_buy_ratio:min, window=8)))",1.0,3,0.01649,0.01649,0.089,17.14,37193,['taker_buy_ratio']
+1ca9d35ea38c8349,"zscore(ts_mean(taker_buy_ratio:min, window=5))",-1.0,2,0.01643,-0.01643,-0.09,-17.41,37196,['taker_buy_ratio']
+fce34f5455191095,"log(ts_mean(taker_buy_ratio:min, window=2))",-1.0,2,0.01637,-0.01637,-0.094,-18.1,37198,['taker_buy_ratio']
+f9fb1d8d0fbb5e80,"ts_mean(taker_buy_ratio:min, window=2)",-1.0,1,0.01637,-0.01637,-0.094,-18.1,37198,['taker_buy_ratio']
+0f544e616d189a28,"scale_l1(ts_mean(taker_buy_ratio:min, window=2))",-1.0,2,0.01637,-0.01637,-0.094,-18.1,37198,['taker_buy_ratio']
+89baa74043810d0d,"ts_std(scale_l1(winsorize(volume:last)), window=2)",-1.0,3,0.01613,-0.01613,-0.086,-16.6,37197,['volume']
+52ef3a4f865275b9,"ts_mean(taker_buy_ratio:std, window=3)",1.0,1,0.01609,0.01609,0.087,16.77,37198,['taker_buy_ratio']
+00928da578cd143a,"log(ts_mean(taker_buy_ratio:std, window=3))",1.0,2,0.01609,0.01609,0.087,16.77,37198,['taker_buy_ratio']
+55970ccbc822ebe8,"scale_l1(ts_mean(taker_buy_ratio:std, window=3))",1.0,2,0.01609,0.01609,0.087,16.77,37198,['taker_buy_ratio']
+90f9340bb0f00b35,"ts_max(scale_maxabs(volume:last), window=2)",-1.0,2,0.01606,-0.01606,-0.084,-16.22,37197,['volume']
+5407dc5b92de3a8f,rank(volume:last),-1.0,1,0.01603,-0.01603,-0.084,-16.14,37199,['volume']
+286aa0d403dc67c8,zscore(volume:last),-1.0,1,0.01603,-0.01603,-0.084,-16.14,37199,['volume']
+5ec7098381a5e6da,demean(volume:last),-1.0,1,0.01603,-0.01603,-0.084,-16.14,37199,['volume']
+91eb82f1aa1c3527,scale_l1(volume:last),-1.0,1,0.01603,-0.01603,-0.084,-16.14,37199,['volume']
+731515d466605e48,sqrt(volume:last),-1.0,1,0.01603,-0.01603,-0.084,-16.14,37199,['volume']
+1575fffa63444807,log(volume:last),-1.0,1,0.01603,-0.01603,-0.084,-16.14,37199,['volume']
+af3a9de620850c78,sqrt(scale_l2(volume:last)),-1.0,2,0.01603,-0.01603,-0.084,-16.14,37199,['volume']
+8232a9cd7a8696a7,scale_l2(signed_rank(volume:last)),-1.0,2,0.01603,-0.01603,-0.084,-16.14,37199,['volume']
+977030efff58f997,scale_l1(signed_log1p(volume:last)),-1.0,2,0.01603,-0.01603,-0.084,-16.14,37199,['volume']
+adfd715d7bbc2cbd,winsorize(scale_l1(winsorize(volume:last))),-1.0,3,0.01603,-0.01603,-0.084,-16.14,37199,['volume']
+1dffaf7c5383808e,"ts_decay_linear(zscore(ts_mean(taker_buy_ratio:min, window=5)), window=12)",-1.0,3,0.01584,-0.01584,-0.084,-16.26,37185,['taker_buy_ratio']
+e3901ee773c13830,"ts_mean(volume:last, window=2)",-1.0,1,0.01581,-0.01581,-0.083,-15.94,37199,['volume']
+bd28838473b90e8b,"mul(zscore(ts_mean(taker_buy_ratio:min, window=5)), sub(ts_mean(volume:max, window=3), ts_mean(volume:std, window=72)))",-1.0,3,0.01579,-0.01579,-0.089,-17.1,37129,"['taker_buy_ratio', 'volume']"
+e16371dcc62dd3ba,"demean(mul(dollar_volume:max, volume:sum))",-1.0,2,0.01578,-0.01578,-0.089,-17.22,37200,"['dollar_volume', 'volume']"
+c13be52d91eb75a5,"ts_sum(neg(volume:sum), window=2)",1.0,2,0.01499,0.01499,0.078,15.12,37199,['volume']
+5258572b4db4756c,"ts_max(abs(volume:max), window=5)",-1.0,2,0.01446,-0.01446,-0.076,-14.69,37196,['volume']
+e8b7704345a604dd,"ts_argmax(ts_sum(close:mean, window=12), window=3)",-1.0,2,0.01443,-0.01443,-0.077,-14.3,34078,['close']
+7511d6ba8c5017f3,"demean(sub(ts_mean(close:sum, window=3), ts_mean(volume:std, window=72)))",1.0,3,0.01298,0.01298,0.068,13.11,37129,"['close', 'volume']"

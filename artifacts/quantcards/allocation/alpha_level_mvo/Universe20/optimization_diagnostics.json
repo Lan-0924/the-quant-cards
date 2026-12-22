@@ -1,0 +1,47 @@
+{
+  "universe": "Universe20",
+  "evaluation_window": "2026-04-01 to 2026-09-29",
+  "config": {
+    "lookback_hours": 720,
+    "rebalance_hours": 168,
+    "max_weight": 0.25,
+    "risk_free_rate": 0.0,
+    "cost_bps": 3.0,
+    "min_periods": 100,
+    "eigen_floor": 1e-08,
+    "maxiter": 500,
+    "tol": 1e-06
+  },
+  "pool_diagnostics": {
+    "total_rebalances": 26,
+    "failures_count": 0,
+    "fallback_count": 0,
+    "fallback_rate": 0.0,
+    "mean_neff": 10.556626417284994,
+    "min_neff": 6.220560483353495,
+    "max_neff": 18.91883158366217,
+    "mean_max_weight": 0.18034487542724636,
+    "max_weight_observed": 0.24999999999999906,
+    "mean_shrinkage": 0.2501230769230769,
+    "mean_condition_number": 308.4180769230769,
+    "mean_active_alphas": 18.26923076923077
+  },
+  "qual_diagnostics": {
+    "total_rebalances": 26,
+    "failures_count": 0,
+    "fallback_count": 0,
+    "fallback_rate": 0.0,
+    "mean_neff": 5.000253455435707,
+    "min_neff": 4.000000000000003,
+    "max_neff": 6.634113255157865,
+    "mean_max_weight": 0.24823067401158824,
+    "max_weight_observed": 0.25000000000000006,
+    "mean_shrinkage": 0.18826538461538464,
+    "mean_condition_number": 58.65653846153846,
+    "mean_active_alphas": 6.423076923076923
+  },
+  "input_hashes": {
+    "alpha_pool_json_sha256": "4c53de4759a3386796ee24eac9874b28e15beb1a7bfaa64ce430030aa9d431c8",
+    "qualified_alphas_csv_sha256": "d9e124c5c7c7ba82d59364a24478b534f45e0e23297eed23bed51bc032e0f163"
+  }
+}

@@ -1,0 +1,12 @@
+# TEMPLATE - TLS termination in front of the studio API. Replace the host name.
+studio-api.example.com {
+	encode gzip
+	request_body {
+		max_size 128KB
+	}
+	reverse_proxy 127.0.0.1:8800 {
+		# Do not forward client-supplied identity/IP headers; only the Next.js proxy sets them,
+		# and the backend accepts them only together with a valid X-API-Key.
+		header_up -X-Forwarded-For
+	}
+}

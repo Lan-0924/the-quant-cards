@@ -1,0 +1,8 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+c5b81af9830dd017,"ts_max(rank(scale_maxabs(simple_return:sum)), window=3)",-1.0,3,-0.0467,3.23,5.557,0.651,0.221,2.818,0.04095,0.0
+71fab0a4b26bf39c,"ts_decay_linear(signed_rank(signed_rank(simple_return:sum)), window=2)",-1.0,3,-0.04373,3.889,6.498,1.114,0.339,4.539,0.03699,0.498
+398bbfa46399353b,"ts_max(scale_l2(zscore(simple_return:sum)), window=24)",-1.0,3,-0.03817,1.212,4.948,0.079,0.271,0.929,0.03626,0.197
+4f22ea0ef5a9f98c,"ts_max(rank(scale_maxabs(simple_return:sum)), window=24)",-1.0,3,-0.03691,1.91,5.661,0.102,0.249,0.531,0.03601,0.671
+c8fc86a1aa73c9b1,"ts_decay_linear(rank(log_return:sum), window=24)",-1.0,2,-0.03215,1.968,3.731,0.422,0.28,0.761,0.01679,0.438
+329f78a76afda55f,"less(signed_rank(log_return:sum), signed_rank(quote_volume:last))",1.0,2,0.02759,1.833,2.722,1.134,0.289,6.138,0.03702,0.535
+eebf5fb632bfbc3b,"sub(signed_log1p(scale_maxabs(log_return:sum)), neg(abs(taker_buy_ratio:sum)))",-1.0,3,-0.02285,2.64,2.805,1.352,0.302,3.913,0.0178,0.452

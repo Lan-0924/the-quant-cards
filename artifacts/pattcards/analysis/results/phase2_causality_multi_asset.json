@@ -1,0 +1,66 @@
+{
+  "assets_tested": 8,
+  "total_cuts": 160,
+  "total_passes": 160,
+  "total_fails": 0,
+  "pass_rate": "100.00%",
+  "asset_breakdown": {
+    "BTCUSDT": {
+      "total_bars": 50352,
+      "total_signals": 101,
+      "cuts_tested": 20,
+      "passes": 20,
+      "fails": 0
+    },
+    "ETHUSDT": {
+      "total_bars": 50352,
+      "total_signals": 103,
+      "cuts_tested": 20,
+      "passes": 20,
+      "fails": 0
+    },
+    "SOLUSDT": {
+      "total_bars": 50352,
+      "total_signals": 103,
+      "cuts_tested": 20,
+      "passes": 20,
+      "fails": 0
+    },
+    "DOGEUSDT": {
+      "total_bars": 50352,
+      "total_signals": 98,
+      "cuts_tested": 20,
+      "passes": 20,
+      "fails": 0
+    },
+    "XRPUSDT": {
+      "total_bars": 50352,
+      "total_signals": 99,
+      "cuts_tested": 20,
+      "passes": 20,
+      "fails": 0
+    },
+    "BNBUSDT": {
+      "total_bars": 50352,
+      "total_signals": 86,
+      "cuts_tested": 20,
+      "passes": 20,
+      "fails": 0
+    },
+    "ADAUSDT": {
+      "total_bars": 50352,
+      "total_signals": 75,
+      "cuts_tested": 20,
+      "passes": 20,
+      "fails": 0
+    },
+    "LINKUSDT": {
+      "total_bars": 50352,
+      "total_signals": 99,
+      "cuts_tested": 20,
+      "passes": 20,
+      "fails": 0
+    }
+  },
+  "verdict": "PASS"
+}

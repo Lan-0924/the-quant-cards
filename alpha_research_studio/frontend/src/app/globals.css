@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/*
+ * QuantCard Studio theme: hybrid light & dark.
+ * - Light (default): silver-gray page (bg) with white content surfaces (panel) for reading data,
+ *   tables, charts and the operator/datafield reference.
+ * - Dark (`.surface-dark`): midnight-slate navy for the navigation frame (sidebar, top bar) and for
+ *   technical surfaces (the expression editor, code blocks, tooltips). The same token names are
+ *   redefined inside that scope, so every component adapts without per-theme classes.
+ * Steel blue for primary UI, lavender and soft blue for expressions, teal for positive, coral for
+ * negative, amber for neutral states and research labels, slate for secondary text. All text tokens
+ * meet WCAG AA (4.5:1) on every surface of their scope.
+ * Monaco (dark) and Plotly (light) read the same values from lib/theme.ts (kept in sync by a test).
+ */
+@theme {
+  --color-bg: #edf0f4;
+  --color-panel: #ffffff;
+  --color-panel-2: #f6f7fa;
+  --color-panel-3: #e7ebf0;
+  --color-line: #e0e4ea;
+  --color-line-strong: #cbd2dc;
+  --color-fg: #283041;
+  --color-fg-strong: #111827;
+  --color-muted: #525e72;
+  --color-faint: #5c677b;
+  --color-accent: #3a66a3;
+  --color-accent-strong: #2a4f86;
+  --color-accent-ink: #ffffff;
+  --color-lavender: #6c56a8;
+  --color-pos: #14725b;
+  --color-neg: #ad4239;
+  --color-warn: #865810;
+  --color-syn-operator: #34609c;
+  --color-syn-field: #6a4cab;
+  --color-syn-aggregation: #685896;
+  --color-syn-parameter: #5a6377;
+  --color-syn-number: #855610;
+  --color-series-1: #3f6fae;
+  --color-series-2: #23907a;
+  --color-series-3: #c0862a;
+  --color-series-4: #8566c4;
+  --color-series-5: #c95c50;
+  --color-series-6: #3390a6;
+  --color-series-7: #b0628a;
+  --color-series-8: #7a8497;
+
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05);
+  --shadow-pop: 0 12px 32px -10px rgb(16 24 40 / 0.28), 0 2px 6px rgb(16 24 40 / 0.06);
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-slide-in: slide-in 180ms ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes progress {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: none; }
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Midnight-slate scope: navigation frame and technical surfaces. */
+.surface-dark,
+.prose-studio pre {
+  --color-bg: #0d1320;
+  --color-panel: #121a2a;
+  --color-panel-2: #182133;
+  --color-panel-3: #1f293d;
+  --color-line: #222c40;
+  --color-line-strong: #2f3b52;
+  --color-fg: #d4dbe7;
+  --color-fg-strong: #f0f3f8;
+  --color-muted: #9aa6bd;
+  --color-faint: #8a96ae;
+  --color-accent: #7ba0d4;
+  --color-accent-strong: #a4c0e7;
+  --color-accent-ink: #0b1220;
+  --color-lavender: #b7a5e0;
+  --color-pos: #5cc1a6;
+  --color-neg: #ea8b7e;
+  --color-warn: #dfb06a;
+  --color-syn-operator: #93b4e0;
+  --color-syn-field: #bba8e5;
+  --color-syn-aggregation: #a497d2;
+  --color-syn-parameter: #9aa6bd;
+  --color-syn-number: #dab880;
+  color-scheme: dark;
+  color: var(--color-fg);
+}
+
+html {
+  background: var(--color-bg);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+*:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Scrollbars that do not shout. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.prose-studio h1 { font-size: 1.35rem; font-weight: 600; color: var(--color-fg-strong); margin: 0.2rem 0 0.75rem; letter-spacing: -0.01em; }
+.prose-studio h2 { font-size: 1.05rem; font-weight: 600; color: var(--color-fg-strong); margin: 1.5rem 0 0.5rem; }
+.prose-studio h3 { font-size: 0.925rem; font-weight: 600; color: var(--color-fg-strong); margin: 1.2rem 0 0.4rem; }
+.prose-studio p, .prose-studio li { line-height: 1.65; color: var(--color-fg); }
+.prose-studio p { margin: 0.5rem 0; }
+.prose-studio ul { list-style: disc; padding-left: 1.2rem; margin: 0.4rem 0; }
+.prose-studio code { font-family: var(--font-mono); font-size: 0.9em; background: var(--color-panel-2); border: 1px solid var(--color-line); padding: 0.05rem 0.3rem; border-radius: var(--radius-sm); }
+.prose-studio pre { font-family: var(--font-mono); background: var(--color-panel); border: 0; padding: 0.75rem 0.9rem; border-radius: var(--radius-md); overflow-x: auto; }
+.prose-studio pre code { border: 0; padding: 0; background: transparent; }
+.prose-studio table { border-collapse: collapse; width: 100%; margin: 0.6rem 0; }
+.prose-studio th, .prose-studio td { border: 1px solid var(--color-line); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+.prose-studio th { color: var(--color-muted); font-weight: 500; background: var(--color-panel-2); }
+
+/* Shared table look (in the components layer so utilities like text-right still win). */
+@layer components {
+  .data-table { width: 100%; font-size: 0.75rem; border-collapse: separate; border-spacing: 0; }
+  .data-table thead th {
+    position: sticky; top: 0; z-index: 1; background: var(--color-panel-2); color: var(--color-muted);
+    font-size: var(--text-2xs); font-weight: 500; text-align: left; white-space: nowrap;
+    padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--color-line);
+  }
+  .data-table tbody td { padding: 0.55rem 0.75rem; border-bottom: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); vertical-align: middle; }
+  .data-table tbody tr { transition: background-color 120ms; }
+  .data-table tbody tr:hover { background: color-mix(in srgb, var(--color-accent) 6%, transparent); }
+  .data-table tbody tr:last-child td { border-bottom: 0; }
+}

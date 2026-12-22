@@ -1,0 +1,5873 @@
+{
+  "universe": "Universe50_2021-2026",
+  "train_start": "2022-01-01",
+  "train_end": "2026-03-31",
+  "test_start": "2026-04-01",
+  "test_end": "2026-09-29",
+  "count": 121,
+  "by_depth": {
+    "1": 6,
+    "2": 61,
+    "3": 54
+  },
+  "alphas": [
+    {
+      "alpha_id": "74a541bcbcb7ed6a",
+      "expression": "sub(signed_sqrt(upper_shadow_ratio:last), demean(body_ratio:last))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.03077,
+      "ic": 0.03077,
+      "ic_ir": 0.197,
+      "t_stat": 37.98,
+      "observations": 37199,
+      "is_sharpe": 5.448061312454599,
+      "features": [
+        "body_ratio",
+        "upper_shadow_ratio"
+      ],
+      "source_pool": "seed999_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "sub",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_sqrt",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "upper_shadow_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "demean",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "body_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "60b5f76ad4895cf9",
+      "expression": "add(scale_l2(body_ratio:last), winsorize(lower_shadow_ratio:last))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02278,
+      "ic": -0.02278,
+      "ic_ir": -0.15,
+      "t_stat": -29.0,
+      "observations": 37199,
+      "is_sharpe": 5.446358618689585,
+      "features": [
+        "body_ratio",
+        "lower_shadow_ratio"
+      ],
+      "source_pool": "seed2025_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "body_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "lower_shadow_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "733e1ee89be63c22",
+      "expression": "sign(greater(rank(body_ratio:last), scale_maxabs(order_imbalance:std)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.02573,
+      "ic": -0.02573,
+      "ic_ir": -0.173,
+      "t_stat": -33.37,
+      "observations": 37200,
+      "is_sharpe": 4.542309224067835,
+      "features": [
+        "body_ratio",
+        "order_imbalance"
+      ],
+      "source_pool": "seed999_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "sign",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "greater",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "body_ratio",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "scale_maxabs",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "order_imbalance",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "67e057b6996dd831",
+      "expression": "sub(signed_rank(lower_shadow_ratio:last), signed_rank(quote_imbalance:std))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01844,
+      "ic": -0.01844,
+      "ic_ir": -0.121,
+      "t_stat": -23.37,
+      "observations": 37200,
+      "is_sharpe": 3.84391203479687,
+      "features": [
+        "lower_shadow_ratio",
+        "quote_imbalance"
+      ],
+      "source_pool": "seed2031_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "sub",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "lower_shadow_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "quote_imbalance",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "4a363d7701b01de3",
+      "expression": "greater(ts_median(ts_median(body_ratio:max, window=3), window=72), zscore(signed_rank(body_ratio:last)))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.025,
+      "ic": 0.025,
+      "ic_ir": 0.163,
+      "t_stat": 31.47,
+      "observations": 37126,
+      "is_sharpe": 3.5365927088383975,
+      "features": [
+        "body_ratio"
+      ],
+      "source_pool": "seed999_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "greater",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_median",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_median",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "body_ratio",
+                    "aggregation": "max"
+                  }
+                ],
+                "params": {
+                  "window": 3
+                }
+              }
+            ],
+            "params": {
+              "window": 72
+            }
+          },
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "body_ratio",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "5d8043c09a65988f",
+      "expression": "ts_delta(zscore(body_ratio:last), window=5)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01989,
+      "ic": -0.01989,
+      "ic_ir": -0.128,
+      "t_stat": -24.74,
+      "observations": 37193,
+      "is_sharpe": 2.997741794203365,
+      "features": [
+        "body_ratio"
+      ],
+      "source_pool": "seed2025_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_delta",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "body_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 5
+        }
+      }
+    },
+    {
+      "alpha_id": "1b4c001752ea3799",
+      "expression": "log(taker_buy_ratio:last)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.01566,
+      "ic": -0.01566,
+      "ic_ir": -0.08,
+      "t_stat": -15.34,
+      "observations": 37199,
+      "is_sharpe": 2.9651701934476935,
+      "features": [
+        "taker_buy_ratio"
+      ],
+      "source_pool": "seed777_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "log",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "taker_buy_ratio",
+            "aggregation": "last"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "4ea78d0f421f6e69",
+      "expression": "ts_delta(scale_l1(lower_shadow_ratio:last), window=24)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.00696,
+      "ic": -0.00696,
+      "ic_ir": -0.047,
+      "t_stat": -9.12,
+      "observations": 37174,
+      "is_sharpe": 2.6890495340294973,
+      "features": [
+        "lower_shadow_ratio"
+      ],
+      "source_pool": "seed2025_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_delta",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l1",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "lower_shadow_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 24
+        }
+      }
+    },
+    {
+      "alpha_id": "c1bef8592bb8815b",
+      "expression": "ts_decay_linear(add(signed_rank(simple_return:sum), scale_l2(body_ratio:last)), window=2)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04569,
+      "ic": -0.04569,
+      "ic_ir": -0.235,
+      "t_stat": -45.4,
+      "observations": 37197,
+      "is_sharpe": 2.62952607535779,
+      "features": [
+        "body_ratio",
+        "simple_return"
+      ],
+      "source_pool": "seed2025_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_decay_linear",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "add",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "scale_l2",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "body_ratio",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 2
+        }
+      }
+    },
+    {
+      "alpha_id": "8c573d6aedb43507",
+      "expression": "ts_delta(add(signed_rank(simple_return:sum), scale_l2(body_ratio:last)), window=24)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03225,
+      "ic": -0.03225,
+      "ic_ir": -0.178,
+      "t_stat": -34.28,
+      "observations": 37174,
+      "is_sharpe": 2.4427406277682655,
+      "features": [
+        "body_ratio",
+        "simple_return"
+      ],
+      "source_pool": "seed2025_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_delta",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "add",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "scale_l2",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "body_ratio",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 24
+        }
+      }
+    },
+    {
+      "alpha_id": "e1afb0258c4553ae",
+      "expression": "signed_sqrt(add(winsorize(log_return:sum), sqrt(simple_return:last)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.05282,
+      "ic": -0.05282,
+      "ic_ir": -0.184,
+      "t_stat": -34.36,
+      "observations": 34801,
+      "is_sharpe": 2.1325696779208028,
+      "features": [
+        "log_return",
+        "simple_return"
+      ],
+      "source_pool": "seed2030_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "signed_sqrt",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "add",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "2f29e7ae43ffa449",
+      "expression": "ts_delta(signed_rank(simple_return:sum), window=3)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02406,
+      "ic": -0.02406,
+      "ic_ir": -0.129,
+      "t_stat": -24.87,
+      "observations": 37197,
+      "is_sharpe": 2.0242503572425083,
+      "features": [
+        "simple_return"
+      ],
+      "source_pool": "seed2027_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_delta",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 3
+        }
+      }
+    },
+    {
+      "alpha_id": "0a686126b3f1be83",
+      "expression": "ts_max(rank(signed_rank(simple_return:sum)), window=5)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04523,
+      "ic": -0.04523,
+      "ic_ir": -0.269,
+      "t_stat": -51.95,
+      "observations": 37196,
+      "is_sharpe": 1.9136611426733268,
+      "features": [
+        "simple_return"
+      ],
+      "source_pool": "seed2032_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 5
+        }
+      }
+    },
+    {
+      "alpha_id": "335b0ffc388c0148",
+      "expression": "signed_rank(mul(scale_l2(adv:std), demean(log_return:sum)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03463,
+      "ic": -0.03463,
+      "ic_ir": -0.19,
+      "t_stat": -36.66,
+      "observations": 37200,
+      "is_sharpe": 1.8704308760085169,
+      "features": [
+        "adv",
+        "log_return"
+      ],
+      "source_pool": "seed2027_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "signed_rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "mul",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_l2",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "adv",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "demean",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "78d60108760fa337",
+      "expression": "ts_decay_linear(less(zscore(log_return:sum), signed_rank(quote_volume:last)), window=2)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.03987,
+      "ic": 0.03987,
+      "ic_ir": 0.226,
+      "t_stat": 43.53,
+      "observations": 37199,
+      "is_sharpe": 1.8488511306794466,
+      "features": [
+        "log_return",
+        "quote_volume"
+      ],
+      "source_pool": "seed2032_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_decay_linear",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "less",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "quote_volume",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 2
+        }
+      }
+    },
+    {
+      "alpha_id": "34bedde3003ae4de",
+      "expression": "sign(ts_decay_linear(zscore(simple_return:sum), window=24))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03513,
+      "ic": -0.03513,
+      "ic_ir": -0.192,
+      "t_stat": -36.99,
+      "observations": 37177,
+      "is_sharpe": 1.8198707350928178,
+      "features": [
+        "simple_return"
+      ],
+      "source_pool": "seed2026_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "sign",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_decay_linear",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 24
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "448f7802b26b5dec",
+      "expression": "less(winsorize(simple_return:last), winsorize(body_ratio:last))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02036,
+      "ic": -0.02036,
+      "ic_ir": -0.13,
+      "t_stat": -24.24,
+      "observations": 34978,
+      "is_sharpe": 1.7753856482373271,
+      "features": [
+        "body_ratio",
+        "simple_return"
+      ],
+      "source_pool": "seed2031_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "less",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "body_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "607a4952eb93a993",
+      "expression": "less(zscore(close:min), winsorize(order_imbalance:last))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01724,
+      "ic": -0.01724,
+      "ic_ir": -0.086,
+      "t_stat": -16.51,
+      "observations": 37198,
+      "is_sharpe": 1.7675957581806072,
+      "features": [
+        "close",
+        "order_imbalance"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "less",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "close",
+                "aggregation": "min"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "order_imbalance",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "e4774d40cce706ba",
+      "expression": "ts_var(signed_rank(quote_volume:mean), window=24)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01592,
+      "ic": -0.01592,
+      "ic_ir": -0.102,
+      "t_stat": -19.65,
+      "observations": 37177,
+      "is_sharpe": 1.740281647612272,
+      "features": [
+        "quote_volume"
+      ],
+      "source_pool": "seed2030_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_var",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "quote_volume",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 24
+        }
+      }
+    },
+    {
+      "alpha_id": "365c07e35fd23cf1",
+      "expression": "add(ts_decay_linear(signed_rank(simple_return:sum), window=3), rank(zscore(intrabar_volatility:sum)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.0528,
+      "ic": -0.0528,
+      "ic_ir": -0.227,
+      "t_stat": -43.81,
+      "observations": 37198,
+      "is_sharpe": 1.6130445617682179,
+      "features": [
+        "intrabar_volatility",
+        "simple_return"
+      ],
+      "source_pool": "seed2029_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_decay_linear",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 3
+            }
+          },
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "eabf1393105ad529",
+      "expression": "ts_max(less(rank(sell_quote_ratio:std), signed_rank(average_trade_size:min)), window=2)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01819,
+      "ic": -0.01819,
+      "ic_ir": -0.104,
+      "t_stat": -20.05,
+      "observations": 37198,
+      "is_sharpe": 1.5941574841706947,
+      "features": [
+        "average_trade_size",
+        "sell_quote_ratio"
+      ],
+      "source_pool": "seed314_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "less",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "sell_quote_ratio",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_size",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 2
+        }
+      }
+    },
+    {
+      "alpha_id": "4187b3ec7b30062b",
+      "expression": "ts_delta(greater(scale_maxabs(quote_imbalance:std), signed_rank(simple_return:sum)), window=72)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.02367,
+      "ic": 0.02367,
+      "ic_ir": 0.14,
+      "t_stat": 26.9,
+      "observations": 37042,
+      "is_sharpe": 1.5907719843426351,
+      "features": [
+        "quote_imbalance",
+        "simple_return"
+      ],
+      "source_pool": "seed2025_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_delta",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "greater",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_maxabs",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "quote_imbalance",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 72
+        }
+      }
+    },
+    {
+      "alpha_id": "34b59161ca1c4156",
+      "expression": "rank(mul(scale_l2(sell_quote_ratio:std), scale_l1(average_trade_quote:std)))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.02246,
+      "ic": 0.02246,
+      "ic_ir": 0.113,
+      "t_stat": 21.79,
+      "observations": 37200,
+      "is_sharpe": 1.541631536206641,
+      "features": [
+        "average_trade_quote",
+        "sell_quote_ratio"
+      ],
+      "source_pool": "seed314_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "mul",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_l2",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "sell_quote_ratio",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "scale_l1",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "5b642835c3a6417d",
+      "expression": "greater(sub(zscore(simple_return:sum), scale_l1(upper_shadow_ratio:last)), greater(scale_maxabs(body_ratio:std), signed_rank(simple_return:sum)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04182,
+      "ic": -0.04182,
+      "ic_ir": -0.229,
+      "t_stat": -44.13,
+      "observations": 37185,
+      "is_sharpe": 1.5123016938742837,
+      "features": [
+        "body_ratio",
+        "simple_return",
+        "upper_shadow_ratio"
+      ],
+      "source_pool": "seed2025_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "greater",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "sub",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "scale_l1",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "upper_shadow_ratio",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "greater",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_maxabs",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "body_ratio",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "4229e7966933d549",
+      "expression": "ts_rank(signed_rank(log_return:sum), window=8)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02473,
+      "ic": -0.02473,
+      "ic_ir": -0.146,
+      "t_stat": -28.11,
+      "observations": 37193,
+      "is_sharpe": 1.5079134572413235,
+      "features": [
+        "log_return"
+      ],
+      "source_pool": "seed2027_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "ac6f9095ce98334d",
+      "expression": "log(scale_l1(signed_rank(simple_return:mean)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.05722,
+      "ic": -0.05722,
+      "ic_ir": -0.183,
+      "t_stat": -33.56,
+      "observations": 33481,
+      "is_sharpe": 1.4511541097281133,
+      "features": [
+        "simple_return"
+      ],
+      "source_pool": "seed2030_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "log",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l1",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "9426393db4174111",
+      "expression": "greater(signed_rank(simple_return:sum), zscore(log_return:sum))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.0301,
+      "ic": 0.0301,
+      "ic_ir": 0.167,
+      "t_stat": 32.19,
+      "observations": 37176,
+      "is_sharpe": 1.4410204106063509,
+      "features": [
+        "log_return",
+        "simple_return"
+      ],
+      "source_pool": "seed2027_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "greater",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "45ea3a9505d47410",
+      "expression": "add(scale_maxabs(sell_quote_ratio:std), scale_l1(average_trade_quote:std))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01867,
+      "ic": 0.01867,
+      "ic_ir": 0.114,
+      "t_stat": 22.0,
+      "observations": 37200,
+      "is_sharpe": 1.3765178500172217,
+      "features": [
+        "average_trade_quote",
+        "sell_quote_ratio"
+      ],
+      "source_pool": "seed314_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_maxabs",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "sell_quote_ratio",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "scale_l1",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "c150b2b7ce8a2098",
+      "expression": "less(signed_rank(lower_shadow_ratio:last), signed_sqrt(body_ratio:last))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01815,
+      "ic": -0.01815,
+      "ic_ir": -0.117,
+      "t_stat": -21.79,
+      "observations": 34555,
+      "is_sharpe": 1.3564039289245533,
+      "features": [
+        "body_ratio",
+        "lower_shadow_ratio"
+      ],
+      "source_pool": "seed999_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "less",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "lower_shadow_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "signed_sqrt",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "body_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "584dd76761581553",
+      "expression": "rank(ts_decay_linear(winsorize(log_return:sum), window=72))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03198,
+      "ic": -0.03198,
+      "ic_ir": -0.148,
+      "t_stat": -28.56,
+      "observations": 37129,
+      "is_sharpe": 1.3532951402949498,
+      "features": [
+        "log_return"
+      ],
+      "source_pool": "seed2027_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_decay_linear",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 72
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "1c0760055d519a47",
+      "expression": "add(signed_rank(signed_sqrt(volume:last)), scale_l2(zscore(order_imbalance:last)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.02141,
+      "ic": -0.02141,
+      "ic_ir": -0.099,
+      "t_stat": -19.09,
+      "observations": 37199,
+      "is_sharpe": 1.3252759160841379,
+      "features": [
+        "order_imbalance",
+        "volume"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "volume",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "order_imbalance",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "d3d5436b185f17fd",
+      "expression": "greater(signed_rank(true_range:min), zscore(simple_return:sum))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.0414,
+      "ic": 0.0414,
+      "ic_ir": 0.229,
+      "t_stat": 44.1,
+      "observations": 37200,
+      "is_sharpe": 1.2786792760654824,
+      "features": [
+        "simple_return",
+        "true_range"
+      ],
+      "source_pool": "seed2030_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "greater",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "true_range",
+                "aggregation": "min"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "667b5de939b97c41",
+      "expression": "mul(signed_log1p(winsorize(log_return:sum)), ts_cov(ts_log_return(log_return:max, window=48), zscore(log_return:sum), window=240))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03823,
+      "ic": -0.03823,
+      "ic_ir": -0.166,
+      "t_stat": -31.94,
+      "observations": 36913,
+      "is_sharpe": 1.2499373748923768,
+      "features": [
+        "log_return"
+      ],
+      "source_pool": "seed2032_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "mul",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_log1p",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "ts_cov",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_log_return",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "max"
+                  }
+                ],
+                "params": {
+                  "window": 48
+                }
+              },
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 240
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "09eb22832f4d8dc5",
+      "expression": "ts_beta(scale_l2(zscore(intrabar_volatility:sum)), sqrt(winsorize(intrabar_volatility:sum)), window=48)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03146,
+      "ic": -0.03146,
+      "ic_ir": -0.151,
+      "t_stat": -29.09,
+      "observations": 37153,
+      "is_sharpe": 1.1376063521512876,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed555_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_beta",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "sqrt",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 48
+        }
+      }
+    },
+    {
+      "alpha_id": "8e136d00c381dd4b",
+      "expression": "ts_max(winsorize(zscore(simple_return:sum)), window=8)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04227,
+      "ic": -0.04227,
+      "ic_ir": -0.251,
+      "t_stat": -48.5,
+      "observations": 37193,
+      "is_sharpe": 1.1100720088616327,
+      "features": [
+        "simple_return"
+      ],
+      "source_pool": "seed2026_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "3d3b2fcb60a90d56",
+      "expression": "greater(ts_decay_linear(body_ratio:last, window=24), signed_rank(simple_return:sum))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.02284,
+      "ic": 0.02284,
+      "ic_ir": 0.135,
+      "t_stat": 25.81,
+      "observations": 36515,
+      "is_sharpe": 1.0956309173486913,
+      "features": [
+        "body_ratio",
+        "simple_return"
+      ],
+      "source_pool": "seed2025_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "greater",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_decay_linear",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "body_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {
+              "window": 24
+            }
+          },
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "0263f1946d7e038d",
+      "expression": "ts_decay_linear(scale_maxabs(zscore(log_return:mean)), window=8)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04277,
+      "ic": -0.04277,
+      "ic_ir": -0.211,
+      "t_stat": -40.68,
+      "observations": 37193,
+      "is_sharpe": 1.0630336394505364,
+      "features": [
+        "log_return"
+      ],
+      "source_pool": "seed2027_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_decay_linear",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_maxabs",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "91255768a2227828",
+      "expression": "ts_mean(signed_sqrt(taker_buy_ratio:last), window=8)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.00865,
+      "ic": -0.00865,
+      "ic_ir": -0.044,
+      "t_stat": -8.5,
+      "observations": 37193,
+      "is_sharpe": 1.058357554856281,
+      "features": [
+        "taker_buy_ratio"
+      ],
+      "source_pool": "seed101_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_mean",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_sqrt",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "taker_buy_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "75f9e90730c92b77",
+      "expression": "mul(less(body_ratio:last, intrabar_volatility:mean), zscore(simple_return:sum))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02725,
+      "ic": -0.02725,
+      "ic_ir": -0.153,
+      "t_stat": -29.24,
+      "observations": 36584,
+      "is_sharpe": 1.0333756000976657,
+      "features": [
+        "body_ratio",
+        "intrabar_volatility",
+        "simple_return"
+      ],
+      "source_pool": "seed1234_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "mul",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "less",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "body_ratio",
+                "aggregation": "last"
+              },
+              {
+                "type": "feature",
+                "name": "intrabar_volatility",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "db95d13de3f6bea1",
+      "expression": "signed_log1p(scale_l2(signed_rank(lower_shadow_ratio:min)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.00721,
+      "ic": -0.00721,
+      "ic_ir": -0.048,
+      "t_stat": -9.22,
+      "observations": 37021,
+      "is_sharpe": 1.0283244593897345,
+      "features": [
+        "lower_shadow_ratio"
+      ],
+      "source_pool": "seed2031_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "signed_log1p",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "lower_shadow_ratio",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "e1974dd7c30fb7d7",
+      "expression": "greater(abs(ts_regression_residual(quote_volume:min, quote_volume:std, window=2)), ts_decay_linear(demean(log_return:sum), window=12))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.03906,
+      "ic": 0.03906,
+      "ic_ir": 0.205,
+      "t_stat": 39.45,
+      "observations": 37189,
+      "is_sharpe": 1.0078748860096582,
+      "features": [
+        "log_return",
+        "quote_volume"
+      ],
+      "source_pool": "seed2030_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "greater",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "abs",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_regression_residual",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "quote_volume",
+                    "aggregation": "min"
+                  },
+                  {
+                    "type": "feature",
+                    "name": "quote_volume",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {
+                  "window": 2
+                }
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "ts_decay_linear",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "demean",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 12
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "c69dcb2bb37918c1",
+      "expression": "add(signed_log1p(signed_rank(simple_return:sum)), ts_max(zscore(log_return:mean), window=24))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04682,
+      "ic": -0.04682,
+      "ic_ir": -0.272,
+      "t_stat": -52.39,
+      "observations": 37177,
+      "is_sharpe": 1.0068262190688644,
+      "features": [
+        "log_return",
+        "simple_return"
+      ],
+      "source_pool": "seed2026_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_log1p",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "ts_max",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 24
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "1820c7520c04dfd3",
+      "expression": "less(zscore(log_return:mean), signed_rank(log_return:max))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.03424,
+      "ic": 0.03424,
+      "ic_ir": 0.177,
+      "t_stat": 34.07,
+      "observations": 37200,
+      "is_sharpe": 0.9967438058722602,
+      "features": [
+        "log_return"
+      ],
+      "source_pool": "seed2026_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "less",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "max"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "2e6fa4eee629ee62",
+      "expression": "demean(average_trade_quote:std)",
+      "sign": 1.0,
+      "depth": 1,
+      "fitness": 0.01645,
+      "ic": 0.01645,
+      "ic_ir": 0.083,
+      "t_stat": 16.08,
+      "observations": 37200,
+      "is_sharpe": 0.99114673162121,
+      "features": [
+        "average_trade_quote"
+      ],
+      "source_pool": "seed314_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "demean",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "average_trade_quote",
+            "aggregation": "std"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "e5bbe259a02d3e9d",
+      "expression": "ts_zscore(mul(winsorize(simple_return:mean), demean(volume_per_range:min)), window=240)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.02827,
+      "ic": 0.02827,
+      "ic_ir": 0.16,
+      "t_stat": 30.78,
+      "observations": 36961,
+      "is_sharpe": 0.9655017613182485,
+      "features": [
+        "simple_return",
+        "volume_per_range"
+      ],
+      "source_pool": "seed2031_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_zscore",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "mul",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "demean",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "volume_per_range",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 240
+        }
+      }
+    },
+    {
+      "alpha_id": "e8e61d55fdc07ce3",
+      "expression": "abs(rank(ts_argmax(low:last, window=48)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.0143,
+      "ic": -0.0143,
+      "ic_ir": -0.086,
+      "t_stat": -16.52,
+      "observations": 37143,
+      "is_sharpe": 0.9592462037184709,
+      "features": [
+        "low"
+      ],
+      "source_pool": "seed314_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "abs",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_argmax",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "low",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {
+                  "window": 48
+                }
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "614db99ee163d0d7",
+      "expression": "ts_rank(ts_return(close:last, window=5), window=3)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.0164,
+      "ic": -0.0164,
+      "ic_ir": -0.074,
+      "t_stat": -13.88,
+      "observations": 34799,
+      "is_sharpe": 0.9357215465176079,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_return",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "close",
+                "aggregation": "last"
+              }
+            ],
+            "params": {
+              "window": 5
+            }
+          }
+        ],
+        "params": {
+          "window": 3
+        }
+      }
+    },
+    {
+      "alpha_id": "16afe18655d1406e",
+      "expression": "ts_median(less(rank(sell_quote_ratio:std), signed_rank(average_trade_size:min)), window=12)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01849,
+      "ic": -0.01849,
+      "ic_ir": -0.101,
+      "t_stat": -19.46,
+      "observations": 37189,
+      "is_sharpe": 0.9214331927760627,
+      "features": [
+        "average_trade_size",
+        "sell_quote_ratio"
+      ],
+      "source_pool": "seed314_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_median",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "less",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "sell_quote_ratio",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_size",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 12
+        }
+      }
+    },
+    {
+      "alpha_id": "665047cc3bd5117a",
+      "expression": "add(ts_regression_residual(ts_log_return(close:last, window=3), zscore(order_imbalance:std), window=48), scale_l1(signed_log1p(volume:last)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03265,
+      "ic": -0.03265,
+      "ic_ir": -0.139,
+      "t_stat": -26.75,
+      "observations": 37149,
+      "is_sharpe": 0.9166925227524884,
+      "features": [
+        "close",
+        "order_imbalance",
+        "volume"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_regression_residual",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_log_return",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {
+                  "window": 3
+                }
+              },
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "order_imbalance",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 48
+            }
+          },
+          {
+            "type": "operator",
+            "op": "scale_l1",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_log1p",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "volume",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "6d26bd745dccf0ff",
+      "expression": "ts_max(signed_rank(log_return:sum), window=48)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.0321,
+      "ic": -0.0321,
+      "ic_ir": -0.17,
+      "t_stat": -32.73,
+      "observations": 37153,
+      "is_sharpe": 0.899287572216135,
+      "features": [
+        "log_return"
+      ],
+      "source_pool": "seed2026_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 48
+        }
+      }
+    },
+    {
+      "alpha_id": "be8eeb62d2764373",
+      "expression": "ts_max(sqrt(intrabar_volatility:mean), window=12)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.03761,
+      "ic": -0.03761,
+      "ic_ir": -0.136,
+      "t_stat": -26.26,
+      "observations": 37189,
+      "is_sharpe": 0.8308127546367128,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed1234_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "sqrt",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "intrabar_volatility",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 12
+        }
+      }
+    },
+    {
+      "alpha_id": "f3791c4d4e4c707e",
+      "expression": "add(ts_decay_linear(scale_maxabs(average_trade_quote:std), window=120), winsorize(zscore(average_trade_size:sum)))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.00893,
+      "ic": 0.00893,
+      "ic_ir": 0.052,
+      "t_stat": 9.95,
+      "observations": 37081,
+      "is_sharpe": 0.8202115128927758,
+      "features": [
+        "average_trade_quote",
+        "average_trade_size"
+      ],
+      "source_pool": "seed314_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_decay_linear",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_maxabs",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 120
+            }
+          },
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_size",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "4738c34e6a4b1fb4",
+      "expression": "ts_std(winsorize(intrabar_volatility:std), window=5)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02305,
+      "ic": -0.02305,
+      "ic_ir": -0.113,
+      "t_stat": -21.85,
+      "observations": 37196,
+      "is_sharpe": 0.8182932937685506,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed1234_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_std",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "intrabar_volatility",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 5
+        }
+      }
+    },
+    {
+      "alpha_id": "aa8ff2386db81982",
+      "expression": "ts_zscore(signed_rank(log_return:sum), window=2)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01375,
+      "ic": -0.01375,
+      "ic_ir": -0.091,
+      "t_stat": -17.48,
+      "observations": 37199,
+      "is_sharpe": 0.8046292671967221,
+      "features": [
+        "log_return"
+      ],
+      "source_pool": "seed2026_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_zscore",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 2
+        }
+      }
+    },
+    {
+      "alpha_id": "fbc9f624326ed173",
+      "expression": "rank(ts_mean(taker_buy_ratio:min, window=12))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.0158,
+      "ic": -0.0158,
+      "ic_ir": -0.068,
+      "t_stat": -13.09,
+      "observations": 37189,
+      "is_sharpe": 0.7811124693411025,
+      "features": [
+        "taker_buy_ratio"
+      ],
+      "source_pool": "seed101_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_mean",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "taker_buy_ratio",
+                "aggregation": "min"
+              }
+            ],
+            "params": {
+              "window": 12
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "7aa8b5a2512a0505",
+      "expression": "ts_max(signed_rank(intrabar_volatility:mean), window=240)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02727,
+      "ic": -0.02727,
+      "ic_ir": -0.121,
+      "t_stat": -23.33,
+      "observations": 36961,
+      "is_sharpe": 0.7785982053816637,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed2028_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "intrabar_volatility",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 240
+        }
+      }
+    },
+    {
+      "alpha_id": "eaf8d9cd119c8930",
+      "expression": "ts_zscore(scale_l2(scale_maxabs(vwap:min)), window=72)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01604,
+      "ic": -0.01604,
+      "ic_ir": -0.087,
+      "t_stat": -16.78,
+      "observations": 37129,
+      "is_sharpe": 0.7402271613575682,
+      "features": [
+        "vwap"
+      ],
+      "source_pool": "seed2026_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_zscore",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "scale_maxabs",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "vwap",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 72
+        }
+      }
+    },
+    {
+      "alpha_id": "ca80e3cfd8248d2f",
+      "expression": "greater(sub(ts_mean(close:last, window=5), signed_sqrt(volume:last)), neg(signed_sqrt(taker_buy_ratio:last)))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.0154,
+      "ic": 0.0154,
+      "ic_ir": 0.062,
+      "t_stat": 11.97,
+      "observations": 37195,
+      "is_sharpe": 0.7233240084973788,
+      "features": [
+        "close",
+        "taker_buy_ratio",
+        "volume"
+      ],
+      "source_pool": "seed101_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "greater",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "sub",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_mean",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {
+                  "window": 5
+                }
+              },
+              {
+                "type": "operator",
+                "op": "signed_sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "volume",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "neg",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "taker_buy_ratio",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "c85285f038c04492",
+      "expression": "less(zscore(close:min), zscore(num_trades:last))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01319,
+      "ic": -0.01319,
+      "ic_ir": -0.061,
+      "t_stat": -11.75,
+      "observations": 37199,
+      "is_sharpe": 0.7100335198666683,
+      "features": [
+        "close",
+        "num_trades"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "less",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "close",
+                "aggregation": "min"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "num_trades",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "f9fb1d8d0fbb5e80",
+      "expression": "ts_mean(taker_buy_ratio:min, window=2)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.01577,
+      "ic": -0.01577,
+      "ic_ir": -0.073,
+      "t_stat": -14.1,
+      "observations": 37198,
+      "is_sharpe": 0.6873728473906437,
+      "features": [
+        "taker_buy_ratio"
+      ],
+      "source_pool": "seed101_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_mean",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "taker_buy_ratio",
+            "aggregation": "min"
+          }
+        ],
+        "params": {
+          "window": 2
+        }
+      }
+    },
+    {
+      "alpha_id": "6a8c42ade0be594f",
+      "expression": "ts_return(winsorize(true_range:min), window=120)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01222,
+      "ic": -0.01222,
+      "ic_ir": -0.056,
+      "t_stat": -10.74,
+      "observations": 37068,
+      "is_sharpe": 0.6867714058565264,
+      "features": [
+        "true_range"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_return",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "true_range",
+                "aggregation": "min"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 120
+        }
+      }
+    },
+    {
+      "alpha_id": "8fc22dfe4d171aa9",
+      "expression": "ts_delta(winsorize(simple_return:mean), window=12)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02851,
+      "ic": -0.02851,
+      "ic_ir": -0.142,
+      "t_stat": -27.46,
+      "observations": 37188,
+      "is_sharpe": 0.6818363637002016,
+      "features": [
+        "simple_return"
+      ],
+      "source_pool": "seed2031_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_delta",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 12
+        }
+      }
+    },
+    {
+      "alpha_id": "b98a379e30ea1db2",
+      "expression": "ts_std(scale_maxabs(average_trade_quote:std), window=72)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01634,
+      "ic": 0.01634,
+      "ic_ir": 0.079,
+      "t_stat": 15.16,
+      "observations": 37129,
+      "is_sharpe": 0.6661833621516995,
+      "features": [
+        "average_trade_quote"
+      ],
+      "source_pool": "seed555_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_std",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_maxabs",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 72
+        }
+      }
+    },
+    {
+      "alpha_id": "b8dcbdeb82bc796f",
+      "expression": "abs(ts_median(winsorize(simple_return:max), window=2))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04245,
+      "ic": -0.04245,
+      "ic_ir": -0.165,
+      "t_stat": -31.78,
+      "observations": 37199,
+      "is_sharpe": 0.6484493509933014,
+      "features": [
+        "simple_return"
+      ],
+      "source_pool": "seed2032_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "abs",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_median",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "max"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 2
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "b98cdb9b30907bab",
+      "expression": "sqrt(mul(sqrt(intrabar_volatility:sum), signed_sqrt(body_ratio:mean)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04738,
+      "ic": -0.04738,
+      "ic_ir": -0.161,
+      "t_stat": -29.76,
+      "observations": 34272,
+      "is_sharpe": 0.642537447464441,
+      "features": [
+        "body_ratio",
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed2028_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "sqrt",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "mul",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "signed_sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "body_ratio",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "6a128047c3c73256",
+      "expression": "add(scale_l1(dollar_volume:last), ts_delta(true_range:mean, window=240))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01227,
+      "ic": -0.01227,
+      "ic_ir": -0.056,
+      "t_stat": -10.75,
+      "observations": 36959,
+      "is_sharpe": 0.6179216564358604,
+      "features": [
+        "dollar_volume",
+        "true_range"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l1",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "dollar_volume",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "ts_delta",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "true_range",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {
+              "window": 240
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "5db18463f0f0bb7e",
+      "expression": "signed_log1p(ts_max(rank(intrabar_volatility:last), window=5))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03727,
+      "ic": -0.03727,
+      "ic_ir": -0.155,
+      "t_stat": -29.94,
+      "observations": 37196,
+      "is_sharpe": 0.5725481921872853,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed1234_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "signed_log1p",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_max",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 5
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "aaef14b33341039f",
+      "expression": "ts_regression_residual(ts_return(close:last, window=5), winsorize(volume:last), window=8)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02186,
+      "ic": -0.02186,
+      "ic_ir": -0.089,
+      "t_stat": -17.14,
+      "observations": 37188,
+      "is_sharpe": 0.525889157014283,
+      "features": [
+        "close",
+        "volume"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_regression_residual",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_return",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "close",
+                "aggregation": "last"
+              }
+            ],
+            "params": {
+              "window": 5
+            }
+          },
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "29edd1ef58ed61bb",
+      "expression": "ts_max(winsorize(simple_return:sum), window=120)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02834,
+      "ic": -0.02834,
+      "ic_ir": -0.115,
+      "t_stat": -22.17,
+      "observations": 37081,
+      "is_sharpe": 0.5204452614581829,
+      "features": [
+        "simple_return"
+      ],
+      "source_pool": "seed2025_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 120
+        }
+      }
+    },
+    {
+      "alpha_id": "4798608651a870fb",
+      "expression": "signed_sqrt(add(zscore(num_trades:last), winsorize(order_imbalance:last)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01475,
+      "ic": -0.01475,
+      "ic_ir": -0.07,
+      "t_stat": -13.52,
+      "observations": 37199,
+      "is_sharpe": 0.5019670198406903,
+      "features": [
+        "num_trades",
+        "order_imbalance"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "signed_sqrt",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "add",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "num_trades",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "order_imbalance",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "4cbf2dae756266f2",
+      "expression": "greater(sub(ts_mean(dollar_volume:sum, window=5), signed_sqrt(volume:last)), sub(ts_mean(dollar_volume:sum, window=240), winsorize(volume:last)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01071,
+      "ic": -0.01071,
+      "ic_ir": -0.05,
+      "t_stat": -9.26,
+      "observations": 34698,
+      "is_sharpe": 0.4588917759718761,
+      "features": [
+        "dollar_volume",
+        "volume"
+      ],
+      "source_pool": "seed101_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "greater",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "sub",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_mean",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "dollar_volume",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {
+                  "window": 5
+                }
+              },
+              {
+                "type": "operator",
+                "op": "signed_sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "volume",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "sub",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_mean",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "dollar_volume",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {
+                  "window": 240
+                }
+              },
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "volume",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "53e9797678f2b8b1",
+      "expression": "greater(ts_corr(ts_var(average_trade_quote:mean, window=72), winsorize(average_trade_quote:std), window=24), ts_max(zscore(intrabar_volatility:mean), window=2))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.03292,
+      "ic": 0.03292,
+      "ic_ir": 0.139,
+      "t_stat": 26.72,
+      "observations": 37106,
+      "is_sharpe": 0.4524898724231757,
+      "features": [
+        "average_trade_quote",
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed555_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "greater",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_corr",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_var",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {
+                  "window": 72
+                }
+              },
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 24
+            }
+          },
+          {
+            "type": "operator",
+            "op": "ts_max",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 2
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "e6ca43d495bd8426",
+      "expression": "ts_sum(sub(winsorize(simple_return:sum), greater(simple_return:max, upper_shadow_ratio:max)), window=24)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03228,
+      "ic": -0.03228,
+      "ic_ir": -0.154,
+      "t_stat": -29.69,
+      "observations": 37177,
+      "is_sharpe": 0.4471519220903036,
+      "features": [
+        "simple_return",
+        "upper_shadow_ratio"
+      ],
+      "source_pool": "seed2025_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_sum",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "sub",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "greater",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "max"
+                  },
+                  {
+                    "type": "feature",
+                    "name": "upper_shadow_ratio",
+                    "aggregation": "max"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 24
+        }
+      }
+    },
+    {
+      "alpha_id": "3da5f6c525f883ae",
+      "expression": "ts_std(scale_l2(volume:sum), window=5)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01434,
+      "ic": -0.01434,
+      "ic_ir": -0.065,
+      "t_stat": -12.53,
+      "observations": 37196,
+      "is_sharpe": 0.40675802943631845,
+      "features": [
+        "volume"
+      ],
+      "source_pool": "seed777_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_std",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 5
+        }
+      }
+    },
+    {
+      "alpha_id": "2ae267ed1d5e6b80",
+      "expression": "rank(intrabar_volatility:min)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.03519,
+      "ic": -0.03519,
+      "ic_ir": -0.134,
+      "t_stat": -25.9,
+      "observations": 37194,
+      "is_sharpe": 0.40470535220170967,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed2029_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "intrabar_volatility",
+            "aggregation": "min"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "7ca73b8f1ccda097",
+      "expression": "less(zscore(simple_return:mean), zscore(log_return:sum))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.02378,
+      "ic": 0.02378,
+      "ic_ir": 0.117,
+      "t_stat": 22.61,
+      "observations": 37200,
+      "is_sharpe": 0.39744940677786716,
+      "features": [
+        "log_return",
+        "simple_return"
+      ],
+      "source_pool": "seed2027_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "less",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "0014cf24a76cb446",
+      "expression": "ts_sum(scale_maxabs(log_return:sum), window=12)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.03059,
+      "ic": -0.03059,
+      "ic_ir": -0.158,
+      "t_stat": -30.56,
+      "observations": 37189,
+      "is_sharpe": 0.3895683565733561,
+      "features": [
+        "log_return"
+      ],
+      "source_pool": "seed2026_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_sum",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_maxabs",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 12
+        }
+      }
+    },
+    {
+      "alpha_id": "cae86459a32a3c31",
+      "expression": "ts_zscore(close:last, window=24)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.03297,
+      "ic": -0.03297,
+      "ic_ir": -0.14,
+      "t_stat": -26.93,
+      "observations": 37177,
+      "is_sharpe": 0.3743842117375029,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_zscore",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "close",
+            "aggregation": "last"
+          }
+        ],
+        "params": {
+          "window": 24
+        }
+      }
+    },
+    {
+      "alpha_id": "534398551cef1445",
+      "expression": "ts_var(signed_rank(simple_return:sum), window=5)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02675,
+      "ic": -0.02675,
+      "ic_ir": -0.121,
+      "t_stat": -23.32,
+      "observations": 37196,
+      "is_sharpe": 0.34559842837907473,
+      "features": [
+        "simple_return"
+      ],
+      "source_pool": "seed2026_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_var",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 5
+        }
+      }
+    },
+    {
+      "alpha_id": "17ce5ed6ce888bcd",
+      "expression": "rank(intrabar_volatility:max)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.03596,
+      "ic": -0.03596,
+      "ic_ir": -0.138,
+      "t_stat": -26.59,
+      "observations": 37200,
+      "is_sharpe": 0.3300097848942456,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed2029_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "intrabar_volatility",
+            "aggregation": "max"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "32d62798338b3b76",
+      "expression": "ts_var(signed_sqrt(intrabar_volatility:sum), window=120)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02489,
+      "ic": -0.02489,
+      "ic_ir": -0.114,
+      "t_stat": -21.95,
+      "observations": 37081,
+      "is_sharpe": 0.32526673047518145,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed2028_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_var",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_sqrt",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "intrabar_volatility",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 120
+        }
+      }
+    },
+    {
+      "alpha_id": "98fcba0567f6b05b",
+      "expression": "ts_regression_residual(ts_regression_residual(volume:max, dollar_volume:max, window=8), winsorize(volume:last), window=8)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01053,
+      "ic": 0.01053,
+      "ic_ir": 0.048,
+      "t_stat": 9.25,
+      "observations": 37186,
+      "is_sharpe": 0.31298945446078325,
+      "features": [
+        "dollar_volume",
+        "volume"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_regression_residual",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_regression_residual",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "max"
+              },
+              {
+                "type": "feature",
+                "name": "dollar_volume",
+                "aggregation": "max"
+              }
+            ],
+            "params": {
+              "window": 8
+            }
+          },
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "c1f08eca3960a07a",
+      "expression": "ts_var(ts_log_return(close:last, window=2), window=8)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02689,
+      "ic": -0.02689,
+      "ic_ir": -0.084,
+      "t_stat": -16.21,
+      "observations": 37191,
+      "is_sharpe": 0.29390805612118753,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_var",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_log_return",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "close",
+                "aggregation": "last"
+              }
+            ],
+            "params": {
+              "window": 2
+            }
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "2f0e7ea82d632d01",
+      "expression": "abs(zscore(body_ratio:last))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.00851,
+      "ic": -0.00851,
+      "ic_ir": -0.059,
+      "t_stat": -11.47,
+      "observations": 37199,
+      "is_sharpe": 0.29064049680126397,
+      "features": [
+        "body_ratio"
+      ],
+      "source_pool": "seed2031_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "abs",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "body_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "da5c022a9e1db81f",
+      "expression": "ts_var(ts_return(signed_sqrt(close:min), window=2), window=3)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01765,
+      "ic": -0.01765,
+      "ic_ir": -0.064,
+      "t_stat": -12.39,
+      "observations": 37196,
+      "is_sharpe": 0.2503840793951094,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_var",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_return",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 2
+            }
+          }
+        ],
+        "params": {
+          "window": 3
+        }
+      }
+    },
+    {
+      "alpha_id": "0f45a99dd64bf108",
+      "expression": "neg(rank(intrabar_volatility:last))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.03357,
+      "ic": 0.03357,
+      "ic_ir": 0.138,
+      "t_stat": 26.56,
+      "observations": 37199,
+      "is_sharpe": 0.2037143895897799,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed555_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "neg",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "intrabar_volatility",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "a581d16c6f5cf872",
+      "expression": "sub(zscore(intrabar_volatility:sum), ts_zscore(trades_per_volume:mean, window=72))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02692,
+      "ic": -0.02692,
+      "ic_ir": -0.123,
+      "t_stat": -23.72,
+      "observations": 37129,
+      "is_sharpe": 0.17177572399063776,
+      "features": [
+        "intrabar_volatility",
+        "trades_per_volume"
+      ],
+      "source_pool": "seed555_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "sub",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "intrabar_volatility",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "ts_zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "trades_per_volume",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {
+              "window": 72
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "5b3adef0edda4c2c",
+      "expression": "mul(ts_median(volume:mean, window=24), ts_regression_residual(volume:max, dollar_volume:max, window=8))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.02149,
+      "ic": 0.02149,
+      "ic_ir": 0.097,
+      "t_stat": 18.72,
+      "observations": 37177,
+      "is_sharpe": 0.15663447586488918,
+      "features": [
+        "dollar_volume",
+        "volume"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "mul",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_median",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {
+              "window": 24
+            }
+          },
+          {
+            "type": "operator",
+            "op": "ts_regression_residual",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "max"
+              },
+              {
+                "type": "feature",
+                "name": "dollar_volume",
+                "aggregation": "max"
+              }
+            ],
+            "params": {
+              "window": 8
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "61671c1392a7e237",
+      "expression": "demean(ts_return(signed_sqrt(close:min), window=2))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03078,
+      "ic": -0.03078,
+      "ic_ir": -0.119,
+      "t_stat": -23.03,
+      "observations": 37198,
+      "is_sharpe": 0.14612127856378626,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "demean",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_return",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 2
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "55b20ee7ecb2442b",
+      "expression": "ts_cov(ts_log_return(log_return:max, window=48), zscore(log_return:sum), window=240)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02997,
+      "ic": -0.02997,
+      "ic_ir": -0.121,
+      "t_stat": -23.31,
+      "observations": 36913,
+      "is_sharpe": 0.14306032446898512,
+      "features": [
+        "log_return"
+      ],
+      "source_pool": "seed2032_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_cov",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_log_return",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "max"
+              }
+            ],
+            "params": {
+              "window": 48
+            }
+          },
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 240
+        }
+      }
+    },
+    {
+      "alpha_id": "38717ec784906bce",
+      "expression": "ts_min(ts_regression_residual(ts_log_return(close:last, window=3), zscore(order_imbalance:std), window=48), window=240)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.02026,
+      "ic": 0.02026,
+      "ic_ir": 0.064,
+      "t_stat": 12.34,
+      "observations": 36911,
+      "is_sharpe": 0.1356303931624588,
+      "features": [
+        "close",
+        "order_imbalance"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_min",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_regression_residual",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_log_return",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {
+                  "window": 3
+                }
+              },
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "order_imbalance",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 48
+            }
+          }
+        ],
+        "params": {
+          "window": 240
+        }
+      }
+    },
+    {
+      "alpha_id": "f210f0d265e8aa09",
+      "expression": "mul(signed_rank(simple_return:sum), demean(volume_per_range:min))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.0334,
+      "ic": 0.0334,
+      "ic_ir": 0.176,
+      "t_stat": 33.91,
+      "observations": 37194,
+      "is_sharpe": 0.12747519257456996,
+      "features": [
+        "simple_return",
+        "volume_per_range"
+      ],
+      "source_pool": "seed2031_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "mul",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "demean",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume_per_range",
+                "aggregation": "min"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "6bba81d7f4d31fa3",
+      "expression": "ts_rank(signed_rank(winsorize(intrabar_volatility:sum)), window=120)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01862,
+      "ic": -0.01862,
+      "ic_ir": -0.116,
+      "t_stat": -22.28,
+      "observations": 37081,
+      "is_sharpe": 0.11379072284426725,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "source_pool": "seed1234_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 120
+        }
+      }
+    },
+    {
+      "alpha_id": "574d3b59a316254a",
+      "expression": "ts_min(zscore(simple_return:sum), window=48)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.02462,
+      "ic": 0.02462,
+      "ic_ir": 0.131,
+      "t_stat": 25.3,
+      "observations": 37153,
+      "is_sharpe": 0.11098520994731788,
+      "features": [
+        "simple_return"
+      ],
+      "source_pool": "seed2031_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_min",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "simple_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 48
+        }
+      }
+    },
+    {
+      "alpha_id": "043c9db587c05627",
+      "expression": "ts_min(winsorize(quote_imbalance:last), window=48)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.0115,
+      "ic": -0.0115,
+      "ic_ir": -0.072,
+      "t_stat": -13.87,
+      "observations": 37153,
+      "is_sharpe": 0.09588386059131934,
+      "features": [
+        "quote_imbalance"
+      ],
+      "source_pool": "seed2031_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_min",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "quote_imbalance",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 48
+        }
+      }
+    },
+    {
+      "alpha_id": "fc11098b4dd1ceec",
+      "expression": "ts_min(ts_log_return(signed_log1p(close:min), window=72), window=240)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.01696,
+      "ic": 0.01696,
+      "ic_ir": 0.061,
+      "t_stat": 11.73,
+      "observations": 36889,
+      "is_sharpe": 0.09505897647027967,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_min",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_log_return",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_log1p",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 72
+            }
+          }
+        ],
+        "params": {
+          "window": 240
+        }
+      }
+    },
+    {
+      "alpha_id": "8058c4115043e323",
+      "expression": "signed_rank(signed_rank(quote_volume:min))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.00883,
+      "ic": -0.00883,
+      "ic_ir": -0.049,
+      "t_stat": -9.51,
+      "observations": 37194,
+      "is_sharpe": 0.07334710237781128,
+      "features": [
+        "quote_volume"
+      ],
+      "source_pool": "seed1234_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "signed_rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "quote_volume",
+                "aggregation": "min"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "e82b9acb9995b918",
+      "expression": "signed_sqrt(ts_regression_residual(volume:last, dollar_volume:last, window=8))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.02827,
+      "ic": 0.02827,
+      "ic_ir": 0.124,
+      "t_stat": 23.86,
+      "observations": 37193,
+      "is_sharpe": 0.06852921572413673,
+      "features": [
+        "dollar_volume",
+        "volume"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "signed_sqrt",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_regression_residual",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "last"
+              },
+              {
+                "type": "feature",
+                "name": "dollar_volume",
+                "aggregation": "last"
+              }
+            ],
+            "params": {
+              "window": 8
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "aa41d406d19c1ac1",
+      "expression": "mul(winsorize(ts_delta(close:mean, window=2)), add(winsorize(volume:last), scale_l1(volume:last)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01804,
+      "ic": -0.01804,
+      "ic_ir": -0.081,
+      "t_stat": -15.61,
+      "observations": 37197,
+      "is_sharpe": 0.06507829197077268,
+      "features": [
+        "close",
+        "volume"
+      ],
+      "source_pool": "seed101_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "mul",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_delta",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {
+                  "window": 2
+                }
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "add",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "volume",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "scale_l1",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "volume",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "61c143068700f8dd",
+      "expression": "mul(scale_l2(adv:std), demean(log_return:sum))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.03463,
+      "ic": -0.03463,
+      "ic_ir": -0.19,
+      "t_stat": -36.66,
+      "observations": 37200,
+      "is_sharpe": 0.06475117941877336,
+      "features": [
+        "adv",
+        "log_return"
+      ],
+      "source_pool": "seed2027_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "mul",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "adv",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "demean",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "log_return",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "c88ccfbba12c3ddf",
+      "expression": "scale_maxabs(ts_log_return(signed_log1p(close:min), window=72))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01502,
+      "ic": -0.01502,
+      "ic_ir": -0.057,
+      "t_stat": -11.02,
+      "observations": 37128,
+      "is_sharpe": 0.012625377020517716,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "scale_maxabs",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_log_return",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_log1p",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 72
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "1cc46a1ab88c9402",
+      "expression": "ts_rank(ts_regression_residual(volume:last, dollar_volume:last, window=8), window=3)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01127,
+      "ic": 0.01127,
+      "ic_ir": 0.054,
+      "t_stat": 10.38,
+      "observations": 36690,
+      "is_sharpe": -0.018843345518710378,
+      "features": [
+        "dollar_volume",
+        "volume"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_regression_residual",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "last"
+              },
+              {
+                "type": "feature",
+                "name": "dollar_volume",
+                "aggregation": "last"
+              }
+            ],
+            "params": {
+              "window": 8
+            }
+          }
+        ],
+        "params": {
+          "window": 3
+        }
+      }
+    },
+    {
+      "alpha_id": "4977b8914d6bf767",
+      "expression": "zscore(mul(sqrt(volume:last), zscore(taker_buy_ratio:last)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01552,
+      "ic": -0.01552,
+      "ic_ir": -0.077,
+      "t_stat": -14.84,
+      "observations": 37199,
+      "is_sharpe": -0.033378948848647755,
+      "features": [
+        "taker_buy_ratio",
+        "volume"
+      ],
+      "source_pool": "seed101_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "zscore",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "mul",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "volume",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "taker_buy_ratio",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "4473ad9e51218438",
+      "expression": "ts_std(rank(taker_buy_ratio:mean), window=48)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.007,
+      "ic": 0.007,
+      "ic_ir": 0.032,
+      "t_stat": 6.12,
+      "observations": 37153,
+      "is_sharpe": -0.0773549552978349,
+      "features": [
+        "taker_buy_ratio"
+      ],
+      "source_pool": "seed777_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_std",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "taker_buy_ratio",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 48
+        }
+      }
+    },
+    {
+      "alpha_id": "666783b3e77d3498",
+      "expression": "sign(ts_log_return(close:last, window=3))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02139,
+      "ic": -0.02139,
+      "ic_ir": -0.096,
+      "t_stat": -17.16,
+      "observations": 32015,
+      "is_sharpe": -0.07956383424097004,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "sign",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_log_return",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "close",
+                "aggregation": "last"
+              }
+            ],
+            "params": {
+              "window": 3
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "52f624d15283f48a",
+      "expression": "mul(ts_median(volume:mean, window=24), ts_zscore(taker_buy_ratio:last, window=120))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01396,
+      "ic": -0.01396,
+      "ic_ir": -0.068,
+      "t_stat": -13.02,
+      "observations": 37081,
+      "is_sharpe": -0.11060357035324654,
+      "features": [
+        "taker_buy_ratio",
+        "volume"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "mul",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_median",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {
+              "window": 24
+            }
+          },
+          {
+            "type": "operator",
+            "op": "ts_zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "taker_buy_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {
+              "window": 120
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "3b193efb001058ad",
+      "expression": "ts_var(ts_return(signed_sqrt(close:min), window=240), window=240)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.02124,
+      "ic": -0.02124,
+      "ic_ir": -0.068,
+      "t_stat": -13.0,
+      "observations": 36721,
+      "is_sharpe": -0.11651252925488309,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_var",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_return",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 240
+            }
+          }
+        ],
+        "params": {
+          "window": 240
+        }
+      }
+    },
+    {
+      "alpha_id": "fb88d0bdbbc70bb4",
+      "expression": "ts_median(ts_corr(volume:std, dollar_volume:std, window=24), window=24)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.02402,
+      "ic": 0.02402,
+      "ic_ir": 0.078,
+      "t_stat": 14.95,
+      "observations": 37154,
+      "is_sharpe": -0.12401570530043375,
+      "features": [
+        "dollar_volume",
+        "volume"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_median",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_corr",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "std"
+              },
+              {
+                "type": "feature",
+                "name": "dollar_volume",
+                "aggregation": "std"
+              }
+            ],
+            "params": {
+              "window": 24
+            }
+          }
+        ],
+        "params": {
+          "window": 24
+        }
+      }
+    },
+    {
+      "alpha_id": "56e0bb898194baea",
+      "expression": "signed_log1p(rank(taker_buy_ratio:mean))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01118,
+      "ic": -0.01118,
+      "ic_ir": -0.056,
+      "t_stat": -10.72,
+      "observations": 37200,
+      "is_sharpe": -0.13457721704810635,
+      "features": [
+        "taker_buy_ratio"
+      ],
+      "source_pool": "seed777_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "signed_log1p",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "taker_buy_ratio",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "caa6c98d1a883907",
+      "expression": "mul(sub(num_trades:max, true_range:sum), winsorize(volume:last))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01521,
+      "ic": -0.01521,
+      "ic_ir": -0.067,
+      "t_stat": -13.01,
+      "observations": 37199,
+      "is_sharpe": -0.173769080646189,
+      "features": [
+        "num_trades",
+        "true_range",
+        "volume"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "mul",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "sub",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "num_trades",
+                "aggregation": "max"
+              },
+              {
+                "type": "feature",
+                "name": "true_range",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "e41a4196ef8f1f75",
+      "expression": "ts_sum(ts_zscore(signed_rank(simple_return:sum), window=24), window=240)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.02094,
+      "ic": -0.02094,
+      "ic_ir": -0.124,
+      "t_stat": -23.81,
+      "observations": 36938,
+      "is_sharpe": -0.23053435332791236,
+      "features": [
+        "simple_return"
+      ],
+      "source_pool": "seed2025_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_sum",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_zscore",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 24
+            }
+          }
+        ],
+        "params": {
+          "window": 240
+        }
+      }
+    },
+    {
+      "alpha_id": "ed3b7ca90e3fa617",
+      "expression": "less(ts_regression_residual(volume:mean, dollar_volume:mean, window=8), signed_rank(volume:last))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01618,
+      "ic": -0.01618,
+      "ic_ir": -0.074,
+      "t_stat": -13.55,
+      "observations": 33149,
+      "is_sharpe": -0.2306790387145295,
+      "features": [
+        "dollar_volume",
+        "volume"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "less",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_regression_residual",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "mean"
+              },
+              {
+                "type": "feature",
+                "name": "dollar_volume",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {
+              "window": 8
+            }
+          },
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "bb6c3a12e9f44fef",
+      "expression": "ts_return(signed_sqrt(close:min), window=240)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01265,
+      "ic": -0.01265,
+      "ic_ir": -0.047,
+      "t_stat": -8.99,
+      "observations": 36960,
+      "is_sharpe": -0.3515250748821637,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_return",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_sqrt",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "close",
+                "aggregation": "min"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 240
+        }
+      }
+    },
+    {
+      "alpha_id": "270eb320be3effe6",
+      "expression": "ts_std(less(zscore(simple_return:mean), winsorize(log_return:mean)), window=24)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.00563,
+      "ic": -0.00563,
+      "ic_ir": -0.039,
+      "t_stat": -7.57,
+      "observations": 37177,
+      "is_sharpe": -0.4514445576572965,
+      "features": [
+        "log_return",
+        "simple_return"
+      ],
+      "source_pool": "seed2027_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_std",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "less",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "simple_return",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {}
+              },
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 24
+        }
+      }
+    },
+    {
+      "alpha_id": "76aa41fe2075dbb0",
+      "expression": "add(ts_decay_linear(demean(log_return:sum), window=72), ts_std(zscore(dollar_volume:std), window=24))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.00895,
+      "ic": -0.00895,
+      "ic_ir": -0.053,
+      "t_stat": -10.14,
+      "observations": 37129,
+      "is_sharpe": -0.46864804768935564,
+      "features": [
+        "dollar_volume",
+        "log_return"
+      ],
+      "source_pool": "seed2027_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_decay_linear",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "demean",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "log_return",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 72
+            }
+          },
+          {
+            "type": "operator",
+            "op": "ts_std",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "dollar_volume",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 24
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "1358e730c7b33852",
+      "expression": "add(ts_decay_linear(taker_buy_ratio:min, window=12), ts_regression_residual(volume:last, dollar_volume:last, window=24))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.0236,
+      "ic": 0.0236,
+      "ic_ir": 0.102,
+      "t_stat": 19.67,
+      "observations": 37177,
+      "is_sharpe": -0.5615326516253084,
+      "features": [
+        "dollar_volume",
+        "taker_buy_ratio",
+        "volume"
+      ],
+      "source_pool": "seed42_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_decay_linear",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "taker_buy_ratio",
+                "aggregation": "min"
+              }
+            ],
+            "params": {
+              "window": 12
+            }
+          },
+          {
+            "type": "operator",
+            "op": "ts_regression_residual",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "volume",
+                "aggregation": "last"
+              },
+              {
+                "type": "feature",
+                "name": "dollar_volume",
+                "aggregation": "last"
+              }
+            ],
+            "params": {
+              "window": 24
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "b8a81d10fd45d1af",
+      "expression": "neg(ts_log_return(signed_log1p(close:min), window=8))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.02641,
+      "ic": 0.02641,
+      "ic_ir": 0.104,
+      "t_stat": 19.97,
+      "observations": 37192,
+      "is_sharpe": -0.5669568253418584,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "neg",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_log_return",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_log1p",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 8
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "6fd4c8cce218bbb3",
+      "expression": "add(ts_regression_residual(ts_log_return(close:last, window=3), zscore(order_imbalance:std), window=48), sqrt(ts_argmin(true_range:min, window=3)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01623,
+      "ic": -0.01623,
+      "ic_ir": -0.076,
+      "t_stat": -14.66,
+      "observations": 37150,
+      "is_sharpe": -0.612045571546771,
+      "features": [
+        "close",
+        "order_imbalance",
+        "true_range"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "add",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_regression_residual",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_log_return",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {
+                  "window": 3
+                }
+              },
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "order_imbalance",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 48
+            }
+          },
+          {
+            "type": "operator",
+            "op": "sqrt",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_argmin",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "true_range",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {
+                  "window": 3
+                }
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "e7f0c32a35f18465",
+      "expression": "signed_rank(ts_zscore(ts_mean(close:last, window=240), window=8))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01608,
+      "ic": -0.01608,
+      "ic_ir": -0.073,
+      "t_stat": -14.06,
+      "observations": 36954,
+      "is_sharpe": -0.6766083699406592,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed777_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "signed_rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_zscore",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_mean",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {
+                  "window": 240
+                }
+              }
+            ],
+            "params": {
+              "window": 8
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "ca56cfb0225ea8dc",
+      "expression": "ts_var(ts_return(signed_sqrt(close:min), window=240), window=3)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.01592,
+      "ic": -0.01592,
+      "ic_ir": -0.06,
+      "t_stat": -11.5,
+      "observations": 36958,
+      "is_sharpe": -0.7681829190860167,
+      "features": [
+        "close"
+      ],
+      "source_pool": "seed888_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_var",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_return",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_sqrt",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "close",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 240
+            }
+          }
+        ],
+        "params": {
+          "window": 3
+        }
+      }
+    },
+    {
+      "alpha_id": "69c8124e38fe564c",
+      "expression": "ts_min(signed_sqrt(body_ratio:last), window=72)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.00646,
+      "ic": -0.00646,
+      "ic_ir": -0.043,
+      "t_stat": -8.38,
+      "observations": 37129,
+      "is_sharpe": -0.8345473778594421,
+      "features": [
+        "body_ratio"
+      ],
+      "source_pool": "seed2028_Universe50_2021-2026",
+      "node": {
+        "type": "operator",
+        "op": "ts_min",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_sqrt",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "body_ratio",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 72
+        }
+      }
+    }
+  ]
+}

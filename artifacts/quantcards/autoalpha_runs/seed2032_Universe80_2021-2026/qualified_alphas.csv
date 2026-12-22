@@ -1,0 +1,8 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+0777de7f1f5eb07f,"less(rank(neg(log_return:sum)), scale_l2(winsorize(log_return:sum)))",-1.0,3,-0.04318,1.815,3.105,0.961,0.487,2.823,0.03807,0.0
+509aba5fd358ac84,"ts_decay_linear(signed_rank(winsorize(simple_return:sum)), window=2)",-1.0,3,-0.04282,3.227,5.042,1.113,0.41,3.218,0.03566,0.491
+f3d9ba625a2970ea,"ts_max(rank(winsorize(log_return:sum)), window=24)",-1.0,3,-0.03685,1.974,6.074,0.105,0.178,0.369,0.03601,0.212
+773cd1d35b62de4c,"greater(ts_argmin(ts_sum(taker_sell_ratio:mean, window=24), window=2), zscore(winsorize(simple_return:mean)))",1.0,3,0.0356,2.599,3.244,1.065,0.333,3.019,0.03146,0.549
+c8fc86a1aa73c9b1,"ts_decay_linear(rank(log_return:sum), window=24)",-1.0,2,-0.03185,1.72,3.136,0.422,0.358,-0.49,0.01553,0.43
+537f4023f49e8e9c,abs(winsorize(quote_imbalance:std)),1.0,2,0.01784,1.871,1.988,0.958,0.143,1.499,0.01379,0.153
+1f9435f041462a7a,"ts_max(rank(quote_volume:last), window=24)",-1.0,2,-0.01401,1.263,4.357,0.052,0.352,1.465,-0.00771,0.45

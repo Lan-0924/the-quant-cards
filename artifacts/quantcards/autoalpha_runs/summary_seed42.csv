@@ -1,0 +1,5 @@
+universe,status,runtime_s,proposed,evaluated,pool_size,qualified,mean_is_sharpe,mean_oos_sharpe,top_alpha
+Universe20_2021-2026,SUCCESS,2050.0,6130,5986,29,0,,,None
+Universe50_2021-2026,SUCCESS,5462.0,6128,5986,37,1,2.95,-1.03,"signed_sqrt(ts_zscore(taker_buy_ratio:last, window=120))"
+Universe80_2021-2026,SUCCESS,10340.1,6130,5987,35,0,,,None
+Universe100_2021-2026,SUCCESS,14699.8,6128,5988,36,0,,,None

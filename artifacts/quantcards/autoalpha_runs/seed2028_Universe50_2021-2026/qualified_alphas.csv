@@ -1,0 +1,2 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+966a09fce2bb1160,scale_maxabs(rank(body_ratio:last)),-1.0,2,-0.02841,4.83,7.207,1.317,0.31,7.501,0.0307,0.0

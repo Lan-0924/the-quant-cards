@@ -1,0 +1,8 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+356e407b21022660,sqrt(signed_rank(simple_return:mean)),-1.0,2,-0.05838,2.041,2.812,1.59,0.333,3.007,0.05429,0.0
+4acf15ffd1981787,"mul(ts_var(signed_rank(log_return:mean), window=48), rank(scale_maxabs(simple_return:sum)))",-1.0,3,-0.04593,2.058,2.609,1.17,0.475,3.086,0.04475,0.645
+f3ea23c25a41a788,"ts_max(signed_rank(log_return:sum), window=5)",-1.0,2,-0.0434,2.058,3.546,0.456,0.16,2.131,0.03905,0.538
+fc687d13620745fc,"ts_zscore(ts_decay_linear(zscore(simple_return:sum), window=12), window=120)",-1.0,3,-0.04314,3.81,9.753,0.521,0.379,0.969,0.03289,0.432
+10f90c546de5e879,"ts_max(zscore(scale_l1(log_return:sum)), window=8)",-1.0,3,-0.0429,1.428,4.217,0.223,0.397,0.55,0.03947,0.442
+ee8261e22232ff06,"ts_sum(signed_rank(log_return:mean), window=12)",-1.0,2,-0.02552,1.137,1.649,0.446,0.498,-0.917,0.01313,0.688
+64b85073ae094f32,"ts_mean(rank(log_return:sum), window=24)",-1.0,2,-0.02129,1.038,1.658,0.327,0.264,-0.83,0.00434,0.651

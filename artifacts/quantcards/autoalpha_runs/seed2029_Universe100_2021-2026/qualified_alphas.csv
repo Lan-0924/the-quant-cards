@@ -1,0 +1,7 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+9bfe4868d7e44646,sqrt(signed_rank(simple_return:sum)),-1.0,2,-0.05826,1.824,2.432,1.615,0.365,4.016,0.05574,0.0
+b6b95ffcd2772fd7,rank(simple_return:last),-1.0,1,-0.03921,7.393,13.497,1.295,0.092,7.865,0.03176,0.121
+f5bb38a27cbb8ed6,"ts_rank(signed_rank(simple_return:sum), window=5)",-1.0,2,-0.02411,3.212,3.622,1.402,0.329,3.849,0.02537,0.552
+f0db0fed231085d3,"less(ts_log_return(volume_per_trade:sum, window=8), signed_rank(body_ratio:last))",-1.0,2,-0.02245,3.767,5.346,1.259,0.223,6.999,0.02363,0.606
+c9cd2bd41ec9d6b9,scale_maxabs(rank(taker_buy_ratio:min)),-1.0,2,-0.01869,2.038,1.931,1.037,0.187,2.955,0.01659,0.218
+fcfbd8a9727582f5,"ts_max(zscore(taker_buy_ratio:min), window=24)",-1.0,2,-0.01419,1.384,3.646,0.103,0.181,2.617,0.01261,0.339

@@ -1,0 +1,30 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+0a9f8d0f5aa0b961,"ts_return(signed_sqrt(scale_l2(low:sum)), window=2)",-1.0,3,0.02757,-0.02757,-0.162,-31.29,37198,['low']
+4adbafb6d7420934,"ts_mean(scale_l2(buy_quote_ratio:min), window=8)",-1.0,2,0.01972,-0.01972,-0.145,-27.88,37152,['buy_quote_ratio']
+9f7e274dc608173a,"mul(zscore(buy_quote_ratio:min), signed_rank(average_trade_size:min))",-1.0,2,0.01921,-0.01921,-0.164,-31.65,37194,"['average_trade_size', 'buy_quote_ratio']"
+8a77a0c79800a386,rank(buy_quote_ratio:min),-1.0,1,0.0187,-0.0187,-0.158,-30.47,37194,['buy_quote_ratio']
+280f37d58eb1071d,demean(buy_quote_ratio:min),-1.0,1,0.0187,-0.0187,-0.158,-30.47,37194,['buy_quote_ratio']
+ddc6a6b7231d2dfb,demean(buy_sell_ratio:min),-1.0,1,0.0187,-0.0187,-0.158,-30.46,37194,['buy_sell_ratio']
+77270cd5b1f10324,"ts_min(zscore(buy_quote_ratio:min), window=2)",-1.0,2,0.01827,-0.01827,-0.148,-28.49,37188,['buy_quote_ratio']
+a22fc2f42089aa7c,"ts_rank(signed_sqrt(ts_regression_residual(high:max, buy_quote_ratio:min, window=5)), window=120)",-1.0,3,0.01789,-0.01789,-0.138,-26.57,37077,"['buy_quote_ratio', 'high']"
+a706ec8fb4fc4187,rank(sell_quote_ratio:std),1.0,1,0.01783,0.01783,0.142,27.4,37200,['sell_quote_ratio']
+147203b62967c812,"ts_decay_linear(zscore(buy_quote_ratio:min), window=48)",-1.0,2,0.01754,-0.01754,-0.122,-23.38,36912,['buy_quote_ratio']
+7197e11dc1a29b8e,"add(signed_sqrt(scale_l2(low:sum)), ts_decay_linear(scale_l2(buy_quote_ratio:max), window=120))",1.0,3,0.01686,0.01686,0.103,19.8,37081,"['buy_quote_ratio', 'low']"
+ab9f3954c81bc966,rank(winsorize(sell_quote_ratio:last)),1.0,2,0.01642,0.01642,0.157,30.24,37199,['sell_quote_ratio']
+9849ea0bb4c3680e,"add(winsorize(sell_quote_ratio:last), scale_l2(average_trade_size:std))",1.0,2,0.01511,0.01511,0.144,27.69,37200,"['average_trade_size', 'sell_quote_ratio']"
+3503f4e6d93359f8,"add(scale_l1(average_trade_quote:std), scale_l2(buy_quote_ratio:max))",1.0,2,0.01342,0.01342,0.104,19.97,37200,"['average_trade_quote', 'buy_quote_ratio']"
+4279a1ad0fdd17ab,"ts_mean(ts_argmin(scale_l2(high:mean), window=24), window=2)",1.0,3,0.01326,0.01326,0.098,18.82,37176,['high']
+0d1bd1f7d93a7ae0,"add(scale_l2(low:min), scale_l1(buy_quote_ratio:min))",-1.0,2,0.01314,-0.01314,-0.102,-19.73,37194,"['buy_quote_ratio', 'low']"
+d20af7603b08c36e,"zscore(abs(ts_argmax(close:min, window=12)))",-1.0,3,0.01293,-0.01293,-0.1,-19.35,37177,['close']
+8e0c895abd73ac70,"ts_return(ts_median(ts_decay_linear(low:mean, window=8), window=8), window=12)",-1.0,3,0.01281,-0.01281,-0.077,-14.89,37174,['low']
+44f4145bb5cac358,signed_rank(zscore(buy_sell_ratio:std)),1.0,2,0.01249,0.01249,0.103,19.84,37200,['buy_sell_ratio']
+828069c62963cfc4,"log(signed_sqrt(ts_var(sell_quote_ratio:mean, window=72)))",1.0,3,0.01171,0.01171,0.085,16.4,37129,['sell_quote_ratio']
+18fbd91275e4366c,"ts_rank(signed_rank(buy_quote_ratio:min), window=72)",-1.0,2,0.01147,-0.01147,-0.107,-20.64,37125,['buy_quote_ratio']
+b5f226fc30b90073,"ts_delta(demean(low:max), window=3)",-1.0,2,0.01119,-0.01119,-0.085,-16.3,37197,['low']
+6e8de7d0e56737e6,"signed_sqrt(ts_regression_residual(high:max, buy_quote_ratio:min, window=5))",-1.0,2,0.0106,-0.0106,-0.084,-16.21,37196,"['buy_quote_ratio', 'high']"
+48081b8531622b4a,"zscore(rank(ts_regression_residual(high:max, buy_quote_ratio:min, window=5)))",-1.0,3,0.0106,-0.0106,-0.084,-16.21,37196,"['buy_quote_ratio', 'high']"
+7aa50e9026620ba1,"ts_corr(scale_l2(average_trade_size:min), scale_l1(low:min), window=24)",-1.0,2,0.01042,-0.01042,-0.082,-15.83,37056,"['average_trade_size', 'low']"
+4ae4a3b4abd8a899,"ts_decay_linear(zscore(average_trade_quote:std), window=2)",1.0,2,0.01,0.01,0.063,12.18,37199,['average_trade_quote']
+c295ca7e4909ac4d,demean(scale_maxabs(average_trade_quote:std)),1.0,2,0.00932,0.00932,0.061,11.75,37200,['average_trade_quote']
+8dee16232dbe3ca4,scale_maxabs(rank(scale_l1(average_trade_quote:std))),1.0,3,0.00932,0.00932,0.061,11.75,37200,['average_trade_quote']
+8bcf9aadfe8c86e6,"ts_median(ts_decay_linear(low:mean, window=8), window=8)",1.0,2,0.00726,0.00726,0.046,8.87,37186,['low']

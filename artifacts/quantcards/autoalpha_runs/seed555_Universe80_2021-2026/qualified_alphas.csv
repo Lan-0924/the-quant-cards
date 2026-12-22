@@ -1,0 +1,5 @@
+alpha_id,expression,sign,depth,is_ic,is_sharpe,is_fitness,turnover,max_drawdown,oos_sharpe,oos_ic,pool_corr
+3e8597b55dcccf01,winsorize(intrabar_volatility:max),-1.0,1,-0.03544,1.26,1.977,0.83,0.444,1.252,0.03444,0.0
+611df79ac4d3ea71,signed_rank(winsorize(buy_sell_ratio:min)),-1.0,2,-0.01813,1.447,1.183,1.056,0.267,2.301,0.0172,0.194
+05ea4176c468452d,"ts_skew(scale_l2(intrabar_volatility:sum), window=48)",-1.0,2,-0.01812,1.592,4.678,0.114,0.184,-0.119,0.01051,0.19
+d8b2dd55bc62ad15,signed_log1p(signed_sqrt(average_trade_quote:std)),1.0,2,0.01136,1.01,0.996,0.67,0.223,0.875,0.03098,0.172

@@ -1,0 +1,37 @@
+{
+  "rs_confirmation": {
+    "code_file": "head_shoulders.py",
+    "code_line": 86,
+    "formula": "r_shoulder = r_armpit + data[r_armpit+1:i].argmax() + 1",
+    "confirmed_at": "break_i - 1 (strictly before breakout bar)",
+    "uses_future_data": false
+  },
+  "pivot_confirmation_lag": {
+    "LS_LA_H_RA": "Each confirmed w=6 bars after its bar (rw_top/rw_bottom)",
+    "RS": "Dynamic: argmax in (r_armpit, current_bar-1), updated each bar",
+    "neckline": "Fixed once LA and RA are confirmed (before break_i)",
+    "all_before_break_i": true
+  },
+  "cnn_window": {
+    "bars": "[break_i-63, break_i]",
+    "uses_future_data": false,
+    "normalization": "Divided by close[break_i] -- causal"
+  },
+  "truncate_future_test": {
+    "cut_points_tested": 95,
+    "signal_cuts": 85,
+    "random_cuts": 10,
+    "K_extra_bars": 600,
+    "pass": 95,
+    "fail": 0,
+    "pass_rate": "100.0%"
+  },
+  "perturbation_test": {
+    "patterns_tested": 30,
+    "pass": 30,
+    "fail": 0
+  },
+  "overall_verdict": "PASS",
+  "fail_details": [],
+  "conclusion": "The H&S detector is causal. RS is the argmax of price in (r_armpit, break_i-1), confirmed strictly before break_i. LS, LA, H, RA are all confirmed via rolling-window extrema with lag w=6 bars before breakout. Neckline is fixed once RA is confirmed. CNN input uses only [break_i-63, break_i]. No post-break data feeds any rule. Truncate-future and perturbation tests confirm signal set stability."
+}

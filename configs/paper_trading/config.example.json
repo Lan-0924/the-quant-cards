@@ -1,0 +1,15 @@
+{
+  "data_start": "2026-09-01",
+  "live_start": "2026-11-01",
+  "executed_books": [
+    "Universe20_testnet|Alpha Pool|Equal Weight",
+    "Universe50_testnet|Alpha Pool|Equal Weight",
+    "Universe80_testnet|Alpha Pool|Equal Weight",
+    "Universe100_testnet|Alpha Pool|Equal Weight"
+  ],
+  "capital_usdt": 3750.0,
+  "max_drawdown_frac": 0.25,
+  "mvo_lookback_hours": 720,
+  "mvo_rebalance_hours": 168,
+  "mvo_max_weight": 0.25
+}

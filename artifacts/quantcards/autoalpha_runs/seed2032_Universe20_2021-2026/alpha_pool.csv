@@ -1,0 +1,19 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+388ea603e1dcaa62,sqrt(scale_maxabs(simple_return:mean)),-1.0,2,0.0563,-0.0563,-0.143,-24.56,29316,['simple_return']
+e4abd1225e8ab3d0,log(scale_maxabs(scale_l1(simple_return:sum))),-1.0,3,0.0563,-0.0563,-0.143,-24.56,29316,['simple_return']
+94c84bc446c4956b,scale_l2(sqrt(scale_l1(simple_return:mean))),-1.0,3,0.0563,-0.0563,-0.143,-24.56,29316,['simple_return']
+0bf7b9baa64cc5a7,"ts_max(scale_l1(simple_return:sum), window=2)",-1.0,2,0.04788,-0.04788,-0.172,-33.25,37199,['simple_return']
+0ace72887e4eb1a2,"signed_rank(ts_max(scale_l1(simple_return:sum), window=2))",-1.0,3,0.04788,-0.04788,-0.172,-33.25,37199,['simple_return']
+6233db5652775187,"ts_decay_linear(signed_rank(zscore(simple_return:mean)), window=8)",-1.0,3,0.0467,-0.0467,-0.171,-32.9,37193,['simple_return']
+7dc32cb4866e05e9,"ts_median(zscore(simple_return:sum), window=2)",-1.0,2,0.04528,-0.04528,-0.163,-31.41,37199,['simple_return']
+efb7ba0d0da9e41a,"ts_median(greater(add(quote_imbalance:max, taker_sell_ratio:max), zscore(log_return:sum)), window=2)",1.0,3,0.04464,0.04464,0.167,32.26,37160,"['log_return', 'quote_imbalance', 'taker_sell_ratio']"
+47847c6b250b682a,"less(signed_sqrt(zscore(simple_return:mean)), sqrt(rank(simple_return:mean)))",1.0,3,0.0445,0.0445,0.162,31.1,36776,['simple_return']
+84816e66443351e8,"ts_max(ts_median(zscore(simple_return:sum), window=2), window=5)",-1.0,3,0.04397,-0.04397,-0.171,-33.05,37195,['simple_return']
+6ac51a325d9b195f,"greater(add(quote_imbalance:max, taker_sell_ratio:max), zscore(log_return:sum))",1.0,2,0.04272,0.04272,0.156,29.89,36615,"['log_return', 'quote_imbalance', 'taker_sell_ratio']"
+ee5f0de3a0f70799,"mul(ts_max(scale_l1(simple_return:sum), window=2), rank(zscore(simple_return:sum)))",-1.0,3,0.04268,-0.04268,-0.162,-31.24,37199,['simple_return']
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+e34461d0ee7c47f8,signed_rank(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+6f52bcc36ba6b20c,demean(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+c0555d69d85b1df9,scale_l1(simple_return:mean),-1.0,1,0.04239,-0.04239,-0.149,-28.77,37200,['simple_return']
+338b5d1eec2c9c8c,demean(log_return:mean),-1.0,1,0.04224,-0.04224,-0.149,-28.66,37200,['log_return']
+ad324c212edccb0f,scale_maxabs(signed_rank(scale_l1(taker_sell_ratio:min))),-1.0,3,0.00572,-0.00572,-0.025,-4.78,37194,['taker_sell_ratio']

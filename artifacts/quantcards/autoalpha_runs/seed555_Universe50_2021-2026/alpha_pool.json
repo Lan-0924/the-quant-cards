@@ -1,0 +1,1064 @@
+{
+  "universe": "Universe50_2021-2026",
+  "seed": 555,
+  "train_start": "2022-01-01",
+  "train_end": "2026-03-31",
+  "test_start": "2026-04-01",
+  "test_end": "2026-09-29",
+  "count": 28,
+  "by_depth": {
+    "1": 6,
+    "2": 12,
+    "3": 10
+  },
+  "alphas": [
+    {
+      "alpha_id": "ca83c6a2943aeddb",
+      "expression": "ts_max(scale_l2(zscore(intrabar_volatility:sum)), window=5)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04106,
+      "ic": -0.04106,
+      "ic_ir": -0.151,
+      "t_stat": -29.03,
+      "observations": 37196,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 5
+        }
+      }
+    },
+    {
+      "alpha_id": "f1873b8b62e9d8c5",
+      "expression": "ts_sum(winsorize(winsorize(intrabar_volatility:sum)), window=3)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04075,
+      "ic": -0.04075,
+      "ic_ir": -0.141,
+      "t_stat": -27.27,
+      "observations": 37198,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_sum",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 3
+        }
+      }
+    },
+    {
+      "alpha_id": "1b27288f09ad3836",
+      "expression": "rank(intrabar_volatility:mean)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.04069,
+      "ic": -0.04069,
+      "ic_ir": -0.143,
+      "t_stat": -27.66,
+      "observations": 37200,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "intrabar_volatility",
+            "aggregation": "mean"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "c3f55a2d5f46c5d6",
+      "expression": "zscore(intrabar_volatility:mean)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.04069,
+      "ic": -0.04069,
+      "ic_ir": -0.143,
+      "t_stat": -27.66,
+      "observations": 37200,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "zscore",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "intrabar_volatility",
+            "aggregation": "mean"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "99993399a5ec87f2",
+      "expression": "demean(intrabar_volatility:mean)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.04069,
+      "ic": -0.04069,
+      "ic_ir": -0.143,
+      "t_stat": -27.66,
+      "observations": 37200,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "demean",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "intrabar_volatility",
+            "aggregation": "mean"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "c51674be8dd45f1a",
+      "expression": "scale_l1(intrabar_volatility:mean)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.04069,
+      "ic": -0.04069,
+      "ic_ir": -0.143,
+      "t_stat": -27.66,
+      "observations": 37200,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "scale_l1",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "intrabar_volatility",
+            "aggregation": "mean"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "fc61006ebfacc197",
+      "expression": "sqrt(intrabar_volatility:mean)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.04069,
+      "ic": -0.04069,
+      "ic_ir": -0.143,
+      "t_stat": -27.66,
+      "observations": 37200,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "sqrt",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "intrabar_volatility",
+            "aggregation": "mean"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "2f8fea9295211f07",
+      "expression": "signed_sqrt(scale_l2(intrabar_volatility:sum))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.04069,
+      "ic": -0.04069,
+      "ic_ir": -0.143,
+      "t_stat": -27.66,
+      "observations": 37200,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "signed_sqrt",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "intrabar_volatility",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "ae92a871b381e845",
+      "expression": "scale_maxabs(scale_l2(zscore(intrabar_volatility:sum)))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.04069,
+      "ic": -0.04069,
+      "ic_ir": -0.143,
+      "t_stat": -27.66,
+      "observations": 37200,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "scale_maxabs",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "27cf9b069fc9ccc6",
+      "expression": "signed_log1p(ts_sum(signed_log1p(intrabar_volatility:min), window=2))",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03747,
+      "ic": -0.03747,
+      "ic_ir": -0.137,
+      "t_stat": -26.38,
+      "observations": 37198,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "signed_log1p",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_sum",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "signed_log1p",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "min"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 2
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "40f2eeee43dda9f5",
+      "expression": "ts_min(neg(rank(intrabar_volatility:last)), window=3)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.03736,
+      "ic": 0.03736,
+      "ic_ir": 0.153,
+      "t_stat": 29.59,
+      "observations": 37198,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_min",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "neg",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 3
+        }
+      }
+    },
+    {
+      "alpha_id": "13becc97a734e5a3",
+      "expression": "ts_max(scale_l2(zscore(intrabar_volatility:sum)), window=48)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03617,
+      "ic": -0.03617,
+      "ic_ir": -0.149,
+      "t_stat": -28.79,
+      "observations": 37153,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 48
+        }
+      }
+    },
+    {
+      "alpha_id": "17ce5ed6ce888bcd",
+      "expression": "rank(intrabar_volatility:max)",
+      "sign": -1.0,
+      "depth": 1,
+      "fitness": 0.03596,
+      "ic": -0.03596,
+      "ic_ir": -0.138,
+      "t_stat": -26.59,
+      "observations": 37200,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "rank",
+        "operands": [
+          {
+            "type": "feature",
+            "name": "intrabar_volatility",
+            "aggregation": "max"
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "dbd83bae87811803",
+      "expression": "winsorize(winsorize(intrabar_volatility:max))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.03596,
+      "ic": -0.03596,
+      "ic_ir": -0.138,
+      "t_stat": -26.59,
+      "observations": 37200,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "winsorize",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "winsorize",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "intrabar_volatility",
+                "aggregation": "max"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "6b4384b37335d993",
+      "expression": "ts_min(scale_l2(winsorize(intrabar_volatility:sum)), window=8)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03562,
+      "ic": -0.03562,
+      "ic_ir": -0.121,
+      "t_stat": -23.34,
+      "observations": 37193,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_min",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "0f45a99dd64bf108",
+      "expression": "neg(rank(intrabar_volatility:last))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.03357,
+      "ic": 0.03357,
+      "ic_ir": 0.138,
+      "t_stat": 26.56,
+      "observations": 37199,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "neg",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "intrabar_volatility",
+                "aggregation": "last"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "53e9797678f2b8b1",
+      "expression": "greater(ts_corr(ts_var(average_trade_quote:mean, window=72), winsorize(average_trade_quote:std), window=24), ts_max(zscore(intrabar_volatility:mean), window=2))",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.03292,
+      "ic": 0.03292,
+      "ic_ir": 0.139,
+      "t_stat": 26.72,
+      "observations": 37106,
+      "features": [
+        "average_trade_quote",
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "greater",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "ts_corr",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "ts_var",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {
+                  "window": 72
+                }
+              },
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "average_trade_quote",
+                    "aggregation": "std"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 24
+            }
+          },
+          {
+            "type": "operator",
+            "op": "ts_max",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "mean"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {
+              "window": 2
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "09eb22832f4d8dc5",
+      "expression": "ts_beta(scale_l2(zscore(intrabar_volatility:sum)), sqrt(winsorize(intrabar_volatility:sum)), window=48)",
+      "sign": -1.0,
+      "depth": 3,
+      "fitness": 0.03146,
+      "ic": -0.03146,
+      "ic_ir": -0.151,
+      "t_stat": -29.09,
+      "observations": 37153,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_beta",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_l2",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "zscore",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "sqrt",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "winsorize",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "sum"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 48
+        }
+      }
+    },
+    {
+      "alpha_id": "c4718a6233411c35",
+      "expression": "ts_sum(neg(rank(intrabar_volatility:last)), window=240)",
+      "sign": 1.0,
+      "depth": 3,
+      "fitness": 0.02932,
+      "ic": 0.02932,
+      "ic_ir": 0.099,
+      "t_stat": 18.97,
+      "observations": 36961,
+      "features": [
+        "intrabar_volatility"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_sum",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "neg",
+            "operands": [
+              {
+                "type": "operator",
+                "op": "rank",
+                "operands": [
+                  {
+                    "type": "feature",
+                    "name": "intrabar_volatility",
+                    "aggregation": "last"
+                  }
+                ],
+                "params": {}
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 240
+        }
+      }
+    },
+    {
+      "alpha_id": "a581d16c6f5cf872",
+      "expression": "sub(zscore(intrabar_volatility:sum), ts_zscore(trades_per_volume:mean, window=72))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.02692,
+      "ic": -0.02692,
+      "ic_ir": -0.123,
+      "t_stat": -23.72,
+      "observations": 37129,
+      "features": [
+        "intrabar_volatility",
+        "trades_per_volume"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "sub",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "intrabar_volatility",
+                "aggregation": "sum"
+              }
+            ],
+            "params": {}
+          },
+          {
+            "type": "operator",
+            "op": "ts_zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "trades_per_volume",
+                "aggregation": "mean"
+              }
+            ],
+            "params": {
+              "window": 72
+            }
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "07f95c79aed87f65",
+      "expression": "ts_sum(scale_maxabs(buy_sell_ratio:min), window=8)",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01906,
+      "ic": -0.01906,
+      "ic_ir": -0.113,
+      "t_stat": -21.77,
+      "observations": 37152,
+      "features": [
+        "buy_sell_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_sum",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_maxabs",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "buy_sell_ratio",
+                "aggregation": "min"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 8
+        }
+      }
+    },
+    {
+      "alpha_id": "bc06c0cb7d8b4d2d",
+      "expression": "ts_median(signed_sqrt(average_trade_quote:std), window=5)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01798,
+      "ic": 0.01798,
+      "ic_ir": 0.086,
+      "t_stat": 16.67,
+      "observations": 37196,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_median",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_sqrt",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 5
+        }
+      }
+    },
+    {
+      "alpha_id": "afa9e154406953d5",
+      "expression": "ts_max(sqrt(average_trade_quote:std), window=120)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01737,
+      "ic": 0.01737,
+      "ic_ir": 0.081,
+      "t_stat": 15.53,
+      "observations": 37081,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_max",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "sqrt",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 120
+        }
+      }
+    },
+    {
+      "alpha_id": "d4d5ea501737066b",
+      "expression": "signed_rank(zscore(average_trade_quote:std))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01645,
+      "ic": 0.01645,
+      "ic_ir": 0.083,
+      "t_stat": 16.08,
+      "observations": 37200,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "signed_rank",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "zscore",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "22202c4eab93a188",
+      "expression": "neg(signed_sqrt(average_trade_quote:std))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01645,
+      "ic": -0.01645,
+      "ic_ir": -0.083,
+      "t_stat": -16.08,
+      "observations": 37200,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "neg",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_sqrt",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "ab98597f8620e0dd",
+      "expression": "sqrt(signed_rank(average_trade_quote:std))",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01645,
+      "ic": 0.01645,
+      "ic_ir": 0.083,
+      "t_stat": 16.08,
+      "observations": 37200,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "sqrt",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "signed_rank",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "53498edd9e382405",
+      "expression": "signed_log1p(scale_maxabs(buy_sell_ratio:min))",
+      "sign": -1.0,
+      "depth": 2,
+      "fitness": 0.01644,
+      "ic": -0.01644,
+      "ic_ir": -0.108,
+      "t_stat": -20.86,
+      "observations": 37194,
+      "features": [
+        "buy_sell_ratio"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "signed_log1p",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_maxabs",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "buy_sell_ratio",
+                "aggregation": "min"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {}
+      }
+    },
+    {
+      "alpha_id": "b98a379e30ea1db2",
+      "expression": "ts_std(scale_maxabs(average_trade_quote:std), window=72)",
+      "sign": 1.0,
+      "depth": 2,
+      "fitness": 0.01634,
+      "ic": 0.01634,
+      "ic_ir": 0.079,
+      "t_stat": 15.16,
+      "observations": 37129,
+      "features": [
+        "average_trade_quote"
+      ],
+      "node": {
+        "type": "operator",
+        "op": "ts_std",
+        "operands": [
+          {
+            "type": "operator",
+            "op": "scale_maxabs",
+            "operands": [
+              {
+                "type": "feature",
+                "name": "average_trade_quote",
+                "aggregation": "std"
+              }
+            ],
+            "params": {}
+          }
+        ],
+        "params": {
+          "window": 72
+        }
+      }
+    }
+  ]
+}

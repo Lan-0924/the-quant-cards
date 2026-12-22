@@ -1,0 +1,32 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+6f2adb2d81f5236b,log(signed_rank(simple_return:mean)),-1.0,2,0.05827,-0.05827,-0.222,-41.7,35316,['simple_return']
+3ba13909d858b95a,"mul(ts_var(scale_l2(log_return:sum), window=24), rank(zscore(simple_return:mean)))",-1.0,3,0.04985,-0.04985,-0.294,-56.61,37177,"['log_return', 'simple_return']"
+002950b0a2b3914a,"zscore(ts_decay_linear(neg(log_return:sum), window=8))",1.0,3,0.0463,0.0463,0.268,51.64,37193,['log_return']
+e2cd2d80640ac2ce,"ts_decay_linear(rank(log_return:sum), window=3)",-1.0,2,0.04507,-0.04507,-0.272,-52.48,37198,['log_return']
+30373f3b3b4bfaea,"ts_max(scale_l1(signed_rank(simple_return:sum)), window=3)",-1.0,3,0.04423,-0.04423,-0.282,-54.32,37198,['simple_return']
+c420059b28ce958f,"scale_l1(greater(rank(log_return:sum), zscore(simple_return:mean)))",1.0,3,0.04404,0.04404,0.303,58.43,37164,"['log_return', 'simple_return']"
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+6f52bcc36ba6b20c,demean(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+c0555d69d85b1df9,scale_l1(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+962e34c01c78bc8a,scale_l2(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+d3dafd20ba9034ee,"sub(rank(log_return:sum), scale_maxabs(vwap:min))",-1.0,2,0.04268,-0.04268,-0.262,-50.57,37200,"['log_return', 'vwap']"
+201afcda6f9a6415,demean(log_return:sum),-1.0,1,0.04264,-0.04264,-0.253,-48.76,37200,['log_return']
+220d53c5f9242814,"less(scale_maxabs(zscore(simple_return:mean)), less(zscore(simple_return:mean), signed_rank(log_return:sum)))",1.0,3,0.04047,0.04047,0.273,52.56,37194,"['log_return', 'simple_return']"
+bbf59927ae9127cd,"ts_rank(signed_rank(simple_return:sum), window=120)",-1.0,2,0.03852,-0.03852,-0.262,-50.41,37081,['simple_return']
+6a251821e02421b4,"ts_delta(ts_decay_linear(scale_maxabs(simple_return:sum), window=72), window=3)",-1.0,3,0.03781,-0.03781,-0.232,-44.71,37126,['simple_return']
+ccc5cb4e9965f582,"mul(scale_l2(dollar_volume:last), demean(log_return:sum))",-1.0,2,0.0372,-0.0372,-0.227,-43.76,37199,"['dollar_volume', 'log_return']"
+df6cdf3af2be22da,"less(signed_rank(vwap:min), signed_rank(log_return:sum))",-1.0,2,0.03608,-0.03608,-0.255,-48.93,36774,"['log_return', 'vwap']"
+cdfe029fa3d68467,"ts_std(demean(log_return:sum), window=24)",-1.0,2,0.03607,-0.03607,-0.259,-49.89,37177,['log_return']
+0deeece1a1320c51,"zscore(ts_std(demean(log_return:sum), window=24))",-1.0,3,0.03607,-0.03607,-0.259,-49.89,37177,['log_return']
+af6a927ff2348019,"ts_std(scale_maxabs(simple_return:sum), window=24)",-1.0,2,0.03386,-0.03386,-0.151,-29.09,37177,['simple_return']
+dff023a3549d5289,"ts_rank(scale_maxabs(scale_l2(simple_return:sum)), window=48)",-1.0,3,0.03374,-0.03374,-0.242,-46.66,37153,['simple_return']
+ed64da0eb81ea681,"ts_var(neg(log_return:sum), window=48)",-1.0,2,0.033,-0.033,-0.137,-26.43,37153,['log_return']
+a4f28bb363836375,"ts_var(scale_l2(log_return:sum), window=120)",-1.0,2,0.03274,-0.03274,-0.15,-28.84,37081,['log_return']
+55f057a43e7e67da,"signed_sqrt(ts_var(scale_l2(log_return:sum), window=120))",-1.0,3,0.03274,-0.03274,-0.15,-28.84,37081,['log_return']
+f90cf8742ea6c31e,"ts_var(signed_rank(log_return:sum), window=72)",-1.0,2,0.03181,-0.03181,-0.137,-26.42,37129,['log_return']
+5dd54658c40f5421,"ts_var(signed_rank(simple_return:mean), window=12)",-1.0,2,0.03151,-0.03151,-0.153,-29.47,37189,['simple_return']
+4b136ef33e5acd67,"less(zscore(simple_return:mean), signed_rank(log_return:sum))",1.0,2,0.02957,0.02957,0.213,41.0,37193,"['log_return', 'simple_return']"
+e67dec29b9787110,"ts_decay_linear(scale_maxabs(simple_return:sum), window=72)",-1.0,2,0.02741,-0.02741,-0.166,-31.9,37129,['simple_return']
+d00f4297ff9fadb9,"ts_delta(signed_rank(log_return:sum), window=3)",-1.0,2,0.02663,-0.02663,-0.176,-34.03,37197,['log_return']
+4f869db3cdb5225b,"ts_std(ts_std(demean(log_return:sum), window=24), window=24)",-1.0,3,0.02592,-0.02592,-0.202,-38.99,37154,['log_return']
+ba23fdc965662e91,"less(ts_var(scale_l2(log_return:sum), window=120), scale_l1(signed_rank(simple_return:sum)))",-1.0,3,0.0183,-0.0183,-0.139,-26.4,36216,"['log_return', 'simple_return']"

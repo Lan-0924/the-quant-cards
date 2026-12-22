@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Alpha Allocation Scheme Comparison: Equal Weight vs. MVO vs. Turnover-Aware MVO}
+\label{tab:mvo_allocation_comparison}
+\begin{tabular}{lllccccccr}
+\toprule
+\textbf{Universe} & \shortstack{\textbf{Allocation}\\\textbf{Method}} & \shortstack{\textbf{Alpha}\\\textbf{Set}} & \shortstack{\textbf{Cost}\\\textbf{(bps)}} & \shortstack{\textbf{Net}\\\textbf{Sharpe}} & \shortstack{\textbf{Net}\\\textbf{Return}} & \shortstack{\textbf{Max}\\\textbf{DD}} & \shortstack{\textbf{Daily}\\\textbf{Turnover}} & \shortstack{\textbf{Mean}\\\bm{$N_{\text{eff}}$}} & \textbf{Fallback} \\
+\midrule
+\textbf{Universe 50} & Equal Weight & Full Pool (121) & 0.0 & 4.674 & +170.2\% & 26.6\% & 18.05 & 121.0 & 0.0\% \\
+ & Equal Weight & Full Pool (121) & 6.0 & \textbf{1.980} & \textbf{+72.1\%} & 31.7\% & 18.05 & 121.0 & 0.0\% \\
+ & Walk-Forward MVO & Full Pool (121) & 0.0 & 5.658 & +124.5\% & 19.4\% & 28.22 & 17.3 & 0.0\% \\
+ & Walk-Forward MVO & Full Pool (121) & 6.0 & -1.308 & -28.8\% & 36.6\% & 28.22 & 17.3 & 0.0\% \\
+ & Turnover-Aware MVO & Full Pool (121) & 0.0 & 2.843 & +161.7\% & 49.8\% & 21.75 & 4.2 & 0.0\% \\
+ & Turnover-Aware MVO & Full Pool (121) & 6.0 & \textbf{0.767} & \textbf{+43.6\%} & 51.0\% & 21.75 & 4.2 & 0.0\% \\
+\midrule
+\textbf{Universe 50} & Equal Weight & Qualified (15) & 0.0 & 8.345 & +138.7\% & 13.9\% & 30.20 & 15.0 & 0.0\% \\
+ & Equal Weight & Qualified (15) & 6.0 & -1.520 & -25.3\% & 33.2\% & 30.20 & 15.0 & 0.0\% \\
+ & Walk-Forward MVO & Qualified (15) & 0.0 & 8.435 & +128.6\% & 8.4\% & 31.13 & 6.1 & 0.0\% \\
+ & Walk-Forward MVO & Qualified (15) & 6.0 & -2.653 & -40.5\% & 47.9\% & 31.13 & 6.1 & 0.0\% \\
+ & Turnover-Aware MVO & Qualified (15) & 0.0 & 7.384 & +130.8\% & 11.9\% & 28.73 & 4.0 & 0.0\% \\
+ & Turnover-Aware MVO & Qualified (15) & 6.0 & -1.427 & -25.3\% & 39.7\% & 28.73 & 4.0 & 0.0\% \\
+\midrule
+\textbf{Universe 100} & Equal Weight & Full Pool (137) & 0.0 & 2.841 & +104.7\% & 33.0\% & 19.28 & 137.0 & 0.0\% \\
+ & Equal Weight & Full Pool (137) & 6.0 & -0.002 & -0.1\% & 53.6\% & 19.28 & 137.0 & 0.0\% \\
+ & Walk-Forward MVO & Full Pool (137) & 0.0 & 7.420 & +118.6\% & 11.3\% & 29.26 & 16.8 & 0.0\% \\
+ & Walk-Forward MVO & Full Pool (137) & 6.0 & -2.525 & -40.4\% & 41.1\% & 29.26 & 16.8 & 0.0\% \\
+ & Turnover-Aware MVO & Full Pool (137) & 0.0 & 2.263 & +188.2\% & 74.9\% & 17.13 & 4.2 & 0.0\% \\
+ & Turnover-Aware MVO & Full Pool (137) & 6.0 & \textbf{1.144} & \textbf{+95.2\%} & 94.3\% & 17.13 & 4.2 & 0.0\% \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\footnotesize
+\textit{Source:} \texttt{experiments/alpha\_level\_mvo\_6bps/} and \texttt{experiments/turnover\_aware\_mvo/}. Evaluated over the 4,368-hour Test Period. Covariance estimated with Ledoit--Wolf (2004) analytical shrinkage on a 720-hour trailing window with weekly rebalancing (168h) and a 25\% concentration ceiling.
+\end{table}

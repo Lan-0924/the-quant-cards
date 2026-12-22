@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Candle pressure",
+    "idea": "Upper-shadow pressure minus the cross-sectionally demeaned candle body.",
+    "expression": "sub(signed_sqrt(upper_shadow_ratio:last), demean(body_ratio:last))"
+  },
+  {
+    "name": "Short-term reversal",
+    "idea": "Fade the assets that rose most over the last day.",
+    "expression": "neg(rank(ts_return(close, window=24)))"
+  },
+  {
+    "name": "Order-flow imbalance",
+    "idea": "Favour assets with persistent buy-side imbalance over 12 hours.",
+    "expression": "rank(ts_mean(order_imbalance, window=12))"
+  },
+  {
+    "name": "Price–volume divergence",
+    "idea": "Prefer assets whose volume and price ranks stopped moving together.",
+    "expression": "neg(ts_corr(rank(volume), rank(close), window=48))"
+  },
+  {
+    "name": "Low volatility",
+    "idea": "Tilt towards assets with calmer returns over the last three days.",
+    "expression": "neg(zscore(ts_std(log_return, window=72)))"
+  },
+  {
+    "name": "Taker-buy surge",
+    "idea": "Unusually high aggressive buying relative to each asset's own day.",
+    "expression": "ts_zscore(taker_buy_ratio, window=24)"
+  }
+]

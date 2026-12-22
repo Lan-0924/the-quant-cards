@@ -1,0 +1,40 @@
+alpha_id,expression,sign,depth,fitness,ic,ic_ir,t_stat,observations,features
+e409bbffbcd7c92d,"add(mul(scale_maxabs(intrabar_volatility:mean), zscore(simple_return:sum)), signed_rank(sqrt(simple_return:mean)))",-1.0,3,0.05993,-0.05993,-0.226,-42.47,35316,"['intrabar_volatility', 'simple_return']"
+3578ced008ed0b25,log(signed_sqrt(simple_return:sum)),-1.0,2,0.05827,-0.05827,-0.222,-41.7,35316,['simple_return']
+1ffbcb629df05991,sqrt(simple_return:mean),-1.0,1,0.05826,-0.05826,-0.222,-41.69,35316,['simple_return']
+f7fdb497c26a5148,scale_l1(sqrt(simple_return:mean)),-1.0,2,0.05826,-0.05826,-0.222,-41.69,35316,['simple_return']
+f9b9ebc5829816e5,scale_l2(sqrt(simple_return:mean)),-1.0,2,0.05826,-0.05826,-0.222,-41.69,35316,['simple_return']
+fc0797335dc51a70,"add(zscore(intrabar_volatility:sum), scale_maxabs(body_ratio:last))",-1.0,2,0.05246,-0.05246,-0.244,-47.12,37199,"['body_ratio', 'intrabar_volatility']"
+879e057dafd696ec,"scale_l1(add(zscore(intrabar_volatility:sum), scale_maxabs(body_ratio:last)))",-1.0,3,0.05246,-0.05246,-0.244,-47.12,37199,"['body_ratio', 'intrabar_volatility']"
+57a2bc95d3e1ca72,"sub(sqrt(simple_return:last), zscore(intrabar_volatility:mean))",1.0,2,0.05095,0.05095,0.173,32.85,36072,"['intrabar_volatility', 'simple_return']"
+254c57fdb2772494,sqrt(simple_return:last),-1.0,1,0.04908,-0.04908,-0.215,-40.74,36067,['simple_return']
+e628d82f907019b4,"ts_max(mul(scale_maxabs(intrabar_volatility:mean), zscore(simple_return:sum)), window=2)",-1.0,3,0.04794,-0.04794,-0.322,-62.04,37199,"['intrabar_volatility', 'simple_return']"
+ca902ce20985d154,"ts_decay_linear(scale_l1(zscore(simple_return:sum)), window=8)",-1.0,3,0.04595,-0.04595,-0.279,-53.87,37193,['simple_return']
+f3c5eaa568a61d62,"greater(sub(sqrt(simple_return:last), zscore(intrabar_volatility:mean)), signed_rank(zscore(body_ratio:last)))",1.0,3,0.04532,0.04532,0.196,36.45,34713,"['body_ratio', 'intrabar_volatility', 'simple_return']"
+f800c90295be9393,"ts_median(sub(zscore(simple_return:sum), scale_l1(body_ratio:last)), window=2)",-1.0,3,0.04318,-0.04318,-0.259,-50.02,37197,"['body_ratio', 'simple_return']"
+71ebea1a335cabc2,rank(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+6f52bcc36ba6b20c,demean(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+c0555d69d85b1df9,scale_l1(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+962e34c01c78bc8a,scale_l2(simple_return:mean),-1.0,1,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+a240574a0ffccb5f,signed_sqrt(scale_l1(signed_sqrt(simple_return:sum))),-1.0,3,0.0428,-0.0428,-0.254,-48.97,37200,['simple_return']
+dbc88c3112794510,"ts_sum(zscore(simple_return:sum), window=3)",-1.0,2,0.04174,-0.04174,-0.252,-48.6,37198,['simple_return']
+408e6120e9176b56,"mul(scale_maxabs(intrabar_volatility:mean), zscore(simple_return:sum))",-1.0,2,0.04127,-0.04127,-0.257,-49.65,37200,"['intrabar_volatility', 'simple_return']"
+22f75708aa276861,"ts_sum(add(zscore(intrabar_volatility:sum), scale_maxabs(body_ratio:last)), window=8)",-1.0,3,0.04075,-0.04075,-0.172,-33.17,37185,"['body_ratio', 'intrabar_volatility']"
+212ca99f7d62f30f,"add(scale_l2(body_ratio:last), sqrt(simple_return:last))",-1.0,2,0.04045,-0.04045,-0.185,-35.21,36071,"['body_ratio', 'simple_return']"
+2067e84c7d3791c2,sqrt(winsorize(scale_maxabs(intrabar_volatility:mean))),-1.0,3,0.03957,-0.03957,-0.167,-32.26,37200,['intrabar_volatility']
+21a2fee90a4b15e1,winsorize(intrabar_volatility:mean),-1.0,1,0.03957,-0.03957,-0.167,-32.26,37200,['intrabar_volatility']
+a456ce98205026ae,neg(scale_maxabs(intrabar_volatility:mean)),1.0,2,0.03957,0.03957,0.167,32.26,37200,['intrabar_volatility']
+715d141418010d7f,signed_rank(zscore(intrabar_volatility:mean)),-1.0,2,0.03957,-0.03957,-0.167,-32.26,37200,['intrabar_volatility']
+4c4f278a31776589,scale_l1(zscore(zscore(intrabar_volatility:mean))),-1.0,3,0.03957,-0.03957,-0.167,-32.26,37200,['intrabar_volatility']
+62b9169d25628959,scale_l1(signed_rank(zscore(intrabar_volatility:mean))),-1.0,3,0.03957,-0.03957,-0.167,-32.26,37200,['intrabar_volatility']
+197390ebc0cecf91,"ts_sum(neg(signed_log1p(intrabar_volatility:min)), window=5)",1.0,3,0.03652,0.03652,0.157,30.26,37196,['intrabar_volatility']
+a73b47dc51a6a74e,"abs(ts_decay_linear(rank(intrabar_volatility:last), window=8))",-1.0,3,0.03628,-0.03628,-0.158,-30.49,37193,['intrabar_volatility']
+c3a54ff98a7b4f9e,"ts_max(neg(scale_maxabs(intrabar_volatility:mean)), window=5)",1.0,3,0.03597,0.03597,0.152,29.26,37196,['intrabar_volatility']
+f6834e336c5b5e06,zscore(zscore(body_ratio:last)),-1.0,2,0.03595,-0.03595,-0.297,-57.31,37199,['body_ratio']
+2af20d56b96fea7c,scale_maxabs(signed_sqrt(body_ratio:last)),-1.0,2,0.03595,-0.03595,-0.297,-57.31,37199,['body_ratio']
+a1e778f85d887f3e,signed_rank(zscore(body_ratio:last)),-1.0,2,0.03595,-0.03595,-0.297,-57.31,37199,['body_ratio']
+51d46cbc83227663,"ts_max(sqrt(intrabar_volatility:sum), window=12)",-1.0,2,0.0359,-0.0359,-0.157,-30.22,37189,['intrabar_volatility']
+2ba7b173a81ae69e,signed_rank(winsorize(intrabar_volatility:max)),-1.0,2,0.03496,-0.03496,-0.163,-31.48,37200,['intrabar_volatility']
+95b9f1a23f23104d,"ts_std(zscore(intrabar_volatility:sum), window=5)",-1.0,2,0.03282,-0.03282,-0.253,-48.82,37196,['intrabar_volatility']
+29c28326bcfe569b,"ts_rank(neg(scale_maxabs(intrabar_volatility:mean)), window=120)",1.0,3,0.01812,0.01812,0.13,25.07,37081,['intrabar_volatility']
+565928350cf60222,abs(zscore(zscore(intrabar_volatility:std))),-1.0,3,0.00596,-0.00596,-0.042,-8.03,37200,['intrabar_volatility']

@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\caption{Test Period Portfolio Performance under Frictionless and Institutional Transaction Costs}
+\label{tab:four_portfolio_costs}
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Universe} & \shortstack{\textbf{Portfolio}\\\textbf{Set}} & \textbf{Alphas} & \shortstack{\textbf{Cost}\\\textbf{(bps)}} & \shortstack{\textbf{Net}\\\textbf{Sharpe}} & \shortstack{\textbf{Net}\\\textbf{Return}} & \textbf{CAGR} & \shortstack{\textbf{Max}\\\textbf{DD}} & \textbf{Turnover} & \shortstack{\textbf{Margin}\\\textbf{(bps)}} \\
+\midrule
+Universe20 & Alpha Pool & 87 & 0.0 & 1.063 & 50.1\% & 126.9\% & 62.8\% & 0.7908 & 1.46 \\
+Universe20 & Qualified Alphas & 15 & 0.0 & 1.624 & 44.6\% & 110.5\% & 29.8\% & 1.0441 & 0.98 \\
+Universe20 & Alpha Pool & 87 & 6.0 & -1.123 & -52.9\% & -78.1\% & 104.3\% & 0.7908 & -1.54 \\
+Universe20 & Qualified Alphas & 15 & 6.0 & -3.327 & -91.5\% & -99.3\% & 101.7\% & 1.0441 & -2.02 \\
+Universe50 & Alpha Pool & 121 & 0.0 & 4.674 & 170.2\% & 641.6\% & 26.6\% & 0.7522 & 5.21 \\
+Universe50 & Qualified Alphas & 15 & 0.0 & 8.345 & 138.7\% & 477.9\% & 13.9\% & 1.2582 & 2.54 \\
+Universe50 & Alpha Pool & 121 & 6.0 & 1.980 & 72.1\% & 198.8\% & 31.7\% & 0.7522 & 2.21 \\
+Universe50 & Qualified Alphas & 15 & 6.0 & -1.520 & -25.3\% & -44.4\% & 33.2\% & 1.2582 & -0.46 \\
+Universe80 & Alpha Pool & 134 & 0.0 & 2.428 & 91.3\% & 269.8\% & 44.7\% & 0.7522 & 2.79 \\
+Universe80 & Qualified Alphas & 15 & 0.0 & 7.373 & 105.5\% & 327.1\% & 11.6\% & 1.2558 & 1.93 \\
+Universe80 & Alpha Pool & 134 & 6.0 & -0.180 & -6.8\% & -13.2\% & 83.5\% & 0.7522 & -0.21 \\
+Universe80 & Qualified Alphas & 15 & 6.0 & -4.071 & -58.2\% & -82.8\% & 59.5\% & 1.2558 & -1.07 \\
+Universe100 & Alpha Pool & 137 & 0.0 & 2.841 & 104.7\% & 323.7\% & 33.0\% & 0.8034 & 3.00 \\
+Universe100 & Qualified Alphas & 15 & 0.0 & 8.653 & 104.2\% & 321.9\% & 9.4\% & 1.3706 & 1.75 \\
+Universe100 & Alpha Pool & 137 & 6.0 & -0.002 & -0.1\% & -0.1\% & 53.6\% & 0.8034 & -0.00 \\
+Universe100 & Qualified Alphas & 15 & 6.0 & -6.180 & -74.4\% & -93.6\% & 75.2\% & 1.3706 & -1.25 \\
+\bottomrule
+\end{tabular}
+\par\vspace{3pt}\footnotesize
+\textit{Source:} \texttt{REPORT\_MULTI-UNIVERSE/cost\_evaluation\_6bps/four\_portfolio\_comparison\_all\_universes.csv}. Evaluated over holdout window 2026-04-01 to 2026-09-29 (4,345 hourly bars). Transaction costs are 6.0 bps round-trip (3.0 bps per side). Turnover is one-way traded notional per hourly bar.
+\end{table}
